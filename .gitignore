@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Local secrets & active host configs
+.env
+.env.*
+!.env.example
+mcp_config.json
+*.bak*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

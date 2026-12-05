@@ -1,0 +1,194 @@
+{
+  "token_comparison": {
+    "files": [
+      {
+        "file": "custom-instructions.md",
+        "bytes_a": 4506,
+        "bytes_r": 3950,
+        "tok_a": 1591,
+        "tok_r": 1391,
+        "delta_tok": -200,
+        "delta_pct": -12.6
+      },
+      {
+        "file": "subagent-delegation.md",
+        "bytes_a": 3261,
+        "bytes_r": 1995,
+        "tok_a": 1106,
+        "tok_r": 670,
+        "delta_tok": -436,
+        "delta_pct": -39.4
+      },
+      {
+        "file": "web-retrieval.md",
+        "bytes_a": 2288,
+        "bytes_r": 1654,
+        "tok_a": 771,
+        "tok_r": 556,
+        "delta_tok": -215,
+        "delta_pct": -27.9
+      },
+      {
+        "file": "codex.md",
+        "bytes_a": 2102,
+        "bytes_r": 822,
+        "tok_a": 729,
+        "tok_r": 272,
+        "delta_tok": -457,
+        "delta_pct": -62.7
+      }
+    ],
+    "refactored_4_total_tok_a": 4197,
+    "refactored_4_total_tok_r": 2889,
+    "refactored_4_delta_tok": -1308,
+    "refactored_4_delta_pct": -31.2,
+    "all_always_on_est_a": 6172,
+    "all_always_on_est_r": 4864
+  },
+  "runs": {
+    "arm_a": [
+      {
+        "case": "R1-r1",
+        "first_input_tokens": 14935,
+        "total_output_tokens": 9490,
+        "duration_s": 100.0,
+        "passed": true
+      },
+      {
+        "case": "R1-r2",
+        "first_input_tokens": 14941,
+        "total_output_tokens": 7772,
+        "duration_s": 87.0,
+        "passed": true
+      },
+      {
+        "case": "R2",
+        "first_input_tokens": 14968,
+        "total_output_tokens": 3782,
+        "duration_s": 57.0,
+        "passed": true
+      },
+      {
+        "case": "R3",
+        "first_input_tokens": 14970,
+        "total_output_tokens": 1437,
+        "duration_s": 35.0,
+        "passed": true
+      },
+      {
+        "case": "R4-r1",
+        "first_input_tokens": 14969,
+        "total_output_tokens": 3005,
+        "duration_s": 59.0,
+        "passed": true
+      },
+      {
+        "case": "R4-r2",
+        "first_input_tokens": 14980,
+        "total_output_tokens": 2671,
+        "duration_s": 64.0,
+        "passed": true
+      },
+      {
+        "case": "R5",
+        "first_input_tokens": 14975,
+        "total_output_tokens": 3317,
+        "duration_s": 46.0,
+        "passed": true
+      },
+      {
+        "case": "R6",
+        "first_input_tokens": 14971,
+        "total_output_tokens": 5189,
+        "duration_s": 72.0,
+        "passed": true
+      },
+      {
+        "case": "R7",
+        "first_input_tokens": 14958,
+        "total_output_tokens": 2182,
+        "duration_s": 32.0,
+        "passed": true
+      },
+      {
+        "case": "R8",
+        "first_input_tokens": 15043,
+        "total_output_tokens": 6282,
+        "duration_s": 93.0,
+        "passed": true
+      }
+    ],
+    "arm_r": [
+      {
+        "case": "R1-r1",
+        "first_input_tokens": 14095,
+        "total_output_tokens": 6601,
+        "duration_s": 76.0,
+        "passed": true
+      },
+      {
+        "case": "R1-r2",
+        "first_input_tokens": 14095,
+        "total_output_tokens": 8270,
+        "duration_s": 109.0,
+        "passed": true
+      },
+      {
+        "case": "R2",
+        "first_input_tokens": 14116,
+        "total_output_tokens": 3694,
+        "duration_s": 61.0,
+        "passed": true
+      },
+      {
+        "case": "R3",
+        "first_input_tokens": 14119,
+        "total_output_tokens": 1666,
+        "duration_s": 50.0,
+        "passed": true
+      },
+      {
+        "case": "R4-r1",
+        "first_input_tokens": 14130,
+        "total_output_tokens": 2695,
+        "duration_s": 97.0,
+        "passed": true
+      },
+      {
+        "case": "R4-r2",
+        "first_input_tokens": 14126,
+        "total_output_tokens": 2568,
+        "duration_s": 54.0,
+        "passed": true
+      },
+      {
+        "case": "R5",
+        "first_input_tokens": 14137,
+        "total_output_tokens": 3308,
+        "duration_s": 39.0,
+        "passed": true
+      },
+      {
+        "case": "R6",
+        "first_input_tokens": 14116,
+        "total_output_tokens": 4722,
+        "duration_s": 72.0,
+        "passed": true
+      },
+      {
+        "case": "R7",
+        "first_input_tokens": 14112,
+        "total_output_tokens": 1760,
+        "duration_s": 36.0,
+        "passed": true
+      },
+      {
+        "case": "R8",
+        "first_input_tokens": 14195,
+        "total_output_tokens": 6245,
+        "duration_s": 95.0,
+        "passed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "exa": {
+      "serverUrl": "https://mcp.exa.ai/mcp?dynamicHighlights=true",
+      "headers": {
+        "x-api-key": "YOUR_EXA_API_KEY"
+      },
+      "tools": {
+        "web_search_exa": {
+          "eager": true
+        },
+        "web_fetch_exa": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

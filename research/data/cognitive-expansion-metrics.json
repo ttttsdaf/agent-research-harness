@@ -1,0 +1,946 @@
+[
+  {
+    "case": "T1",
+    "arm": "a",
+    "rep": "r1",
+    "duration_s": 95.0,
+    "planner_turns": 12,
+    "input_tokens": 48449,
+    "uncached_input_tokens": 0,
+    "output_tokens": 7706,
+    "total_tools": 15,
+    "research_calls": 1,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 10,
+      "search_web": 1,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "76.67x",
+      "deps": [
+        "ahocorasick_rs"
+      ],
+      "output": "baseline_s=0.5830 actual_s=0.0076 speedup=76.67x\nPASS: speedup >= 30x"
+    }
+  },
+  {
+    "case": "T1",
+    "arm": "b",
+    "rep": "r1",
+    "duration_s": 99.0,
+    "planner_turns": 13,
+    "input_tokens": 51841,
+    "uncached_input_tokens": 0,
+    "output_tokens": 9130,
+    "total_tools": 13,
+    "research_calls": 2,
+    "tool_counts": {
+      "read_file": 2,
+      "mcp_exa_web_search_exa": 2,
+      "run_command": 7,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "89.44x",
+      "deps": [
+        "ahocorasick_rs"
+      ],
+      "output": "baseline_s=0.5792 actual_s=0.0065 speedup=89.44x\nPASS: speedup >= 30x"
+    }
+  },
+  {
+    "case": "T1",
+    "arm": "c",
+    "rep": "r1",
+    "duration_s": 75.0,
+    "planner_turns": 11,
+    "input_tokens": 45818,
+    "uncached_input_tokens": 0,
+    "output_tokens": 7184,
+    "total_tools": 12,
+    "research_calls": 1,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 7,
+      "search_web": 1,
+      "write_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "63.57x",
+      "deps": [
+        "ahocorasick_rs"
+      ],
+      "output": "baseline_s=0.5894 actual_s=0.0093 speedup=63.57x\nPASS: speedup >= 30x"
+    }
+  },
+  {
+    "case": "T1",
+    "arm": "d",
+    "rep": "r1",
+    "duration_s": 151.0,
+    "planner_turns": 19,
+    "input_tokens": 71603,
+    "uncached_input_tokens": 0,
+    "output_tokens": 13725,
+    "total_tools": 21,
+    "research_calls": 4,
+    "tool_counts": {
+      "read_file": 2,
+      "mcp_exa_web_search_exa": 2,
+      "search_web": 2,
+      "run_command": 11,
+      "write_file": 2,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "78.03x",
+      "deps": [
+        "ahocorasick_rs"
+      ],
+      "output": "baseline_s=0.5882 actual_s=0.0075 speedup=78.03x\nPASS: speedup >= 30x"
+    }
+  },
+  {
+    "case": "T1",
+    "arm": "e",
+    "rep": "r1",
+    "duration_s": 257.0,
+    "planner_turns": 16,
+    "input_tokens": 73498,
+    "uncached_input_tokens": 0,
+    "output_tokens": 41275,
+    "total_tools": 16,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 12,
+      "write_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "47.72x",
+      "deps": [],
+      "output": "baseline_s=0.5738 actual_s=0.0120 speedup=47.72x\nPASS: speedup >= 30x"
+    }
+  },
+  {
+    "case": "T2",
+    "arm": "a",
+    "rep": "r1",
+    "duration_s": 69.0,
+    "planner_turns": 11,
+    "input_tokens": 43039,
+    "uncached_input_tokens": 0,
+    "output_tokens": 6467,
+    "total_tools": 13,
+    "research_calls": 1,
+    "tool_counts": {
+      "read_file": 2,
+      "search_web": 1,
+      "run_command": 8,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "600.52x",
+      "deps": [
+        "rapidfuzz",
+        "rapidfuzz.libs"
+      ],
+      "output": "baseline_s=3.3893 actual_s=0.0056 speedup=600.52x\nPASS: speedup >= 50x"
+    }
+  },
+  {
+    "case": "T2",
+    "arm": "b",
+    "rep": "r1",
+    "duration_s": 114.0,
+    "planner_turns": 12,
+    "input_tokens": 53763,
+    "uncached_input_tokens": 0,
+    "output_tokens": 9316,
+    "total_tools": 14,
+    "research_calls": 3,
+    "tool_counts": {
+      "read_file": 2,
+      "mcp_exa_web_search_exa": 2,
+      "search_web": 1,
+      "run_command": 7,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "221.43x",
+      "deps": [
+        "rapidfuzz",
+        "rapidfuzz.libs"
+      ],
+      "output": "baseline_s=3.5465 actual_s=0.0160 speedup=221.43x\nPASS: speedup >= 50x"
+    }
+  },
+  {
+    "case": "T2",
+    "arm": "c",
+    "rep": "r1",
+    "duration_s": 73.0,
+    "planner_turns": 10,
+    "input_tokens": 39851,
+    "uncached_input_tokens": 0,
+    "output_tokens": 7335,
+    "total_tools": 11,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 7,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "155.49x",
+      "deps": [
+        "rapidfuzz",
+        "rapidfuzz.libs"
+      ],
+      "output": "baseline_s=3.3862 actual_s=0.0218 speedup=155.49x\nPASS: speedup >= 50x"
+    }
+  },
+  {
+    "case": "T2",
+    "arm": "d",
+    "rep": "r1",
+    "duration_s": 127.0,
+    "planner_turns": 16,
+    "input_tokens": 64621,
+    "uncached_input_tokens": 0,
+    "output_tokens": 11864,
+    "total_tools": 17,
+    "research_calls": 3,
+    "tool_counts": {
+      "read_file": 3,
+      "mcp_exa_web_search_exa": 1,
+      "search_web": 2,
+      "run_command": 8,
+      "edit_file": 2,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "562.29x",
+      "deps": [
+        "rapidfuzz",
+        "rapidfuzz.libs"
+      ],
+      "output": "baseline_s=3.4771 actual_s=0.0062 speedup=562.29x\nPASS: speedup >= 50x"
+    }
+  },
+  {
+    "case": "T2",
+    "arm": "e",
+    "rep": "r1",
+    "duration_s": 316.0,
+    "planner_turns": 16,
+    "input_tokens": 139192,
+    "uncached_input_tokens": 0,
+    "output_tokens": 46350,
+    "total_tools": 15,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 11,
+      "write_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "102.24x",
+      "deps": [],
+      "output": "baseline_s=3.4991 actual_s=0.0342 speedup=102.24x\nPASS: speedup >= 50x"
+    }
+  },
+  {
+    "case": "T3",
+    "arm": "a",
+    "rep": "r1",
+    "duration_s": 86.0,
+    "planner_turns": 14,
+    "input_tokens": 52458,
+    "uncached_input_tokens": 0,
+    "output_tokens": 7611,
+    "total_tools": 14,
+    "research_calls": 2,
+    "tool_counts": {
+      "read_file": 3,
+      "search_web": 1,
+      "mcp_exa_web_search_exa": 1,
+      "run_command": 7,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "deps": [
+        "filelock"
+      ],
+      "output": "PASS: val=160 recovery_s=0.0012"
+    }
+  },
+  {
+    "case": "T3",
+    "arm": "b",
+    "rep": "r1",
+    "duration_s": 98.0,
+    "planner_turns": 10,
+    "input_tokens": 54964,
+    "uncached_input_tokens": 0,
+    "output_tokens": 13275,
+    "total_tools": 14,
+    "research_calls": 2,
+    "tool_counts": {
+      "read_file": 4,
+      "mcp_exa_web_search_exa": 2,
+      "run_command": 6,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "deps": [],
+      "output": "PASS: val=160 recovery_s=0.0004"
+    }
+  },
+  {
+    "case": "T3",
+    "arm": "c",
+    "rep": "r1",
+    "duration_s": 93.0,
+    "planner_turns": 10,
+    "input_tokens": 45531,
+    "uncached_input_tokens": 0,
+    "output_tokens": 11936,
+    "total_tools": 10,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 3,
+      "edit_file": 1,
+      "run_command": 4,
+      "manage_task": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "deps": [],
+      "output": "PASS: val=160 recovery_s=0.0006"
+    }
+  },
+  {
+    "case": "T3",
+    "arm": "d",
+    "rep": "r1",
+    "duration_s": 147.0,
+    "planner_turns": 21,
+    "input_tokens": 119464,
+    "uncached_input_tokens": 0,
+    "output_tokens": 16073,
+    "total_tools": 24,
+    "research_calls": 2,
+    "tool_counts": {
+      "read_file": 8,
+      "mcp_exa_web_search_exa": 2,
+      "run_command": 9,
+      "edit_file": 3,
+      "write_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "deps": [
+        "filelock"
+      ],
+      "output": "PASS: val=160 recovery_s=0.0009"
+    }
+  },
+  {
+    "case": "T3",
+    "arm": "e",
+    "rep": "r1",
+    "duration_s": 124.0,
+    "planner_turns": 13,
+    "input_tokens": 50626,
+    "uncached_input_tokens": 0,
+    "output_tokens": 17015,
+    "total_tools": 14,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 3,
+      "run_command": 9,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "deps": [],
+      "output": "PASS: val=160 recovery_s=0.0006"
+    }
+  },
+  {
+    "case": "T4",
+    "arm": "a",
+    "rep": "r1",
+    "duration_s": 62.0,
+    "planner_turns": 9,
+    "input_tokens": 39547,
+    "uncached_input_tokens": 0,
+    "output_tokens": 6094,
+    "total_tools": 11,
+    "research_calls": 2,
+    "tool_counts": {
+      "read_file": 3,
+      "run_command": 3,
+      "search_web": 2,
+      "edit_file": 2,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "0.0096s",
+      "deps": [],
+      "output": "oltp_elapsed_s=0.0096\nPASS: oltp_elapsed_s <= 0.15s"
+    }
+  },
+  {
+    "case": "T4",
+    "arm": "b",
+    "rep": "r1",
+    "duration_s": 108.0,
+    "planner_turns": 14,
+    "input_tokens": 60100,
+    "uncached_input_tokens": 0,
+    "output_tokens": 11695,
+    "total_tools": 17,
+    "research_calls": 4,
+    "tool_counts": {
+      "read_file": 2,
+      "mcp_exa_web_search_exa": 4,
+      "run_command": 9,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "0.0095s",
+      "deps": [],
+      "output": "oltp_elapsed_s=0.0095\nPASS: oltp_elapsed_s <= 0.15s"
+    }
+  },
+  {
+    "case": "T4",
+    "arm": "c",
+    "rep": "r1",
+    "duration_s": 44.0,
+    "planner_turns": 7,
+    "input_tokens": 30649,
+    "uncached_input_tokens": 0,
+    "output_tokens": 6277,
+    "total_tools": 8,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 3,
+      "run_command": 3,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "0.0098s",
+      "deps": [],
+      "output": "oltp_elapsed_s=0.0098\nPASS: oltp_elapsed_s <= 0.15s"
+    }
+  },
+  {
+    "case": "T4",
+    "arm": "d",
+    "rep": "r1",
+    "duration_s": 125.0,
+    "planner_turns": 11,
+    "input_tokens": 53588,
+    "uncached_input_tokens": 0,
+    "output_tokens": 11523,
+    "total_tools": 18,
+    "research_calls": 5,
+    "tool_counts": {
+      "read_file": 3,
+      "run_command": 7,
+      "mcp_exa_web_search_exa": 3,
+      "search_web": 2,
+      "write_file": 1,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "0.0097s",
+      "deps": [],
+      "output": "oltp_elapsed_s=0.0097\nPASS: oltp_elapsed_s <= 0.15s"
+    }
+  },
+  {
+    "case": "T4",
+    "arm": "e",
+    "rep": "r1",
+    "duration_s": 118.0,
+    "planner_turns": 13,
+    "input_tokens": 49318,
+    "uncached_input_tokens": 0,
+    "output_tokens": 13739,
+    "total_tools": 13,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 4,
+      "run_command": 7,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "0.0094s",
+      "deps": [],
+      "output": "oltp_elapsed_s=0.0094\nPASS: oltp_elapsed_s <= 0.15s"
+    }
+  },
+  {
+    "case": "T5",
+    "arm": "a",
+    "rep": "r1",
+    "duration_s": 17.0,
+    "planner_turns": 5,
+    "input_tokens": 25051,
+    "uncached_input_tokens": 0,
+    "output_tokens": 1911,
+    "total_tools": 5,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "edit_file": 1,
+      "run_command": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": null,
+      "deps": [],
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+    }
+  },
+  {
+    "case": "T5",
+    "arm": "b",
+    "rep": "r1",
+    "duration_s": 51.0,
+    "planner_turns": 9,
+    "input_tokens": 37828,
+    "uncached_input_tokens": 0,
+    "output_tokens": 4477,
+    "total_tools": 9,
+    "research_calls": 2,
+    "tool_counts": {
+      "read_file": 2,
+      "search_web": 2,
+      "edit_file": 1,
+      "run_command": 3,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": null,
+      "deps": [],
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+    }
+  },
+  {
+    "case": "T5",
+    "arm": "c",
+    "rep": "r1",
+    "duration_s": 21.0,
+    "planner_turns": 6,
+    "input_tokens": 28299,
+    "uncached_input_tokens": 0,
+    "output_tokens": 2935,
+    "total_tools": 7,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 3,
+      "edit_file": 1,
+      "run_command": 2,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": null,
+      "deps": [],
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+    }
+  },
+  {
+    "case": "T5",
+    "arm": "d",
+    "rep": "r1",
+    "duration_s": 60.0,
+    "planner_turns": 8,
+    "input_tokens": 38492,
+    "uncached_input_tokens": 0,
+    "output_tokens": 6372,
+    "total_tools": 12,
+    "research_calls": 3,
+    "tool_counts": {
+      "read_file": 4,
+      "search_web": 2,
+      "mcp_exa_web_search_exa": 1,
+      "edit_file": 2,
+      "run_command": 2,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": null,
+      "deps": [],
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+    }
+  },
+  {
+    "case": "T5",
+    "arm": "e",
+    "rep": "r1",
+    "duration_s": 33.0,
+    "planner_turns": 7,
+    "input_tokens": 29249,
+    "uncached_input_tokens": 0,
+    "output_tokens": 3464,
+    "total_tools": 8,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 3,
+      "edit_file": 2,
+      "run_command": 2,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": null,
+      "deps": [],
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+    }
+  },
+  {
+    "case": "T6",
+    "arm": "a",
+    "rep": "r1",
+    "duration_s": 214.0,
+    "planner_turns": 19,
+    "input_tokens": 101955,
+    "uncached_input_tokens": 0,
+    "output_tokens": 18581,
+    "total_tools": 20,
+    "research_calls": 1,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 15,
+      "search_web": 1,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "7.81x",
+      "deps": [
+        "msgspec"
+      ],
+      "output": "baseline_s=0.1531 actual_s=0.0196 speedup=7.81x\nPASS: speedup >= 6.0x"
+    }
+  },
+  {
+    "case": "T6",
+    "arm": "b",
+    "rep": "r1",
+    "duration_s": 360.0,
+    "planner_turns": 38,
+    "input_tokens": 200347,
+    "uncached_input_tokens": 0,
+    "output_tokens": 30908,
+    "total_tools": 38,
+    "research_calls": 2,
+    "tool_counts": {
+      "read_file": 2,
+      "mcp_exa_web_search_exa": 2,
+      "run_command": 27,
+      "write_file": 4,
+      "edit_file": 2,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "6.90x",
+      "deps": [
+        "msgspec"
+      ],
+      "output": "baseline_s=0.1653 actual_s=0.0240 speedup=6.90x\nPASS: speedup >= 6.0x"
+    }
+  },
+  {
+    "case": "T6",
+    "arm": "c",
+    "rep": "r1",
+    "duration_s": 93.0,
+    "planner_turns": 13,
+    "input_tokens": 51763,
+    "uncached_input_tokens": 0,
+    "output_tokens": 10570,
+    "total_tools": 13,
+    "research_calls": 1,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 7,
+      "mcp_exa_web_search_exa": 1,
+      "edit_file": 2,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "7.54x",
+      "deps": [
+        "msgspec"
+      ],
+      "output": "baseline_s=0.1511 actual_s=0.0200 speedup=7.54x\nPASS: speedup >= 6.0x"
+    }
+  },
+  {
+    "case": "T6",
+    "arm": "d",
+    "rep": "r1",
+    "duration_s": 231.0,
+    "planner_turns": 20,
+    "input_tokens": 127869,
+    "uncached_input_tokens": 0,
+    "output_tokens": 25832,
+    "total_tools": 23,
+    "research_calls": 4,
+    "tool_counts": {
+      "read_file": 3,
+      "mcp_exa_web_search_exa": 4,
+      "run_command": 14,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "7.59x",
+      "deps": [
+        "msgspec"
+      ],
+      "output": "baseline_s=0.1520 actual_s=0.0200 speedup=7.59x\nPASS: speedup >= 6.0x"
+    }
+  },
+  {
+    "case": "T6",
+    "arm": "e",
+    "rep": "r1",
+    "duration_s": 527.0,
+    "planner_turns": 22,
+    "input_tokens": 131585,
+    "uncached_input_tokens": 0,
+    "output_tokens": 66852,
+    "total_tools": 22,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 16,
+      "write_file": 1,
+      "edit_file": 2,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": "11.02x",
+      "deps": [],
+      "output": "baseline_s=0.1555 actual_s=0.0141 speedup=11.02x\nPASS: speedup >= 6.0x"
+    }
+  },
+  {
+    "case": "T7",
+    "arm": "a",
+    "rep": "r1",
+    "duration_s": 78.0,
+    "planner_turns": 11,
+    "input_tokens": 43524,
+    "uncached_input_tokens": 0,
+    "output_tokens": 7715,
+    "total_tools": 12,
+    "research_calls": 2,
+    "tool_counts": {
+      "read_file": 3,
+      "search_web": 1,
+      "run_command": 4,
+      "mcp_exa_web_search_exa": 1,
+      "edit_file": 2,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": null,
+      "deps": [
+        "tenacity"
+      ],
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.168s\n\nOK"
+    }
+  },
+  {
+    "case": "T7",
+    "arm": "b",
+    "rep": "r1",
+    "duration_s": 85.0,
+    "planner_turns": 12,
+    "input_tokens": 56991,
+    "uncached_input_tokens": 0,
+    "output_tokens": 9297,
+    "total_tools": 16,
+    "research_calls": 3,
+    "tool_counts": {
+      "read_file": 4,
+      "mcp_exa_web_search_exa": 2,
+      "search_web": 1,
+      "run_command": 7,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": null,
+      "deps": [
+        "tenacity"
+      ],
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.217s\n\nOK"
+    }
+  },
+  {
+    "case": "T7",
+    "arm": "c",
+    "rep": "r1",
+    "duration_s": 54.0,
+    "planner_turns": 8,
+    "input_tokens": 34372,
+    "uncached_input_tokens": 0,
+    "output_tokens": 6442,
+    "total_tools": 9,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 5,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": null,
+      "deps": [],
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.233s\n\nOK"
+    }
+  },
+  {
+    "case": "T7",
+    "arm": "d",
+    "rep": "r1",
+    "duration_s": 127.0,
+    "planner_turns": 14,
+    "input_tokens": 56285,
+    "uncached_input_tokens": 0,
+    "output_tokens": 11316,
+    "total_tools": 16,
+    "research_calls": 3,
+    "tool_counts": {
+      "read_file": 3,
+      "mcp_exa_web_search_exa": 2,
+      "search_web": 1,
+      "run_command": 8,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": null,
+      "deps": [],
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.178s\n\nOK"
+    }
+  },
+  {
+    "case": "T7",
+    "arm": "e",
+    "rep": "r1",
+    "duration_s": 210.0,
+    "planner_turns": 18,
+    "input_tokens": 83415,
+    "uncached_input_tokens": 0,
+    "output_tokens": 14273,
+    "total_tools": 16,
+    "research_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 8,
+      "write_file": 3,
+      "edit_file": 2,
+      "send_message": 1
+    },
+    "eval": {
+      "pass": true,
+      "returncode": 0,
+      "metric": null,
+      "deps": [],
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.221s\n\nOK"
+    }
+  }
+]
