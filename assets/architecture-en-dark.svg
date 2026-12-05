@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" width="100%" role="img" aria-label="Harness Architecture &amp; On-Demand Collaboration">
+  <title>Harness Architecture &amp; On-Demand Collaboration</title>
+  <rect x="1" y="1" width="958" height="486" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
+  <rect x="16" y="16" width="928" height="456" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="32" y="40" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#9198a1">HOST RUNTIME: Antigravity + Model (Provides rule loader, MCP, built-in search_web, offline research, browser, ~4KB ceiling)</text>
+  <text x="32" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" font-weight="700" fill="#58a6ff">ALWAYS-ON CORE  (3 pruned rules · ~4,883 est. tokens total across baseline suite)</text>
+  <rect x="32" y="78" width="288" height="82" rx="8" fill="#1c2128" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="46" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="13.5" font-weight="700" fill="#58a6ff">decision-boundaries.md</text>
+  <text x="46" y="125" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">P0–P4 priorities · Verify-before-DIY</text>
+  <text x="46" y="145" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1">2-failure switch · 3-tier dep safety</text>
+  <rect x="336" y="78" width="288" height="82" rx="8" fill="#1c2128" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="350" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="13.5" font-weight="700" fill="#58a6ff">web-retrieval.md</text>
+  <text x="350" y="125" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">Route by evidence need · No dup search</text>
+  <text x="350" y="145" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1">maxCharacters: 3000 (&lt;4KB) · 429 fallback</text>
+  <rect x="640" y="78" width="288" height="82" rx="8" fill="#1c2128" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="654" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="13.5" font-weight="700" fill="#58a6ff">subagent-delegation.md</text>
+  <text x="654" y="125" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">Restraint first · flash / inherit tiering</text>
+  <text x="654" y="145" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1">Clear scope + parent final sign-off</text>
+  <line x1="176" y1="160" x2="176" y2="184" stroke="#6e7681" stroke-width="1.5"/>
+  <polygon points="172,180 180,180 176,187" fill="#6e7681"/>
+  <line x1="480" y1="160" x2="480" y2="184" stroke="#6e7681" stroke-width="1.5"/>
+  <polygon points="476,180 484,180 480,187" fill="#6e7681"/>
+  <line x1="784" y1="160" x2="784" y2="184" stroke="#6e7681" stroke-width="1.5"/>
+  <polygon points="780,180 788,180 784,187" fill="#6e7681"/>
+  <rect x="32" y="188" width="896" height="106" rx="9" fill="#1c2128" stroke="#30363d" stroke-width="1.2"/>
+  <text x="48" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" font-weight="700" fill="#9198a1">COMPLEMENTARY RETRIEVAL ROUTER  (Zero duplicate fan-out)</text>
+  <rect x="48" y="220" width="205" height="60" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1.1"/>
+  <text x="59" y="239" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">Quick Overview</text>
+  <text x="59" y="257" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e6edf3">Built-in search_web</text>
+  <text x="59" y="273" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11" fill="#7d8590">No direct URL needed</text>
+  <rect x="267" y="220" width="205" height="60" rx="7" fill="#12261e" stroke="#2ea043" stroke-width="1.1"/>
+  <text x="278" y="239" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">Primary Docs &amp; Specs</text>
+  <text x="278" y="257" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#3fb950">Exa MCP (eager: true)</text>
+  <text x="278" y="273" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11" fill="#7d8590">dynamicHighlights · 3k cap</text>
+  <rect x="486" y="220" width="205" height="60" rx="7" fill="#13263d" stroke="#388bfd" stroke-width="1.1"/>
+  <text x="497" y="239" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">SDK Docs / JS Pages</text>
+  <text x="497" y="257" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#58a6ff">Doc MCPs / browser</text>
+  <text x="497" y="273" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11" fill="#7d8590">gemini-api-docs / interactive</text>
+  <rect x="705" y="220" width="205" height="60" rx="7" fill="#2b210e" stroke="#9e6a03" stroke-width="1.1"/>
+  <text x="716" y="239" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">Issues / PRs / Files</text>
+  <text x="716" y="257" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#d29922">Lazy github MCP</text>
+  <text x="716" y="273" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11" fill="#7d8590">Never for repo overviews</text>
+  <line x1="200" y1="294" x2="200" y2="318" stroke="#6e7681" stroke-width="1.5"/>
+  <polygon points="196,314 204,314 200,321" fill="#6e7681"/>
+  <line x1="480" y1="294" x2="480" y2="318" stroke="#6e7681" stroke-width="1.5"/>
+  <polygon points="476,314 484,314 480,321" fill="#6e7681"/>
+  <rect x="32" y="322" width="612" height="130" rx="9" fill="#1c2128" stroke="#8957e5" stroke-width="1.2"/>
+  <text x="48" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" font-weight="700" fill="#bc8cff">ON-DEMAND READ-ONLY SUBAGENTS  (0 idle context cost)</text>
+  <rect x="48" y="354" width="282" height="84" rx="7" fill="#261939" stroke="#8957e5" stroke-width="1"/>
+  <text x="60" y="376" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="13.5" font-weight="700" fill="#bc8cff">web-researcher</text>
+  <text x="318" y="376" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" fill="#9198a1">flash · sandbox + net</text>
+  <text x="60" y="400" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e6edf3">Goal-first · multi-paradigm web search</text>
+  <text x="60" y="420" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">2-wave stop · surfaces Leads &amp; conflicts</text>
+  <rect x="346" y="354" width="282" height="84" rx="7" fill="#261939" stroke="#8957e5" stroke-width="1"/>
+  <text x="358" y="376" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="13.5" font-weight="700" fill="#bc8cff">independent-reviewer</text>
+  <text x="616" y="376" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" fill="#9198a1">inherit · sandbox</text>
+  <text x="358" y="400" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e6edf3">Clean-context file:line · Spec + Quality</text>
+  <text x="358" y="420" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">Delivery audit · Verification vs. Validation</text>
+  <rect x="660" y="322" width="268" height="130" rx="9" fill="#1c2128" stroke="#2ea043" stroke-width="1.2"/>
+  <text x="676" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" font-weight="700" fill="#3fb950">LOCAL HEALTH GATE</text>
+  <rect x="676" y="354" width="236" height="84" rx="7" fill="#12261e" stroke="#2ea043" stroke-width="1"/>
+  <text x="688" y="378" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="13.5" font-weight="700" fill="#3fb950">scripts/audit_config.py</text>
+  <text x="688" y="402" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Zero-dep Python 3.10+ · No-BOM JSON</text>
+  <text x="688" y="422" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">trigger: check · &lt;6,500 tok · eager: true</text>
+
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="100%" role="img" aria-label="从目标理解到实际交付的四个断点与缓解机制（v0.2 研究 04–06）">
+  <title>从目标理解到实际交付的四个断点与缓解机制（v0.2 研究 04–06）</title>
+  <rect x="1" y="1" width="958" height="442" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#59636e">从目标理解到实际交付的四个断点与缓解机制  （v0.2 · 50 条公开记录 + 案例复核）</text>
+  <rect x="28" y="54" width="152" height="44" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.3"/>
+  <text x="104.0" y="81" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0969da">1. 目标理解</text>
+  <line x1="184" y1="76" x2="210" y2="76" stroke="#9a6700" stroke-width="2"/>
+  <polygon points="205,72 205,80 212,76" fill="#9a6700"/>
+  <circle cx="197.0" cy="94" r="9" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="197.0" y="98" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10.5" font-weight="700" fill="#9a6700">1</text>
+  <rect x="216" y="54" width="152" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+  <text x="292.0" y="81" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1f2328">2. 查询构建</text>
+  <line x1="372" y1="76" x2="398" y2="76" stroke="#9a6700" stroke-width="2"/>
+  <polygon points="393,72 393,80 400,76" fill="#9a6700"/>
+  <circle cx="385.0" cy="94" r="9" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="385.0" y="98" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10.5" font-weight="700" fill="#9a6700">2</text>
+  <rect x="404" y="54" width="152" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+  <text x="480.0" y="81" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1f2328">3. 知识获取</text>
+  <line x1="560" y1="76" x2="586" y2="76" stroke="#9a6700" stroke-width="2"/>
+  <polygon points="581,72 581,80 588,76" fill="#9a6700"/>
+  <circle cx="573.0" cy="94" r="9" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="573.0" y="98" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10.5" font-weight="700" fill="#9a6700">3</text>
+  <rect x="592" y="54" width="152" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+  <text x="668.0" y="81" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1f2328">4. 工程决策</text>
+  <line x1="748" y1="76" x2="774" y2="76" stroke="#9a6700" stroke-width="2"/>
+  <polygon points="769,72 769,80 776,76" fill="#9a6700"/>
+  <circle cx="761.0" cy="94" r="9" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="761.0" y="98" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10.5" font-weight="700" fill="#9a6700">4</text>
+  <rect x="780" y="54" width="152" height="44" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.3"/>
+  <text x="856.0" y="81" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1a7f37">5. 实际交付</text>
+  <rect x="28" y="122" width="442" height="148" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+  <rect x="28" y="122" width="442" height="34" rx="10" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <rect x="28" y="146" width="442" height="10" fill="#fff8c5"/>
+  <line x1="28" y1="156" x2="470" y2="156" stroke="#d4a72c" stroke-width="1"/>
+  <text x="42" y="144" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#9a6700">断点 1 · 目标 → 查询</text>
+  <text x="42" y="182" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" fill="#1f2328">问题：基线在表征实验 4 题均未检索，或沿用预设词。</text>
+  <text x="42" y="210" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1a7f37">缓解：只传目标、输入输出与硬约束，隐去未验证预设。</text>
+  <text x="42" y="238" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e">边界：仍依赖主代理识别何时需要外部调研。</text>
+  <rect x="490" y="122" width="442" height="148" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+  <rect x="490" y="122" width="442" height="34" rx="10" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <rect x="490" y="146" width="442" height="10" fill="#fff8c5"/>
+  <line x1="490" y1="156" x2="932" y2="156" stroke="#d4a72c" stroke-width="1"/>
+  <text x="504" y="144" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#9a6700">断点 2 · 查询 → 知识</text>
+  <text x="504" y="182" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" fill="#1f2328">问题：主动检索仍困在原范式（如 D1/D7 局限于程序化）。</text>
+  <text x="504" y="210" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1a7f37">缓解：web-researcher 并列对比资产复用、工具链与自研。</text>
+  <text x="504" y="238" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e">边界：覆盖度仍受检索范围与预算约束。</text>
+  <rect x="28" y="282" width="442" height="148" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+  <rect x="28" y="282" width="442" height="34" rx="10" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <rect x="28" y="306" width="442" height="10" fill="#fff8c5"/>
+  <line x1="28" y1="316" x2="470" y2="316" stroke="#d4a72c" stroke-width="1"/>
+  <text x="42" y="304" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#9a6700">断点 3 · 知识 → 决策</text>
+  <text x="42" y="342" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" fill="#1f2328">问题：高价值发现未入决策，或零尝试直接退回旧路线。</text>
+  <text x="42" y="370" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1a7f37">缓解：记录采纳/舍弃依据与重审条件；降级须有实测支撑。</text>
+  <text x="42" y="398" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e">边界：有证据支持的合理降级仍是可选项。</text>
+  <rect x="490" y="282" width="442" height="148" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+  <rect x="490" y="282" width="442" height="34" rx="10" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <rect x="490" y="306" width="442" height="10" fill="#fff8c5"/>
+  <line x1="490" y1="316" x2="932" y2="316" stroke="#d4a72c" stroke-width="1"/>
+  <text x="504" y="304" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#9a6700">断点 4 · 决策 → 交付</text>
+  <text x="504" y="342" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" fill="#1f2328">问题：契约未接线（F2-B）、解码器缺失或浅层测试误放。</text>
+  <text x="504" y="370" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1a7f37">缓解：independent-reviewer 追查落地，区分 Verification/Validation。</text>
+  <text x="504" y="398" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e">边界：静态或单测无法替代真实视觉与硬件验证。</text>
+
+</svg>

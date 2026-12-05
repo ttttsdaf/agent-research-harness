@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="100%" role="img" aria-label="Four Failure Points from Goal to Delivery (v0.2 Studies 04–06)">
+  <title>Four Failure Points from Goal to Delivery (v0.2 Studies 04–06)</title>
+  <rect x="1" y="1" width="958" height="442" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#59636e">FOUR FAILURE POINTS FROM GOAL TO DELIVERY  (v0.2 · 50 recorded runs + case audit)</text>
+  <rect x="28" y="54" width="152" height="44" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.3"/>
+  <text x="104.0" y="81" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0969da">1. User Goal</text>
+  <line x1="184" y1="76" x2="210" y2="76" stroke="#9a6700" stroke-width="2"/>
+  <polygon points="205,72 205,80 212,76" fill="#9a6700"/>
+  <circle cx="197.0" cy="94" r="9" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="197.0" y="98" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10.5" font-weight="700" fill="#9a6700">1</text>
+  <rect x="216" y="54" width="152" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+  <text x="292.0" y="81" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1f2328">2. Query Design</text>
+  <line x1="372" y1="76" x2="398" y2="76" stroke="#9a6700" stroke-width="2"/>
+  <polygon points="393,72 393,80 400,76" fill="#9a6700"/>
+  <circle cx="385.0" cy="94" r="9" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="385.0" y="98" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10.5" font-weight="700" fill="#9a6700">2</text>
+  <rect x="404" y="54" width="152" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+  <text x="480.0" y="81" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1f2328">3. Domain Knowledge</text>
+  <line x1="560" y1="76" x2="586" y2="76" stroke="#9a6700" stroke-width="2"/>
+  <polygon points="581,72 581,80 588,76" fill="#9a6700"/>
+  <circle cx="573.0" cy="94" r="9" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="573.0" y="98" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10.5" font-weight="700" fill="#9a6700">3</text>
+  <rect x="592" y="54" width="152" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+  <text x="668.0" y="81" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1f2328">4. Eng. Decision</text>
+  <line x1="748" y1="76" x2="774" y2="76" stroke="#9a6700" stroke-width="2"/>
+  <polygon points="769,72 769,80 776,76" fill="#9a6700"/>
+  <circle cx="761.0" cy="94" r="9" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="761.0" y="98" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10.5" font-weight="700" fill="#9a6700">4</text>
+  <rect x="780" y="54" width="152" height="44" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.3"/>
+  <text x="856.0" y="81" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1a7f37">5. Actual Delivery</text>
+  <rect x="28" y="122" width="442" height="148" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+  <rect x="28" y="122" width="442" height="34" rx="10" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <rect x="28" y="146" width="442" height="10" fill="#fff8c5"/>
+  <line x1="28" y1="156" x2="470" y2="156" stroke="#d4a72c" stroke-width="1"/>
+  <text x="42" y="144" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#9a6700">BP 1 · Goal -&gt; Query</text>
+  <text x="42" y="182" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" fill="#1f2328">Gap: Baseline searched 0/4 in Framing; DIY phrasing skips checks.</text>
+  <text x="42" y="210" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1a7f37">Fix: Pass goal, I/O &amp; constraints; withhold unverified presets.</text>
+  <text x="42" y="238" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e">Limit: Main agent still decides when search is needed.</text>
+  <rect x="490" y="122" width="442" height="148" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+  <rect x="490" y="122" width="442" height="34" rx="10" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <rect x="490" y="146" width="442" height="10" fill="#fff8c5"/>
+  <line x1="490" y1="156" x2="932" y2="156" stroke="#d4a72c" stroke-width="1"/>
+  <text x="504" y="144" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#9a6700">BP 2 · Query -&gt; Knowledge</text>
+  <text x="504" y="182" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" fill="#1f2328">Gap: Search stays trapped in initial paradigm (e.g., D1/D7).</text>
+  <text x="504" y="210" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1a7f37">Fix: web-researcher compares assets, toolchains &amp; custom code.</text>
+  <text x="504" y="238" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e">Limit: Coverage still depends on source access &amp; budget.</text>
+  <rect x="28" y="282" width="442" height="148" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+  <rect x="28" y="282" width="442" height="34" rx="10" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <rect x="28" y="306" width="442" height="10" fill="#fff8c5"/>
+  <line x1="28" y1="316" x2="470" y2="316" stroke="#d4a72c" stroke-width="1"/>
+  <text x="42" y="304" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#9a6700">BP 3 · Knowledge -&gt; Decision</text>
+  <text x="42" y="342" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" fill="#1f2328">Gap: Findings lost in handoff or dropped on zero-attempt fallback.</text>
+  <text x="42" y="370" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1a7f37">Fix: Log adoption/skip reasons &amp; test env claims before fallback.</text>
+  <text x="42" y="398" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e">Limit: Evidence-backed downgrades remain valid.</text>
+  <rect x="490" y="282" width="442" height="148" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+  <rect x="490" y="282" width="442" height="34" rx="10" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <rect x="490" y="306" width="442" height="10" fill="#fff8c5"/>
+  <line x1="490" y1="316" x2="932" y2="316" stroke="#d4a72c" stroke-width="1"/>
+  <text x="504" y="304" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#9a6700">BP 4 · Decision -&gt; Delivery</text>
+  <text x="504" y="342" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" fill="#1f2328">Gap: Unwired manifests (F2-B), missing decoders, shallow passes.</text>
+  <text x="504" y="370" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1a7f37">Fix: independent-reviewer separates Verification vs. Validation.</text>
+  <text x="504" y="398" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e">Limit: Static/code checks cannot verify browser visuals.</text>
+
+</svg>

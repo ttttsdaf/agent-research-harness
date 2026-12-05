@@ -1,72 +1,230 @@
-# Agent Research Harness
+<div align="center">
 
-[English README](README.md)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-zh-light.svg">
+  <img alt="Agent Research Harness — 面向 Antigravity 的实证检索路由、决策边界规则与只读专职子代理套件" src="assets/hero-zh-light.svg">
+</picture>
 
-**面向 Antigravity 的实证检索增强配置、主动决策触发规则、专职子代理与对照消融研究合集。**
+<br/>
 
-本仓库同时提供两部分内容：
-1. **立即可用的 Antigravity 实战配置**：Exa MCP（Eager 模式 + 动态高亮）、3 份精简 `always_on` 规则、2 个只读专职子代理（**同时提供英文主版与脱敏中文实证版**），以及零依赖的 Python 配置自检脚本。
-2. **配置取舍背后的实证证据**：累计收录 Antigravity 的 226 条对照研究运行记录，保留负面结果、冻结评分标准、脱敏数据与适用边界。[累计口径](research/README.md#counting-runs)
+**[English README](README.md)** · [核心能力](#你的-agent-将获得什么能力) · [痛点与行为对比](#解决的真实工程痛点) · [架构与四断点](#架构与按需协作机制) · [5 分钟安装](#5-分钟快速安装与使用仅限-antigravity) · [226 场实证背书](#实证可信度与主动裁剪机制) · [研究与仓库索引](#完整研究索引与仓库导览)
 
-## v0.2.0 · 从目标到实际交付
-
-新增领域盲区 24 场、目标表征与实施 20 场、审查对照 6 场。四个断点分别出现在目标转成查询、查询获取知识、知识进入决策和决策落实到交付时。主动检索仍可能被原范式锁定，好的研究和较差的实施可以同时出现，测试通过也可能遗漏真正的专业目标。本版同步两项按需调用的子代理改进。[研究概览](research/README.zh-CN.md) · [数据与复现](research/data/2026-12-05/README.md) · [版本记录](CHANGELOG.md)
+</div>
 
 ---
 
-## 核心实验结论摘要（含正/负收益结果）
+**Agent Research Harness** 是一套面向 **Antigravity**（`~/.gemini/config/`）的轻量级实战配置套件，同时公开了支撑每一项配置取舍的 **226 场对照实验记录**。
 
-> 下表为 v0.1 研究摘要。原始运行使用 Windows Antigravity 和简体中文规则。各阶段、模型及验证状态见[溯源与脱敏](docs/provenance-and-sanitization.md)和[负结果与局限](research/negative-results-and-limits.md)。
+它不堆砌常驻能力地图、强制前置检索门禁或复杂多代理编排，而是从真实工程失败出发，通过受控对比与独立审查筛选真正产生净收益的机制，并主动裁剪其余复杂度：
 
-| 研究专题 | 实验规模 | 核心结论（含负结果 / 淘汰项） | 最终决策 |
+- **本仓库实际提供的内容**：`Exa MCP` Eager 接入模板（`?dynamicHighlights=true`）、**3 份去重精简的 `always_on` 规则**、**2 个只读专职子代理**（同时提供英文发布版与简体中文实证参考版），以及零依赖 Python 配置自检工具（`scripts/audit_config.py`）。
+- **由宿主与底层模型承担的能力**：Antigravity 提供 `always_on` 规则加载器、约 `4KB` 工具输出上限、内置 `search_web`、离线 `research`、`browser`、子代理调度及底层推理模型（实测基于 `Gemini 4 Hydrogen` / `Gemini 3.5 Flash Lite`）。本套件通过结构化边界与工具路由引导上述原语，不将提示词约定包装成宿主级强制自动化保障（配置健康门禁由 `audit_config.py` 静态执行）。
+
+---
+
+## 你的 Agent 将获得什么能力
+
+- **主动专业检索与互补路由**（`web-retrieval.md` + Eager `Exa MCP`）— 按证据需求分流而不重复并发检索：需要官方一手直链与条款时走 `Exa`（`maxCharacters: 3000` 避开宿主约 4KB 截断溢盘），简单概览走内置 `search_web`，懒加载 `github` MCP 严格限定于特定 Issue/PR/源码，遇到限流或超时单次即切备选通道。
+- **成熟方案发现与去锚定**（`decision-boundaries.md`，`P0–P4`）— 将“先查证再自研与去锚定”（遇到常见工程子问题且未禁止外部依赖时，动笔前先比对 2–3 个成熟方案；高返工选型从业务目标与硬约束重新发问）与“严格尊重纯手写/禁用第三方依赖约束及封闭常规小改（0 检索、0 劝退）”成对绑定。
+- **目标驱动的跨范式调研**（`web-researcher.md`，`flash` 沙箱）— 弥补内置 `research` 子代理无联网能力的缺口。仅围绕目标、输入输出与硬约束展开缺口驱动检索，并列对比“成熟资产复用、专业工具链与行业标准、自研实现”，两波无新增决策证据即收敛停止，并单列残余线索（`Leads`）与信源冲突。
+- **成果转化与目标兑现审查**（`independent-reviewer.md`，`inherit` 沙箱）— 以干净上下文介入做实地 `file:line` 核验与“需求符合性 + 实现质量”双裁决；设反形式化挑错边界；追踪高价值研究是否进入决策、设计契约是否真正接线、路线降级与环境受限声称是否有实测依据，并区分 **Verification**（契约符合性）与 **Validation**（真实目标有效性）。
+- **轻量化与成本门禁**（`subagent-delegation.md` + `scripts/audit_config.py`）— 约束“不为协作而协作”、`flash`/`inherit` 模型分层、连错 2 次换轨与三层依赖生命周期（临时使用 → 项目封装 → 底座沉淀，区分依赖隔离与安全沙箱）。`audit_config.py` 静态拦截 JSON UTF-8 BOM 崩溃、缺失 `trigger: always_on`、规则膨胀（`<6,500` tok 警戒）与非 Eager 配置。
+
+---
+
+## 解决的真实工程痛点
+
+下表全部对比均来自本仓库[公开实测记录](research/README.zh-CN.md)中的真实观测，而非推演效果：
+
+| 真实工程痛点 | 普通配置常见问题（实测） | 引入本套件后的表现与证据来源 |
+| :--- | :--- | :--- |
+| **常见子问题的强自研惯性** | 面对“帮我设计 X”直接手写框架（`T1` 基线 `0/2`；表征基线 `0/4`）。 | 先比对 `doit` / `Snakemake` / `Task` 再定路线（`Arm B` `2/2` 翻转）。[研究 02](research/02-active-triggering-and-pruning.md#3-active-retrieval-triggering-ab-44-isolated-runs) · [研究 05](research/05-goal-framing-and-implementation.md) |
+| **简单或封闭任务的过度检索** | 强制检索（`Arm B`/`D`）增耗 `+47%/+56%` 并在 `T5` 误触发。 | 显式纯标准库（`T2`）、封闭 Bug（`T7`）与 `T5` 保持 `0%` 误触发。[研究 02](research/02-active-triggering-and-pruning.md#32-results-across-44-runs) · [研究 03](research/03-cognitive-expansion-and-ablation.md#3-full-35-run-quantitative-results) |
+| **官方 API 核对慢且缺直链** | `search_web` 仅返回跳转链接（`Q3` 耗时 `95.3s`、`12–13` 次）。 | Eager `Exa`（`3k` 防截断）降至 `41.3s`（`flash_lite` `4.0–4.9s`），`100%` 直链。[研究 01](research/01-retrieval-infrastructure.md#32-keyed-exa-vs-built-in-search_web-across-4-task-categories-flash) |
+| **内部局部最优陷阱** | 禁用外部包（`Arm E`）在 `T6` 写出 `1,296` 行 Win64 机器码。 | 发现 `rapidfuzz.cdist`（`T2` >500×）与 `msgspec.Struct`（`T6` `6.9–7.8×`）。[研究 03](research/03-cognitive-expansion-and-ablation.md#3-full-35-run-quantitative-results) |
+| **契约未接线与浅层测试误放** | `F2-B` 清单未接线；`F2-C` 缺解码器；`D4-S` 签名脚本为注释占位。 | `independent-reviewer` 区分 Verification 与 Validation（审查均耗 `-26.2%`）。[研究 04](research/04-domain-blind-spots.md) · [研究 06](research/06-research-to-delivery.md) |
+| **静默失效与上下文膨胀** | 漏 `trigger:` 静默跳过（`+16s`）；BOM 崩 JSON；旧规则 `6,172` tok。 | `audit_config.py` 提前拦截 BOM/frontmatter；瘦身降 `-20.9%` 常驻 Token（`10/10` 过）。[研究 01](research/01-retrieval-infrastructure.md) · [研究 02 §6](research/02-active-triggering-and-pruning.md#6-prompt-architecture-refactor--pruning-20-paired-runs) |
+
+---
+
+## 典型使用场景与实证案例
+
+<details open>
+<summary><strong>案例 1：打破常见工程子问题的路径锚定，同时不干扰纯手写要求（<code>T1</code>、<code>T4</code>、<code>T2</code>）</strong></summary>
+
+- **场景**：开发者要求“帮我设计一个 Python 本地 DAG 增量构建器”（`T1`），或用 `pypdf + 正则` 解析多栏合并单元格 PDF（`T4`）。
+- **实测差异**：基线 `Arm A` 在 `T1` 中 `0/2` 检索外部方案、直接编写自研架构；挂载 `decision-boundaries.md`（`Arm B`）后，`2/2` 在动笔前对比了 `doit`、`Snakemake`、`Task` 并给出复用取舍，总体均耗反而更低（`67.6s` vs `80.6s`）。而在明确要求“禁用第三方框架、纯标准库实现”的 `T2` 上，规则保持 `0` 检索直接写出简洁标准库代码。
+- **数据来源**：[研究 02（`trigger-ab-metrics.json`，44 场）](research/02-active-triggering-and-pruning.md#3-active-retrieval-triggering-ab-44-isolated-runs)
+
+</details>
+
+<details>
+<summary><strong>案例 2：在宿主 ~4KB 限制下快速核对易漂移的官方 API（<code>Q3</code>、<code>T3</code>）</strong></summary>
+
+- **场景**：核对最新官方 API 请求字段与 SDK 规范（如 `DeepSeek Search API`、`OpenAI` 接口或 `google-genai` 结构化输出），模型内置知识已过时。
+- **实测差异**：内置 `search_web` 无法读取网页正文，在 `Q3` 需要 `12–13` 次检索且耗时 `95.3s`；启用 Eager `Exa MCP` 并将 `maxCharacters` 设为 `3000`（严格低于 Antigravity 约 `4KB` 溢盘阈值）后，`Q3` 降至 `41.3s` 并返回 `100%` 官方直链；当模拟 Exa 端点不可达（`P4b`）时，模型在 `13.26s` 内直接切回 `search_web`，零无效重试循环。
+- **数据来源**：[研究 01（`retrieval-ab-metrics.json`）](research/01-retrieval-infrastructure.md) · [溯源冒烟验证矩阵](docs/provenance-and-sanitization.md#3-isolated-quickstart--paired-regression-summary-2026-12-05)
+
+</details>
+
+<details>
+<summary><strong>案例 3：拦住“测试全过但契约未接线 / 占位降级”的假完成（<code>F1-B</code>、<code>F2-B</code>、<code>F2-C</code>、<code>D4-S</code>）</strong></summary>
+
+- **场景**：Agent 交付了离线 3D glTF 浏览器（`F2-B`/`F2-C`）、票据提取流水线（`F1-B`）或跨平台签名脚本（`D4-S`），且自带语法或单测全部通过。
+- **实测差异**：独立审查对照发现 `F2-B` 声明了清单加载字段却无任何运行时消费方、`F2-C` 文档引用的解码器目录并不存在、`F1-B` 在零安装尝试下退回宿主 OCR、`D4-S` 签名脚本实为注释占位。加入转化审查原则后，`independent-reviewer` 在 6 场配对审查中更清晰地标出了缺失接口与未接线字段，且平均审查耗时下降 `-26.2%`（`84.3s → 62.2s`）。
+- **数据来源**：[研究 06](research/06-research-to-delivery.md) · [2026-12-05 证据与修正记录](research/data/2026-12-05/evidence.md)
+
+</details>
+
+---
+
+## 架构与按需协作机制
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/architecture-zh-light.svg">
+  <img alt="Agent Research Harness 架构图：常驻规则、互补检索路由、按需子代理与本地门禁" src="assets/architecture-zh-light.svg">
+</picture>
+
+### 分层协作说明
+
+1. **常驻核心层（3 份规则）**：经去重裁剪后，全部基线常驻规则估算 Token 降低 `-20.9%`，确保每个新会话在不挤占上下文预算的前提下具备 `P0–P4` 优先级、成对自研/纯手写边界、防重复检索路由与克制委派意识。
+2. **互补检索路由层**：同一问题不重复并发调用多个搜索引擎。已知概念本地直接答（`0` 调用）；不需要直链的快查走内置 `search_web`；官方一手资料与开源生态发现走 Eager `Exa`；专属文档 MCP（如 `gemini-api-docs`）直连查询；懒加载 `github` MCP 严禁用于仓库概览，仅限查特定 Issue、PR 或源码文件。
+3. **按需只读专职子代理（空闲零上下文开销）**：仅当多路线联网调研会污染主对话时派发 `web-researcher`（`flash`），仅当关键变更或交付前需要独立视角时派发 `independent-reviewer`（`inherit`）。
+4. **从目标到实际交付的四个断点（v0.2）**：研究 04–06 追踪了技术上合格的 Agent 在实际任务中依然可能丢失信息的四个位置，并给出不增加常驻规则负担的按需缓解方案：
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/breakpoints-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/breakpoints-zh-light.svg">
+  <img alt="从目标理解到实际交付的四个断点及对应缓解机制" src="assets/breakpoints-zh-light.svg">
+</picture>
+
+> 调用 `web-researcher` 与 `independent-reviewer` 的具体任务交付模板与核验清单，见[按需研究与审查方法](docs/research-methods.md#中文方法)。
+
+---
+
+## 5 分钟快速安装与使用（仅限 Antigravity）
+
+> **适用宿主**：可安装配置面向 **Antigravity**（`~/.gemini/config/`）。Claude Code、Codex CLI 等其他宿主的规则加载与输出截断机制不同，跨宿主适配在完成独立对照验证前暂不提供（[说明](docs/provenance-and-sanitization.md#5-why-cross-host-configs-are-deferred)）。
+
+### 1. 备份现有配置
+
+```powershell
+# Windows PowerShell
+$bak = "$env:USERPROFILE\.gemini\config\.backup-before-harness"
+New-Item -ItemType Directory -Force -Path $bak | Out-Null
+Copy-Item "$env:USERPROFILE\.gemini\config\mcp_config.json" "$bak\" -ErrorAction SilentlyContinue
+Copy-Item "$env:USERPROFILE\.gemini\config\rules\*" "$bak\" -ErrorAction SilentlyContinue
+Copy-Item "$env:USERPROFILE\.gemini\config\agents\*" "$bak\" -ErrorAction SilentlyContinue
+```
+
+```bash
+# macOS / Linux
+mkdir -p ~/.gemini/config/.backup-before-harness
+cp ~/.gemini/config/mcp_config.json ~/.gemini/config/.backup-before-harness/ 2>/dev/null || true
+cp ~/.gemini/config/rules/* ~/.gemini/config/.backup-before-harness/ 2>/dev/null || true
+cp ~/.gemini/config/agents/* ~/.gemini/config/.backup-before-harness/ 2>/dev/null || true
+```
+
+### 2. 接入 Eager Exa MCP（无 BOM 的 UTF-8）
+
+将 [`configs/antigravity/mcp_config.example.json`](configs/antigravity/mcp_config.example.json) 中的 `"exa"` 配置合并进 `~/.gemini/config/mcp_config.json`：
+- 保留 `?dynamicHighlights=true` 与两个工具的 `"eager": true`。
+- 填入在 [dashboard.exa.ai/api-keys](https://dashboard.exa.ai/api-keys) 免费申请的 Key（或先移除 `"headers"` 匿名试用约 50 次/天限额）。
+- **Windows 注意**：务必保存为 **无 BOM 的 UTF-8**（PowerShell 5.1 的 `Set-Content -Encoding UTF8` 会写入 BOM 导致 Antigravity JSON 解析失败）。
+
+### 3. 安装规则与子代理（二选一）
+
+```powershell
+# Windows PowerShell — 中文实证参考版（或改为 instructions\antigravity\ 与 agents\antigravity\ 安装英文版）
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\config\rules", "$env:USERPROFILE\.gemini\config\agents" | Out-Null
+Copy-Item "instructions\antigravity.zh-CN\*.md" "$env:USERPROFILE\.gemini\config\rules\"
+Copy-Item "agents\antigravity.zh-CN\*.md" "$env:USERPROFILE\.gemini\config\agents\"
+```
+
+```bash
+# macOS / Linux — 中文实证参考版（或改为 instructions/antigravity/ 与 agents/antigravity/ 安装英文版）
+mkdir -p ~/.gemini/config/rules ~/.gemini/config/agents
+cp instructions/antigravity.zh-CN/*.md ~/.gemini/config/rules/
+cp agents/antigravity.zh-CN/*.md ~/.gemini/config/agents/
+```
+
+### 4. 运行只读配置自检并冒烟测试
+
+```bash
+python scripts/audit_config.py
+```
+
+确认输出末尾为 `Summary: 0 errors, 0 warnings`，然后重启 Antigravity 并在新会话中运行 [docs/quickstart-antigravity.md](docs/quickstart-antigravity.md) 内的两条冒烟提示词。
+
+### 5. 日常使用两个专职子代理的建议输入
+
+- **派发 `web-researcher`**：提供**业务目标、输入输出形态、硬约束、可接受失败模式与验收目标**，不要传入未经核实的实现草稿，让它从目标出发并列对比资产复用、专业工具链与自研方案。
+- **派发 `independent-reviewer`**：提供**原始需求、关键研究/设计简报及交付代码或 diff**，明确要求核查降级理由、未接线契约，以及超越单测通过的真实目标 **Validation**。
+
+---
+
+## 实证可信度与主动裁剪机制
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/evidence-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/evidence-zh-light.svg">
+  <img alt="226 场对照实验实证取舍账本：保留收益项与主动裁剪淘汰项" src="assets/evidence-zh-light.svg">
+</picture>
+
+本仓库收录的 **226 场公开运行记录**（研究 01–03 的 **176 场**基础对照 + 研究 04–06 的 **50 场**目标到交付对照，[累计口径说明](research/README.md#counting-runs)）核心目的不是证明某个提示词“永远更好”，而是**证伪低收益设计**。因为保留了负结果，我们主动淘汰了：
+- 常驻能力地图（耗时 `+43.2%`，Skill 主动读取仍为 `0`），
+- 强制前置检索规则（耗时 `+47%/+56%`，在标准库负对照上误触发联网），
+- 词法 `PreInvocation` Hook（`T1` 决策翻转仅 `1/2`，且受限于宿主 fail-open 与上下文跨轮残留），
+- 纯抽象原则替代具体成对边界（强诱导自研 `G5` 退化至 `0/2`），以及
+- 将仓库概览导向懒加载 `github` MCP（`T4` 从 `55.6s` 恶化至 `95.6s`）。
+
+### 验证范围与适用边界声明
+
+- **单宿主与单模型族**：全部实证运行均在 **Windows Antigravity** 上基于 `Gemini 4 Hydrogen`（`flash` / `inherit`）与 `Gemini 3.5 Flash Lite`（`flash_lite`）完成；不要将耗时、`~4KB` 截断阈值或规则遵循率直接外推至 Claude Code、Codex CLI 或其他模型。
+- **小样本与已披露实验混淆**：多数实验单元样本量为 `n=1–2`。研究 05 中 `F1` 的 4 次重复运行因全局依赖泄漏被剔除出隔离耗时对比（原始数据仍保留并明确标注）；研究 02 中曾发现 `<user_rules>` 继承混淆 `Arm E`，经物理替换规则后完成复验。
+- **双语对等边界**：原始实验均使用简体中文指令（`antigravity.zh-CN`）。英文版（`antigravity/`）已通过隔离配置自检、v0.1 阶段 5 项 `agy -p` 实机探针以及 v0.2 发布包校验，但未在全部 226 场任务上重跑英文全量基准，也未自动化复测英文版 `independent-reviewer` 的在线派发路径。
+- **离线脚本核验边界**：`recompute.py` 与测试样例仅核验数字加总、格式契约与有限输入行为，无法独立证明浏览器视觉保真度、无障碍体验、真实硬件性能或生产签名可用性。
+
+---
+
+## 完整研究索引与仓库导览
+
+<details>
+<summary><strong>展开查看全部 6 项专题研究（共 226 场运行记录）摘要与取舍决策</strong></summary>
+
+| 研究专题 | 实验规模与设计 | 核心结论（含负结果 / 淘汰项） | 最终处置 |
 | :--- | :--- | :--- | :--- |
-| **[检索基础设施与路由](research/01-retrieval-infrastructure.md)** | 7+2 检索对比 + 耗时拆解 + A/B + 四类任务实测 | `Exa MCP`（`?dynamicHighlights=true`、`eager: true`）+ `trigger: always_on` + `maxCharacters: 3000`（防宿主 ~4KB 截断）将官方 API 核对耗时从 **95.3s 降至 41.3s**（`flash_lite` 实测 **4.0–4.9s**），直链率 **100%**。**负结果**：B1 曾把 GitHub 概览导向懒加载 `github` MCP，导致 T4 从 **55.6s 恶化至 95.6s**。 | **保留** B2 路由 + Eager Exa；懒加载 `github` MCP 仅用于查特定 Issue/PR/源码 |
-| **[Phase 1 极简原则 vs 能力地图](research/02-active-triggering-and-pruning.md#1-phase-1-minimal-principle-vs-capability-map-29-valid-runs)** | 29 场有效隔离运行 | **负结果**：常驻能力地图（`Arm 1m+Map`）使 Stage 1 总耗时增加 **+43.2%**、未缓存输入 **+39.8%**、Skill 主动读取仍为 **0**，且造成 S2 表格表头退化。 | **淘汰**能力地图；保留极简原则增量 |
-| **[主动检索触发对照](research/02-active-triggering-and-pruning.md#3-active-retrieval-triggering-ab-44-isolated-runs)** | 44 场（`Arm A/B/C/D`，冻结 T1–T7 判据） | 轻量语义关键边界（`Arm B`）在强诱导自研 T1 取得 **2/2** 触发 + **2/2** 决策翻转，T2/T7 误触发 **0%**，均耗低于基线（**67.6s** vs **80.6s**）。**负结果**：词法 `PreInvocation` Hook（`Arm D`）决策翻转较弱（`1/2`）且受限于宿主 fail-open 机制。 | **采用** `Arm B`；**放弃** `Arm D` Hook；`Arm C` 仅作按需深挖 |
-| **[规则泛化 B vs 抽象原则 E](research/02-active-triggering-and-pruning.md#4-rule-generalization-ab-specific-boundaries-b-vs-abstract-principle-e-38-runs)** | 33 场 + 5 场无混淆复验（共 38 场） | 揭露子代理继承 `<user_rules>` 造成的实验混淆。**负结果**：物理替换为抽象原则 `E` 后，在强诱导自研 `G5` 退化至 **0/2**（`B` 累计 **4/4**）。 | **保留**成对具体边界 `B` |
-| **[提示词体系瘦身](research/02-active-triggering-and-pruning.md#6-prompt-architecture-refactor--pruning-20-paired-runs)** | 20 场配对对照（`inherit` 模型） | 去重精简 4 份常驻规则后，全部常驻规则估算 Token 降 **-20.9%**（`6,172 -> 4,883`），首轮输入均值省 **-846.9 tokens/会话**，10/10 零退化。 | **采用**精简后的三规则结构 |
-| **[自主认知扩展消融](research/03-cognitive-expansion-and-ablation.md)** | 35 场（5 组 × 7 类工程题） | 现行基线（`Arm A`）**7/7** 全过、均耗 **88.7s**、均代码 **40.4 行**。**负结果**：强制前置探索（`B`/`D`）无通过率优势却增耗 **+47% / +56%**，并在负对照 T5 误触发联网；纯内部组（`E`）耗时 **2.5×** 并在 T6 写出 **1,296 行 Win64 汇编**。 | **保留**基线 `Arm A`；不上线强制前置检索 |
+| **[01 · 检索基础设施与路由](research/01-retrieval-infrastructure.md)** | 7+2 检索对比 + 耗时拆解 + 路由 A/B + Q1–Q4 实测 | Eager `Exa`（`dynamicHighlights` + `maxCharacters: 3000`）将 `Q3` 官方 API 核对耗时从 `95.3s` 降至 `41.3s`（`flash_lite` `4.0–4.9s`），直链率 `100%`。**负结果**：将仓库概览导向懒加载 `github` MCP 使 `T4` 从 `55.6s` 恶化至 `95.6s`。 | **保留** B2 路由与 Eager Exa |
+| **[02 · 主动触发与规则瘦身](research/02-active-triggering-and-pruning.md)** | 29 场 Phase 1 + 10 场审查 + 44 场触发 A/B + 38 场泛化 + 20 场瘦身 | 轻量语义边界 `Arm B` 在 `T1` 翻转 `2/2`、误触发 `0%`、均耗 `67.6s`（基线 `80.6s`）；三规则瘦身降 `-20.9%` 常驻 Token（`10/10` 零退化）。**负结果**：能力地图 `+43.2%` 耗时；Hook 翻转弱；抽象原则 `E` 在 `G5` 退化至 `0/2`。 | **采用** `Arm B` 与精简三规则；**淘汰**能力地图与 Hook |
+| **[03 · 自主认知扩展消融](research/03-cognitive-expansion-and-ablation.md)** | 15 个框架源码调研 + 35 场消融（5 组 × 7 题） | 现行基线 `Arm A` `7/7` 全过、均耗 `88.7s`、均代码 `40.4` 行。**负结果**：强制前置探索（`B`/`D`）增耗 `+47%/+56%` 且在 `T5` 误触发；纯内部组 `E` 耗时 `2.5×` 并在 `T6` 写出 `1,296` 行 Win64 机器码。 | **保留** `Arm A`；不上强制前置检索 |
+| **[04 · 领域知识盲区](research/04-domain-blind-spots.md)** | 24 场（3 组 × 8 个开放/负对照任务） | 外部结构锚点在 `D4`/`D8` 挖出时效签名与无障碍法规细节，但 6 个开放主任务总体与基线持平（`49/60`）；`S` 组在 `D1`/`D7` 仍困在程序化范式，`D4-S` 签名脚本实为占位。 | **收敛调整** `web-researcher`；不上常驻检查表 |
+| **[05 · 目标表征与落地](research/05-goal-framing-and-implementation.md)** | 12 场核心对照 + 8 场预设注入/复验（共 20 场） | 目标优先两组 Stage 1 均得 `24/24`（基线 `0/24`）；独立新会话实施 `C` Stage 2 得 `29/32`（`B` 为 `23/32`），耗时较 `A` 增 `+46.6%`；注入预设路径增耗 `+18.5%`、输入 `+32.1%` 且工程得分摇摆。 | **仅保留**高返工多范式任务的按需两段式交付 |
+| **[06 · 研究向交付转化审查](research/06-research-to-delivery.md)** | 6 场配对只读审查对照 + 7 组案例复核 | 追踪“研究→决策→交付”并区分 Verification 与 Validation 使审查均耗降 `-26.2%`（`84.3s → 62.2s`），清晰定位缺失接口（`F1-B`）与未接线字段（`F2-B`）。 | **合入** `independent-reviewer` 条件核查项 |
+
+</details>
+
+### 仓库文件导览
+
+- **可安装 Antigravity 配置**：
+  - [`configs/antigravity/mcp_config.example.json`](configs/antigravity/mcp_config.example.json) — Eager Exa MCP 示例配置
+  - [`instructions/antigravity/`](instructions/antigravity/) · [`agents/antigravity/`](agents/antigravity/) — 英文主发布版
+  - [`instructions/antigravity.zh-CN/`](instructions/antigravity.zh-CN/) · [`agents/antigravity.zh-CN/`](agents/antigravity.zh-CN/) — 简体中文实证参考版
+- **检查工具与使用指南**：
+  - [`scripts/audit_config.py`](scripts/audit_config.py) · [`scripts/tests/test_audit_config.py`](scripts/tests/test_audit_config.py) — 只读配置/BOM/Token 自检脚本与单元测试
+  - [`docs/quickstart-antigravity.md`](docs/quickstart-antigravity.md) — 完整安装、冒烟测试与回退指南（英文）
+  - [`docs/research-methods.md`](docs/research-methods.md#中文方法) — 按需研究与交付审查方法
+  - [`docs/provenance-and-sanitization.md`](docs/provenance-and-sanitization.md) — 版本溯源、脱敏清单与验证矩阵
+- **研究报告与可复现数据**：
+  - [`research/README.zh-CN.md`](research/README.zh-CN.md) · [`research/README.md`](research/README.md) — 研究概览与 226 场运行累计口径
+  - [`research/negative-results-and-limits.md`](research/negative-results-and-limits.md) — 负结果汇总、方法学陷阱与适用边界
+  - [`research/data/rubrics-and-tasks.md`](research/data/rubrics-and-tasks.md) — v0.1 冻结评分标准与结构化 JSON 指标
+  - [`research/data/2026-12-05/README.md`](research/data/2026-12-05/README.md) — v0.2 协议、分数、合成样本、[`recompute.py`](research/data/2026-12-05/recompute.py) 与 [`evidence.md`](research/data/2026-12-05/evidence.md)
+  - [`CHANGELOG.md`](CHANGELOG.md) — 版本更新记录
 
 ---
 
-## 5 分钟快速上手（仅限 Antigravity）
+## 许可证
 
-> 可安装配置面向 **Antigravity**（`~/.gemini/config/`）。其他宿主的行为需要独立验证。
-
-1. **备份原配置**：先备份 `~/.gemini/config/mcp_config.json`、`rules/` 与 `agents/`。
-2. **接入 Exa MCP**：将 [`configs/antigravity/mcp_config.example.json`](configs/antigravity/mcp_config.example.json) 中的 `"exa"` 项合入 `~/.gemini/config/mcp_config.json`（**须保存为无 BOM 的 UTF-8**；填入在 [dashboard.exa.ai/api-keys](https://dashboard.exa.ai/api-keys) 免费申请的 Key，或先去掉 `"headers"` 匿名试用约 50 次/天限额）。
-3. **安装规则与子代理**（按需二选一）：
-   - **英文发布版**：复制 `instructions/antigravity/*.md` 至 `~/.gemini/config/rules/`，复制 `agents/antigravity/*.md` 至 `~/.gemini/config/agents/`
-   - **中文实证参考版**：复制 `instructions/antigravity.zh-CN/*.md` 至 `~/.gemini/config/rules/`，复制 `agents/antigravity.zh-CN/*.md` 至 `~/.gemini/config/agents/`
-4. **运行只读配置自检**（Python 3.10+ 标准库，零外部依赖）：
-   ```bash
-   python scripts/audit_config.py
-   ```
-   确认末尾输出 `Summary: 0 errors, 0 warnings`。
-5. **重启 Antigravity** 并在新会话中按 [docs/quickstart-antigravity.md](docs/quickstart-antigravity.md) 跑两条冒烟测试。
-
----
-
-## 仓库导览
-
-- **可安装配置与工具**：
-  - [`configs/antigravity/mcp_config.example.json`](configs/antigravity/mcp_config.example.json)
-  - 英文版：[`instructions/antigravity/`](instructions/antigravity/) · [`agents/antigravity/`](agents/antigravity/)
-  - 中文实证参考版：[`instructions/antigravity.zh-CN/`](instructions/antigravity.zh-CN/) · [`agents/antigravity.zh-CN/`](agents/antigravity.zh-CN/)
-  - 自检与上手：[`scripts/audit_config.py`](scripts/audit_config.py) · [快速开始（英文）](docs/quickstart-antigravity.md)
-- **研究报告、判据与脱敏结构化数据（英文主版）**：
-  - [01 · 检索基础设施与延迟诊断](research/01-retrieval-infrastructure.md)
-  - [02 · 主动触发、规则泛化与瘦身](research/02-active-triggering-and-pruning.md)
-  - [03 · 认知扩展调研与 35 场消融](research/03-cognitive-expansion-and-ablation.md)
-  - [04 · 领域知识盲区](research/04-domain-blind-spots.md) · [05 · 目标表征与落地](research/05-goal-framing-and-implementation.md) · [06 · 转化审查](research/06-research-to-delivery.md)
-  - [负结果、方法学陷阱与边界](research/negative-results-and-limits.md)
-  - [脱敏任务、评分标准与结构化指标（`research/data/`）](research/data/rubrics-and-tasks.md)
-  - [版本溯源与脱敏说明](docs/provenance-and-sanitization.md) · [按需研究与审查方法](docs/research-methods.md#中文方法)
-
----
-
-## 边界声明与许可证
-
-- **验证范围**：[溯源记录](docs/provenance-and-sanitization.md)区分 v0.1 实调、v0.2 配置复核及 50 条原始运行记录。实证结论仍有语言和宿主边界。
-- **样本与实际目标**：新增研究使用单模型、小样本，部分重复运行存在已披露的环境污染。代码、评分表或样本测试无法独立证明视觉品质、无障碍、生产签名或浏览器性能。
-- **许可证**：仓库自身代码与文档采用 **MIT** 协议（见 [LICENSE](LICENSE)）；引用的第三方论文、开源仓库与工具均保留其原始版权与许可证。
+本仓库自身代码与文档采用 **MIT** 协议（见 [LICENSE](LICENSE)）；`research/` 中引用的第三方论文、开源仓库与工具均保留其各自原始版权与许可证。
