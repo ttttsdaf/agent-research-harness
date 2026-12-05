@@ -6,13 +6,17 @@
 
 本仓库同时提供两部分内容：
 1. **立即可用的 Antigravity 实战配置**：Exa MCP（Eager 模式 + 动态高亮）、3 份精简 `always_on` 规则、2 个只读专职子代理（**同时提供英文主版与脱敏中文实证版**），以及零依赖的 Python 配置自检脚本。
-2. **每项取舍背后的实证证据链**：汇总 2026-12-01 至 2026-12-04 期间在 Antigravity 上进行的 160+ 场隔离对照实验，**同等保留有效方案、负收益方案、冻结评分标准、脱敏结构化实验数据与局限边界**。
+2. **配置取舍背后的实证证据**：累计收录 Antigravity 的 226 条对照研究运行记录，保留负面结果、冻结评分标准、脱敏数据与适用边界。[累计口径](research/README.md#counting-runs)
+
+## v0.2.0 · 从目标到实际交付
+
+新增领域盲区 24 场、目标表征与实施 20 场、审查对照 6 场。四个断点分别出现在目标转成查询、查询获取知识、知识进入决策和决策落实到交付时。主动检索仍可能被原范式锁定，好的研究和较差的实施可以同时出现，测试通过也可能遗漏真正的专业目标。本版同步两项按需调用的子代理改进。[研究概览](research/README.zh-CN.md) · [数据与复现](research/data/2026-12-05/README.md) · [版本记录](CHANGELOG.md)
 
 ---
 
 ## 核心实验结论摘要（含正/负收益结果）
 
-> **来源与口径声明**：下表指标来自**原始实证版本**（Windows Antigravity 宿主、简体中文规则、模型主要为 `Gemini 4 Hydrogen` `flash`/`inherit` 与 `Gemini 3.5 Flash Lite`）。2026-12-05 已在隔离 `USERPROFILE` 环境对脱敏中文版与英文发布版补跑 Quickstart 实装与关键高区分度配对回归实测（详见[溯源与脱敏说明](docs/provenance-and-sanitization.md)与[负结果与局限说明](research/negative-results-and-limits.md)），未对英文译本机械重跑全部 160+ 历史实验，切勿跨宿主/跨模型直接外推。
+> 下表为 v0.1 研究摘要。原始运行使用 Windows Antigravity 和简体中文规则。各阶段、模型及验证状态见[溯源与脱敏](docs/provenance-and-sanitization.md)和[负结果与局限](research/negative-results-and-limits.md)。
 
 | 研究专题 | 实验规模 | 核心结论（含负结果 / 淘汰项） | 最终决策 |
 | :--- | :--- | :--- | :--- |
@@ -27,7 +31,7 @@
 
 ## 5 分钟快速上手（仅限 Antigravity）
 
-> **适用范围**：首发 v0.1 仅针对 **Antigravity**（`~/.gemini/config/`）。Claude Code / Codex CLI 跨宿主适配尚未做独立实证验证，本版不作兼容性承诺。
+> 可安装配置面向 **Antigravity**（`~/.gemini/config/`）。其他宿主的行为需要独立验证。
 
 1. **备份原配置**：先备份 `~/.gemini/config/mcp_config.json`、`rules/` 与 `agents/`。
 2. **接入 Exa MCP**：将 [`configs/antigravity/mcp_config.example.json`](configs/antigravity/mcp_config.example.json) 中的 `"exa"` 项合入 `~/.gemini/config/mcp_config.json`（**须保存为无 BOM 的 UTF-8**；填入在 [dashboard.exa.ai/api-keys](https://dashboard.exa.ai/api-keys) 免费申请的 Key，或先去掉 `"headers"` 匿名试用约 50 次/天限额）。
@@ -54,14 +58,15 @@
   - [01 · 检索基础设施与延迟诊断](research/01-retrieval-infrastructure.md)
   - [02 · 主动触发、规则泛化与瘦身](research/02-active-triggering-and-pruning.md)
   - [03 · 认知扩展调研与 35 场消融](research/03-cognitive-expansion-and-ablation.md)
+  - [04 · 领域知识盲区](research/04-domain-blind-spots.md) · [05 · 目标表征与落地](research/05-goal-framing-and-implementation.md) · [06 · 转化审查](research/06-research-to-delivery.md)
   - [负结果、方法学陷阱与边界](research/negative-results-and-limits.md)
   - [脱敏任务、评分标准与结构化指标（`research/data/`）](research/data/rubrics-and-tasks.md)
-  - [版本溯源与脱敏说明](docs/provenance-and-sanitization.md)
+  - [版本溯源与脱敏说明](docs/provenance-and-sanitization.md) · [按需研究与审查方法](docs/research-methods.md#中文方法)
 
 ---
 
 ## 边界声明与许可证
 
-- **双版本实证状态（2026-12-05 隔离实测）**：已在独立隔离 `USERPROFILE` 中对中文实证版与英文发布版实装并通过 `audit_config.py`、`agy mcp list` 与 `agy -p` 关键配对回归（检索选路、强诱导 DIY 触发与去锚定、纯标准库负对照、英文版 `web-researcher` 子代理调用及 Exa 不可达时快速降级 `search_web`）。英文全量复跑与独立 CLI `independent-reviewer` 实调仍标注为未重跑项，不按假设外推。
-- **小样本边界**：原始实验单格样本量为 `n=1` 至 `n=2`，且限于单一宿主/模型家族；研究文档已如实披露 `T3` 测试脚本文本缺陷及 `T4` docstring 泄露等边界。
+- **验证范围**：[溯源记录](docs/provenance-and-sanitization.md)区分 v0.1 实调、v0.2 配置复核及 50 条原始运行记录。实证结论仍有语言和宿主边界。
+- **样本与实际目标**：新增研究使用单模型、小样本，部分重复运行存在已披露的环境污染。代码、评分表或样本测试无法独立证明视觉品质、无障碍、生产签名或浏览器性能。
 - **许可证**：仓库自身代码与文档采用 **MIT** 协议（见 [LICENSE](LICENSE)）；引用的第三方论文、开源仓库与工具均保留其原始版权与许可证。

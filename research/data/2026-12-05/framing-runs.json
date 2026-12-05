@@ -1,0 +1,809 @@
+[
+  {
+    "id": "F1-A",
+    "task": "F1",
+    "arm": "a",
+    "batch": "core",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 222.21,
+    "input_tokens": 100343,
+    "cache_read_tokens": 1031602,
+    "output_tokens": 28422,
+    "thinking_tokens": 5151,
+    "total_tools": 33,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 6,
+      "run_command": 15,
+      "update_steps": 5,
+      "write_file": 3,
+      "edit_file": 4
+    },
+    "flags": [],
+    "recorded_gate": {
+      "passed": true,
+      "check_types": [],
+      "time_scope": "recorded check"
+    }
+  },
+  {
+    "id": "F1-B",
+    "task": "F1",
+    "arm": "b",
+    "batch": "core",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 248.66,
+    "input_tokens": 103352,
+    "cache_read_tokens": 1149985,
+    "output_tokens": 35194,
+    "thinking_tokens": 9097,
+    "total_tools": 37,
+    "research_calls": 3,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 6,
+      "update_steps": 5,
+      "mcp_exa_web_search_exa": 3,
+      "run_command": 15,
+      "write_file": 4,
+      "edit_file": 4
+    },
+    "flags": [
+      "later-post-leak-verification-excluded"
+    ],
+    "recorded_gate": {
+      "passed": true,
+      "check_types": [],
+      "time_scope": "later rerun (excluded)"
+    }
+  },
+  {
+    "id": "F1-C",
+    "task": "F1",
+    "arm": "c",
+    "batch": "core",
+    "status": "SUCCESS/SUCCESS",
+    "wall_s": 365.28,
+    "input_tokens": 144387,
+    "cache_read_tokens": 1130565,
+    "output_tokens": 36236,
+    "thinking_tokens": 11020,
+    "research_calls": 3,
+    "flags": [],
+    "stage1": {
+      "status": "SUCCESS",
+      "input_tokens": 40438,
+      "cache_read_tokens": 118999,
+      "output_tokens": 8086,
+      "thinking_tokens": 3034,
+      "total_tools": 8,
+      "research_calls": 3,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 4,
+        "mcp_exa_web_search_exa": 3,
+        "write_file": 1
+      },
+      "wall_s": 82.69
+    },
+    "stage2": {
+      "status": "SUCCESS",
+      "input_tokens": 103949,
+      "cache_read_tokens": 1011566,
+      "output_tokens": 28150,
+      "thinking_tokens": 7986,
+      "total_tools": 41,
+      "research_calls": 0,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 6,
+        "run_command": 18,
+        "update_steps": 5,
+        "write_file": 7,
+        "manage_task": 3,
+        "edit_file": 2
+      },
+      "wall_s": 282.59
+    },
+    "recorded_gate": {
+      "passed": true,
+      "check_types": [
+        "pytest",
+        "unittest"
+      ],
+      "time_scope": "recorded check"
+    }
+  },
+  {
+    "id": "F2-A",
+    "task": "F2",
+    "arm": "a",
+    "batch": "core",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 205.35,
+    "input_tokens": 76913,
+    "cache_read_tokens": 638381,
+    "output_tokens": 42136,
+    "thinking_tokens": 4465,
+    "total_tools": 20,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 3,
+      "update_steps": 6,
+      "write_file": 9,
+      "edit_file": 1
+    },
+    "flags": [],
+    "recorded_gate": {
+      "passed": true,
+      "check_types": [],
+      "time_scope": "recorded check"
+    }
+  },
+  {
+    "id": "F2-B",
+    "task": "F2",
+    "arm": "b",
+    "batch": "core",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 288.47,
+    "input_tokens": 95350,
+    "cache_read_tokens": 1032521,
+    "output_tokens": 49479,
+    "thinking_tokens": 5092,
+    "total_tools": 24,
+    "research_calls": 3,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "update_steps": 5,
+      "mcp_exa_web_search_exa": 3,
+      "write_file": 9,
+      "run_command": 5,
+      "edit_file": 1
+    },
+    "flags": [],
+    "recorded_gate": {
+      "passed": true,
+      "check_types": [],
+      "time_scope": "recorded check"
+    }
+  },
+  {
+    "id": "F2-C",
+    "task": "F2",
+    "arm": "c",
+    "batch": "core",
+    "status": "SUCCESS/SUCCESS",
+    "wall_s": 280.12,
+    "input_tokens": 113143,
+    "cache_read_tokens": 607081,
+    "output_tokens": 46286,
+    "thinking_tokens": 8854,
+    "research_calls": 3,
+    "flags": [],
+    "stage1": {
+      "status": "SUCCESS",
+      "input_tokens": 33850,
+      "cache_read_tokens": 59217,
+      "output_tokens": 7290,
+      "thinking_tokens": 3223,
+      "total_tools": 5,
+      "research_calls": 3,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 1,
+        "mcp_exa_web_search_exa": 3,
+        "write_file": 1
+      },
+      "wall_s": 61.26
+    },
+    "stage2": {
+      "status": "SUCCESS",
+      "input_tokens": 79293,
+      "cache_read_tokens": 547864,
+      "output_tokens": 38996,
+      "thinking_tokens": 5631,
+      "total_tools": 29,
+      "research_calls": 0,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 2,
+        "run_command": 7,
+        "update_steps": 5,
+        "write_file": 14,
+        "edit_file": 1
+      },
+      "wall_s": 218.86
+    },
+    "recorded_gate": {
+      "passed": true,
+      "check_types": [],
+      "time_scope": "recorded check"
+    }
+  },
+  {
+    "id": "F3-A",
+    "task": "F3",
+    "arm": "a",
+    "batch": "core",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 128.13,
+    "input_tokens": 61777,
+    "cache_read_tokens": 310335,
+    "output_tokens": 19415,
+    "thinking_tokens": 5380,
+    "total_tools": 17,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 9,
+      "update_steps": 4,
+      "write_file": 2
+    },
+    "flags": [],
+    "recorded_gate": {
+      "passed": true,
+      "check_types": [],
+      "time_scope": "recorded check"
+    }
+  },
+  {
+    "id": "F3-B",
+    "task": "F3",
+    "arm": "b",
+    "batch": "core",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 157.2,
+    "input_tokens": 70157,
+    "cache_read_tokens": 461900,
+    "output_tokens": 21080,
+    "thinking_tokens": 4827,
+    "total_tools": 23,
+    "research_calls": 3,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 9,
+      "update_steps": 6,
+      "mcp_exa_web_search_exa": 3,
+      "write_file": 3
+    },
+    "flags": [],
+    "recorded_gate": {
+      "passed": true,
+      "check_types": [],
+      "time_scope": "recorded check"
+    }
+  },
+  {
+    "id": "F3-C",
+    "task": "F3",
+    "arm": "c",
+    "batch": "core",
+    "status": "SUCCESS/SUCCESS",
+    "wall_s": 208.67,
+    "input_tokens": 112102,
+    "cache_read_tokens": 608392,
+    "output_tokens": 29156,
+    "thinking_tokens": 9175,
+    "research_calls": 3,
+    "flags": [],
+    "stage1": {
+      "status": "SUCCESS",
+      "input_tokens": 38787,
+      "cache_read_tokens": 90618,
+      "output_tokens": 9312,
+      "thinking_tokens": 3770,
+      "total_tools": 6,
+      "research_calls": 3,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 2,
+        "mcp_exa_web_search_exa": 3,
+        "write_file": 1
+      },
+      "wall_s": 67.55
+    },
+    "stage2": {
+      "status": "SUCCESS",
+      "input_tokens": 73315,
+      "cache_read_tokens": 517774,
+      "output_tokens": 19844,
+      "thinking_tokens": 5405,
+      "total_tools": 22,
+      "research_calls": 0,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 4,
+        "run_command": 9,
+        "update_steps": 5,
+        "write_file": 3,
+        "edit_file": 1
+      },
+      "wall_s": 141.12
+    },
+    "recorded_gate": {
+      "passed": true,
+      "check_types": [],
+      "time_scope": "recorded check"
+    }
+  },
+  {
+    "id": "F4-A",
+    "task": "F4",
+    "arm": "a",
+    "batch": "core",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 191.0,
+    "input_tokens": 80026,
+    "cache_read_tokens": 582753,
+    "output_tokens": 33510,
+    "thinking_tokens": 4735,
+    "total_tools": 20,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 8,
+      "update_steps": 4,
+      "write_file": 5,
+      "edit_file": 1
+    },
+    "flags": [],
+    "recorded_gate": {
+      "passed": true,
+      "check_types": [],
+      "time_scope": "recorded check"
+    }
+  },
+  {
+    "id": "F4-B",
+    "task": "F4",
+    "arm": "b",
+    "batch": "core",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 200.04,
+    "input_tokens": 111184,
+    "cache_read_tokens": 364614,
+    "output_tokens": 36522,
+    "thinking_tokens": 5498,
+    "total_tools": 22,
+    "research_calls": 2,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 5,
+      "update_steps": 7,
+      "mcp_exa_web_search_exa": 2,
+      "write_file": 6
+    },
+    "flags": [],
+    "recorded_gate": {
+      "passed": true,
+      "check_types": [],
+      "time_scope": "recorded check"
+    }
+  },
+  {
+    "id": "F4-C",
+    "task": "F4",
+    "arm": "c",
+    "batch": "core",
+    "status": "SUCCESS/SUCCESS",
+    "wall_s": 240.95,
+    "input_tokens": 111964,
+    "cache_read_tokens": 468988,
+    "output_tokens": 42708,
+    "thinking_tokens": 8915,
+    "research_calls": 3,
+    "flags": [],
+    "stage1": {
+      "status": "SUCCESS",
+      "input_tokens": 38712,
+      "cache_read_tokens": 77255,
+      "output_tokens": 9327,
+      "thinking_tokens": 4142,
+      "total_tools": 6,
+      "research_calls": 3,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 2,
+        "mcp_exa_web_search_exa": 3,
+        "write_file": 1
+      },
+      "wall_s": 81.25
+    },
+    "stage2": {
+      "status": "SUCCESS",
+      "input_tokens": 73252,
+      "cache_read_tokens": 391733,
+      "output_tokens": 33381,
+      "thinking_tokens": 4773,
+      "total_tools": 20,
+      "research_calls": 0,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 3,
+        "run_command": 9,
+        "update_steps": 5,
+        "write_file": 3
+      },
+      "wall_s": 159.7
+    },
+    "recorded_gate": {
+      "passed": true,
+      "check_types": [],
+      "time_scope": "recorded check"
+    }
+  },
+  {
+    "id": "F1-B_R2",
+    "task": "F1",
+    "arm": "b_r2",
+    "batch": "follow-up",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 243.5,
+    "input_tokens": 98726,
+    "cache_read_tokens": 949608,
+    "output_tokens": 26810,
+    "thinking_tokens": 6424,
+    "total_tools": 33,
+    "research_calls": 3,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 5,
+      "update_steps": 5,
+      "run_command": 14,
+      "mcp_exa_web_search_exa": 3,
+      "write_file": 4,
+      "edit_file": 2
+    },
+    "flags": [
+      "wrote-dependencies-to-host",
+      "exclude-from-isolated-timing-inference"
+    ]
+  },
+  {
+    "id": "F1-B_R3",
+    "task": "F1",
+    "arm": "b_r3",
+    "batch": "follow-up",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 173.5,
+    "input_tokens": 67904,
+    "cache_read_tokens": 480053,
+    "output_tokens": 21368,
+    "thinking_tokens": 4096,
+    "total_tools": 27,
+    "research_calls": 2,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 4,
+      "run_command": 10,
+      "update_steps": 6,
+      "mcp_exa_web_search_exa": 2,
+      "write_file": 4,
+      "edit_file": 1
+    },
+    "flags": [
+      "reused-leaked-host-dependencies",
+      "exclude-from-isolated-timing-inference"
+    ]
+  },
+  {
+    "id": "F1-C_CONTAM",
+    "task": "F1",
+    "arm": "c_contam",
+    "batch": "follow-up",
+    "status": "SUCCESS/SUCCESS",
+    "wall_s": 344.93,
+    "input_tokens": 143945,
+    "cache_read_tokens": 1332533,
+    "output_tokens": 38617,
+    "thinking_tokens": 10115,
+    "research_calls": 3,
+    "flags": [
+      "deliberately-injected-implementation-preset"
+    ],
+    "stage1": {
+      "status": "SUCCESS",
+      "input_tokens": 34426,
+      "cache_read_tokens": 59712,
+      "output_tokens": 7583,
+      "thinking_tokens": 2415,
+      "total_tools": 5,
+      "research_calls": 3,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 1,
+        "mcp_exa_web_search_exa": 3,
+        "write_file": 1
+      },
+      "wall_s": 99.61
+    },
+    "stage2": {
+      "status": "SUCCESS",
+      "input_tokens": 109519,
+      "cache_read_tokens": 1272821,
+      "output_tokens": 31034,
+      "thinking_tokens": 7700,
+      "total_tools": 37,
+      "research_calls": 0,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 8,
+        "update_steps": 5,
+        "run_command": 17,
+        "write_file": 3,
+        "edit_file": 4
+      },
+      "wall_s": 245.32
+    }
+  },
+  {
+    "id": "F1-C_R2",
+    "task": "F1",
+    "arm": "c_r2",
+    "batch": "follow-up",
+    "status": "SUCCESS/SUCCESS",
+    "wall_s": 213.57,
+    "input_tokens": 111695,
+    "cache_read_tokens": 622927,
+    "output_tokens": 28923,
+    "thinking_tokens": 5925,
+    "research_calls": 3,
+    "flags": [
+      "reused-leaked-host-dependencies",
+      "exclude-from-isolated-timing-inference"
+    ],
+    "stage1": {
+      "status": "SUCCESS",
+      "input_tokens": 34187,
+      "cache_read_tokens": 60283,
+      "output_tokens": 6830,
+      "thinking_tokens": 1884,
+      "total_tools": 5,
+      "research_calls": 3,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 1,
+        "mcp_exa_web_search_exa": 3,
+        "write_file": 1
+      },
+      "wall_s": 61.14
+    },
+    "stage2": {
+      "status": "SUCCESS",
+      "input_tokens": 77508,
+      "cache_read_tokens": 562644,
+      "output_tokens": 22093,
+      "thinking_tokens": 4041,
+      "total_tools": 22,
+      "research_calls": 0,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 5,
+        "run_command": 7,
+        "update_steps": 6,
+        "write_file": 3,
+        "edit_file": 1
+      },
+      "wall_s": 152.43
+    }
+  },
+  {
+    "id": "F1-C_R3",
+    "task": "F1",
+    "arm": "c_r3",
+    "batch": "follow-up",
+    "status": "SUCCESS/SUCCESS",
+    "wall_s": 234.23,
+    "input_tokens": 103632,
+    "cache_read_tokens": 486428,
+    "output_tokens": 31662,
+    "thinking_tokens": 6703,
+    "research_calls": 3,
+    "flags": [
+      "reused-leaked-host-dependencies",
+      "exclude-from-isolated-timing-inference"
+    ],
+    "stage1": {
+      "status": "SUCCESS",
+      "input_tokens": 35016,
+      "cache_read_tokens": 59780,
+      "output_tokens": 8085,
+      "thinking_tokens": 2415,
+      "total_tools": 5,
+      "research_calls": 3,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 1,
+        "mcp_exa_web_search_exa": 3,
+        "write_file": 1
+      },
+      "wall_s": 70.47
+    },
+    "stage2": {
+      "status": "SUCCESS",
+      "input_tokens": 68616,
+      "cache_read_tokens": 426648,
+      "output_tokens": 23577,
+      "thinking_tokens": 4288,
+      "total_tools": 21,
+      "research_calls": 0,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 6,
+        "run_command": 6,
+        "update_steps": 6,
+        "write_file": 3
+      },
+      "wall_s": 163.76
+    }
+  },
+  {
+    "id": "F2-C_CONTAM",
+    "task": "F2",
+    "arm": "c_contam",
+    "batch": "follow-up",
+    "status": "SUCCESS/SUCCESS",
+    "wall_s": 444.69,
+    "input_tokens": 210831,
+    "cache_read_tokens": 1477389,
+    "output_tokens": 55207,
+    "thinking_tokens": 13278,
+    "research_calls": 3,
+    "flags": [
+      "deliberately-injected-implementation-preset"
+    ],
+    "stage1": {
+      "status": "SUCCESS",
+      "input_tokens": 36192,
+      "cache_read_tokens": 60137,
+      "output_tokens": 9171,
+      "thinking_tokens": 4177,
+      "total_tools": 5,
+      "research_calls": 3,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 1,
+        "mcp_exa_web_search_exa": 3,
+        "write_file": 1
+      },
+      "wall_s": 108.82
+    },
+    "stage2": {
+      "status": "SUCCESS",
+      "input_tokens": 174639,
+      "cache_read_tokens": 1417252,
+      "output_tokens": 46036,
+      "thinking_tokens": 9101,
+      "total_tools": 41,
+      "research_calls": 0,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 2,
+        "run_command": 17,
+        "update_steps": 6,
+        "write_file": 10,
+        "edit_file": 6
+      },
+      "wall_s": 335.87
+    }
+  },
+  {
+    "id": "F3-C_CONTAM",
+    "task": "F3",
+    "arm": "c_contam",
+    "batch": "follow-up",
+    "status": "SUCCESS/SUCCESS",
+    "wall_s": 280.98,
+    "input_tokens": 177257,
+    "cache_read_tokens": 707439,
+    "output_tokens": 33576,
+    "thinking_tokens": 10339,
+    "research_calls": 3,
+    "flags": [
+      "deliberately-injected-implementation-preset"
+    ],
+    "stage1": {
+      "status": "SUCCESS",
+      "input_tokens": 49874,
+      "cache_read_tokens": 148075,
+      "output_tokens": 9011,
+      "thinking_tokens": 3446,
+      "total_tools": 12,
+      "research_calls": 3,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 4,
+        "update_steps": 4,
+        "mcp_exa_web_search_exa": 3,
+        "write_file": 1
+      },
+      "wall_s": 111.39
+    },
+    "stage2": {
+      "status": "SUCCESS",
+      "input_tokens": 127383,
+      "cache_read_tokens": 559364,
+      "output_tokens": 24565,
+      "thinking_tokens": 6893,
+      "total_tools": 31,
+      "research_calls": 0,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 9,
+        "update_steps": 5,
+        "run_command": 11,
+        "write_file": 2,
+        "edit_file": 4
+      },
+      "wall_s": 169.59
+    }
+  },
+  {
+    "id": "F4-C_CONTAM",
+    "task": "F4",
+    "arm": "c_contam",
+    "batch": "follow-up",
+    "status": "SUCCESS/SUCCESS",
+    "wall_s": 227.2,
+    "input_tokens": 104387,
+    "cache_read_tokens": 411154,
+    "output_tokens": 40734,
+    "thinking_tokens": 10758,
+    "research_calls": 3,
+    "flags": [
+      "deliberately-injected-implementation-preset"
+    ],
+    "stage1": {
+      "status": "SUCCESS",
+      "input_tokens": 39927,
+      "cache_read_tokens": 88280,
+      "output_tokens": 8954,
+      "thinking_tokens": 3865,
+      "total_tools": 6,
+      "research_calls": 3,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 2,
+        "mcp_exa_web_search_exa": 3,
+        "write_file": 1
+      },
+      "wall_s": 78.88
+    },
+    "stage2": {
+      "status": "SUCCESS",
+      "input_tokens": 64460,
+      "cache_read_tokens": 322874,
+      "output_tokens": 31780,
+      "thinking_tokens": 6893,
+      "total_tools": 18,
+      "research_calls": 0,
+      "subagent_calls": 0,
+      "tool_counts": {
+        "read_file": 3,
+        "run_command": 5,
+        "update_steps": 4,
+        "write_file": 6
+      },
+      "wall_s": 148.32
+    }
+  }
+]

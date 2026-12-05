@@ -2,6 +2,12 @@
 
 A core goal of this repository is documenting **what did not work or was actively discarded**, alongside exact failure modes and non-extrapolation boundaries.
 
+## 2026-12-05 follow-up
+
+- Selective external structure searches improved timely evidence on D4/D8, but matched the baseline at 49/60 on the six main open tasks. Internal self-check scored 46/60. D6 triggered search in every arm and D5 stayed at zero. [Domain findings](04-domain-blind-spots.md)
+- Goal-first research alone did not guarantee improved implementation. The two-stage condition cost more, and context cleanliness and extra compute changed alongside isolation. Preset injection increased costs and produced mixed downstream results. Host dependency leakage invalidated the isolated timing comparison for the four F1 repeats. [Framing findings](05-goal-framing-and-implementation.md)
+- Verification has different strength across tasks. Syntax, fixture and contract checks did not establish browser visual fidelity, production signing, screen-reader quality or full-scale interaction latency. Review preserved a sensible downgrade in the three-case comparison. A reviewer can still miss an undocumented and untried way to satisfy a constraint. [Conversion findings](06-research-to-delivery.md)
+
 ---
 
 ## 1. Consolidated Negative & Null Results

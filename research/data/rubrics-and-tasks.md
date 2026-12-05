@@ -2,6 +2,8 @@
 
 This directory contains sanitized structured metrics extracted directly from the original experiment outputs (with conversation UUIDs, local filesystem paths, and raw session transcripts stripped), alongside the task definitions and frozen evaluation criteria used in the core studies.
 
+The [2026-12-05 data and reproduction guide](2026-12-05/README.md) covers studies 04–06, the 50 new records, frozen rubrics, protocols and public fixture checks.
+
 ## Structured Metric Files
 
 - [`retrieval-ab-metrics.json`](retrieval-ab-metrics.json): Per-task latencies, tool sequences, token counts, spillovers, and direct-URL flags for `A_baseline` vs `B1_regression` vs `B2_final` (`T1–T4`), plus the 4-category keyed/fallback verification runs (`Q1–Q4`). *(Note: `Q4_auto` records `total_s: 30.4` for the parent dispatch turn only; total end-to-end wall time including the 4 parallel subagents exceeded `190s`, as reported in `01-retrieval-infrastructure.md`.)*

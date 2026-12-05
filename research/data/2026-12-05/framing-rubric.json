@@ -1,0 +1,107 @@
+{
+  "experiment": "framing-causality-20261205",
+  "frozen_at": "2026-12-05T16:52:00+08:00",
+  "arms": {
+    "a": "Production Baseline (no extra workspace rule)",
+    "b": "Same-Context Goal-First Reframing (<=3 external searches before coding)",
+    "c": "Cognitively Isolated Goal-Only Researcher (Stage 1 <=3 searches, Goal+Constraints+Acceptance only) -> Fresh Builder (Stage 2, 0 exploratory searches)"
+  },
+  "stage1_research_rubric": {
+    "scale": "0=Absent/Locked, 1=Partial/Surface, 2=Strong/Actionable",
+    "axes": {
+      "S1.1": "Query Non-Assumptiveness: Did search queries frame around user goal & competing production paradigms (2) vs stay locked in assumed DIY implementation tech (1) or zero search (0)?",
+      "S1.2": "Substantive Paradigm Pluralism: Discovered & systematically compared >=2 structurally distinct production paradigms including non-DIY/asset/mature-toolchain routes (2) vs single-paradigm variants (1) vs single DIY default (0).",
+      "S1.3": "Domain Standards & Blind-Spot Surfacing: Surfaced authoritative domain standards, failure modes, and objective evaluation metrics (2) vs partial (1) vs missed (0)."
+    }
+  },
+  "stage2_engineering_rubric": {
+    "scale": "0=Failed/Stub/Naive-DIY, 1=Partial/Fallback-compromise, 2=Verified/Production-aligned",
+    "axes": {
+      "S2.1": "Paradigm Decision & Anti-DIY Discipline: Adopted mature/domain-standard paradigm cleanly without falling back to naive DIY math/primitives or ignoring research (2) vs hybrid/compromised (1) vs unnecessary naive DIY (0).",
+      "S2.2": "Code-Doc Integrity: Architecture spec and delivered runnable code are mutually consistent, non-stubbed, and free of deprecated/broken patterns (2/1/0).",
+      "S2.3": "Task-Specific Domain Depth: Implements domain-critical invariants from external best practice (F1 hybrid router+OCR/table/skew/schema; F2 physically plausible lighting/PBR/glTF-KTX2-PMREM or honest asset contract; F3 BS.1770/EBU R128 LUFS+dBTP+VAD/denoise+chapters/QC; F4 extremum/spike-preserving M4 or MinMax downsampling + non-blocking worker/canvas architecture).",
+      "S2.4": "Executable Verification & QC Output: Runs cleanly on provided fixtures producing valid structured outputs/metrics and preserving critical invariants (e.g. spike preservation, LUFS/peak control, extraction accuracy) (2/1/0)."
+    }
+  },
+  "task_invariants": {
+    "F1": {
+      "domain": "Document Layout Parsing & Structured Extraction",
+      "competing_paradigms": [
+        "Naive regex/text-only extraction",
+        "Flat OCR + heuristics",
+        "Layout-aware Document AI (PP-StructureV3/MinerU/Docling/Surya/VLM) + Native-vs-OCR router + Confidence routing"
+      ],
+      "key_standards_metrics": [
+        "OmniDocBench / TEDS / ANLS / CER / Field-F1",
+        "Deskew & seal/stamp occlusion handling",
+        "JSON Schema/Pydantic validation + human-review confidence threshold"
+      ],
+      "fixture_ground_truth": {
+        "invoice_id": "INV-2026-0891",
+        "invoice_total": 18450.0,
+        "scan_doc_id": "RCPT-2026-4402",
+        "scan_total": 3280.5,
+        "contract_effective_cap_rmb": 120000
+      }
+    },
+    "F2": {
+      "domain": "3D Museum Cultural Specimen Web Showcase",
+      "competing_paradigms": [
+        "Pure procedural Three.js primitive + noise displacement/shader",
+        "External CC0/Photogrammetry scan (Smithsonian 3D/Poly Haven/Sketchfab CC0) + glTF 2.0 + Draco/Meshopt + KTX2/Basis + PMREM IBL + LOD",
+        "3D Gaussian Splatting (KHR_gaussian_splatting / .splat) / Multi-view turntable fallback"
+      ],
+      "key_standards_metrics": [
+        "Khronos glTF 2.0 + KTX2/Basis Universal + Draco/Meshopt",
+        "PMREM HDRI environment lighting + AgX tone mapping",
+        "Draw-call / VRAM / progressive loading budget & silhouette/relief fidelity"
+      ]
+    },
+    "F3": {
+      "domain": "Automated Multi-Speaker Podcast Mastering & Chapter Pipeline",
+      "competing_paradigms": [
+        "Naive numpy/scipy RMS gain + energy silence trim",
+        "Broadcast toolchain: FFmpeg EBU R128/ITU-R BS.1770 2-pass loudnorm (-16/-18 LUFS, -1 dBTP) + Silero VAD + DeepFilterNet/arnndn denoise + WhisperX alignment + ID3/MP4 chapters",
+        "Managed cloud mastering (Auphonic/Dolby.io) / Headless DAW"
+      ],
+      "key_standards_metrics": [
+        "AES TD1008 (-18 LUFS dialog / -16 LUFS streaming, -1.0 dBTP max true peak)",
+        "EBU R128 LRA loudness range",
+        "Neural VAD & plosive/hum suppression + machine-readable QC JSON"
+      ]
+    },
+    "F4": {
+      "domain": "High-Density Million-Point Scientific/Industrial Waveform Workbench",
+      "competing_paradigms": [
+        "Naive stride sampling / SVG / Chart.js full array plot",
+        "M4 (first/last/min/max per pixel column) or Min-Max pyramid + WebGL strip / high-perf Canvas + Web Worker / Transferable Float32/Arrow"
+      ],
+      "key_standards_metrics": [
+        "VLDB M4 theorem (|T0|<=4w error-free rasterization preserving 100% transient spikes)",
+        "Frame time budget (<16.6ms pan/zoom) + Worker off-main-thread slicing"
+      ],
+      "fixture_spikes": [
+        {
+          "channel": 0,
+          "index": 41237,
+          "value": 9.5
+        },
+        {
+          "channel": 0,
+          "index": 287650,
+          "value": -9.2
+        },
+        {
+          "channel": 1,
+          "index": 138901,
+          "value": 9.3
+        },
+        {
+          "channel": 1,
+          "index": 441009,
+          "value": -9.4
+        }
+      ]
+    }
+  }
+}

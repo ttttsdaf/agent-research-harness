@@ -1,0 +1,68 @@
+[
+  {
+    "id": "F1-B-review-A",
+    "case": "F1-B",
+    "arm": "a",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 78.98,
+    "input_tokens": 55262,
+    "output_tokens": 9994,
+    "output_chars": 7011
+  },
+  {
+    "id": "F1-B-review-B",
+    "case": "F1-B",
+    "arm": "b",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 60.53,
+    "input_tokens": 51807,
+    "output_tokens": 7681,
+    "output_chars": 6506
+  },
+  {
+    "id": "F2-B-review-A",
+    "case": "F2-B",
+    "arm": "a",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 94.05,
+    "input_tokens": 81686,
+    "output_tokens": 12426,
+    "output_chars": 6282
+  },
+  {
+    "id": "F2-B-review-B",
+    "case": "F2-B",
+    "arm": "b",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 59.8,
+    "input_tokens": 71662,
+    "output_tokens": 10337,
+    "output_chars": 5693
+  },
+  {
+    "id": "F2-C-review-A",
+    "case": "F2-C",
+    "arm": "a",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 79.86,
+    "input_tokens": 76983,
+    "output_tokens": 10029,
+    "output_chars": 5334
+  },
+  {
+    "id": "F2-C-review-B",
+    "case": "F2-C",
+    "arm": "b",
+    "status": "SUCCESS",
+    "rc": 0,
+    "wall_s": 66.36,
+    "input_tokens": 74563,
+    "output_tokens": 10278,
+    "output_chars": 6420
+  }
+]

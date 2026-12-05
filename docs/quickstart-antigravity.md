@@ -99,3 +99,12 @@ Restart Antigravity (so `mcp_config.json` reloads), open a **new conversation**,
 ## 7. Rollback
 
 Restore your backup from step 2 and re-run `python scripts/audit_config.py`.
+
+## 8. On-demand role changes in v0.2
+
+Both editions keep the same install paths. Select one edition and update its two files under `agents/` when upgrading from v0.1. The archived experiment overlays and rubrics in `research/data/` are reproduction resources.
+
+- For `web-researcher`, pass the outcome, input and output, hard constraints and validation target for an unfamiliar or costly choice. Check that the returned research compares feasible resource reuse, professional toolchains or standards, and custom implementation where each is relevant.
+- For `independent-reviewer`, provide the requirement, evidence brief, design and delivered artifact. Ask for evidence on any downgraded route, unwired contract and unvalidated objective.
+
+The original live smoke tests describe the v0.1 configuration. Run fresh checks after upgrading when role behavior matters. [On-demand workflow](research-methods.md) · [Source and verification status](provenance-and-sanitization.md)

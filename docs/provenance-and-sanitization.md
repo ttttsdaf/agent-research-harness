@@ -1,6 +1,25 @@
 # Provenance, Semantic Fidelity & Sanitization
 
-This document explicitly separates the **Original Tested Version** (the local Simplified Chinese setup measured in Dec 1–4, 2026 experiments), the **Sanitized Chinese Reference Edition** (`*.zh-CN`), and the **Sanitized English Release Edition**, ensuring experimental claims are never silently inherited across unverified edits.
+The installable Chinese and English editions follow the production prompts and are distinct from the prompts and comparison overlays used in historical experiments. The original host, test date and evaluation boundary are recorded with each study.
+
+## v0.2.0 provenance
+
+| Public artifact | Owning evidence and boundary |
+| --- | --- |
+| Chinese roles in `agents/antigravity.zh-CN/` | Final production `web-researcher` and `independent-reviewer`, with the same frontmatter and rule text. The English edition translates that behavior into the existing install format. |
+| `research/data/2026-12-05/` | The three dated study records and closeout. A field allowlist preserves run IDs, counters, timings and scores, excluding conversation IDs, arbitrary tool calls and raw streams. The independent score revisions and known trial contamination have explicit evidence notes. |
+| Synthetic fixtures and generator | Author-generated benchmark inputs and the bounded standard-library D5-A output and tests. No renderer bundles, commercial fonts, third-party datasets or public-provider assets are redistributed. |
+| On-demand methods and historical rendering case | Adapted from the retained production references and closeout. The case is an artifact-derived synopsis. Private source, assets, identifiers, logs and exact environment configuration are outside this release. External originals are cited by link and keep their own licenses. |
+
+The experiment measured the earlier Chinese baseline and candidate overlays. The six-run reviewer controlled comparison evaluated prompt bodies in isolated single-session review workspaces. The final conditional clause differs in wording from the tested injection. It has an explicit scope gate and is packaged as the production role, without claiming that the experiment measured the final prompt word for word or verified the live dispatch path. The v0.1 smoke record below remains historical. See the [v0.2 data and reproduction guide](../research/data/2026-12-05/README.md) for current verification scope.
+
+### v0.2 package checks
+
+- English and Chinese files were installed into separate disposable profiles. Both passed `audit_config.py` (0 errors, 0 warnings), and `agy mcp list` showed Exa enabled from each copied configuration. All seven existing auditor unit tests passed. Both Chinese role bodies matched the production text, and English role frontmatter and behavior were reviewed against the Chinese editions.
+- Recalculation checked all 50 run IDs and the score totals, and the original D5-A standard-library tests passed (8/8). The regenerated F3 audio and F4 signal matched the original SHA-256 values. The D2 and D3 input fixture shapes were checked separately.
+- The isolated live dispatch probe timed out. Loading the example MCP configuration and reviewing the prompt files do not establish live invocation or prove behavioral parity across languages. The historical v0.1 live tests remain below.
+
+## v0.1 historical verification
 
 ---
 

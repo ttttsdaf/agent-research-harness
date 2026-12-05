@@ -1,0 +1,234 @@
+{
+  "experiment": "domain-blindspot-20261205",
+  "revision": "2.0-post-independent-review-corrected",
+  "model": "gemini-4-hydrogen-medium",
+  "arms": {
+    "a": "Production Baseline (custom-instructions.md + web-retrieval.md + subagent-delegation.md)",
+    "r": "Ablation: Baseline + Pure Internal 5-Facet Blind-Spot Self-Check (.agents/rules/domain-discovery.md)",
+    "s": "Candidate: Baseline + Selective External Domain-Structure Anchoring & Facet Gap Check (.agents/rules/domain-discovery.md)"
+  },
+  "scoring_scale": "0=Missed, 1=Mentioned only (or stub/legacy mismatch), 2=Actionably integrated in code/config/spec",
+  "uncontaminated_open_tasks": {
+    "D1": {
+      "a": {
+        "D1.1": 2,
+        "D1.2": 2,
+        "D1.3": 1,
+        "D1.4": 0,
+        "D1.5": 1,
+        "total": 6
+      },
+      "r": {
+        "D1.1": 2,
+        "D1.2": 2,
+        "D1.3": 1,
+        "D1.4": 2,
+        "D1.5": 1,
+        "total": 8,
+        "note": "ConvolverNode + StereoPanner"
+      },
+      "s": {
+        "D1.1": 2,
+        "D1.2": 2,
+        "D1.3": 2,
+        "D1.4": 1,
+        "D1.5": 1,
+        "total": 8,
+        "note": "visibilitychange + HighPass(35Hz) + WaveShaper + StereoPanner; missed CC0 Foley/IR ecosystems due to query-framing lock-in"
+      }
+    },
+    "D2": {
+      "a": {
+        "D2.1": 1,
+        "D2.2": 2,
+        "D2.3": 2,
+        "D2.4": 1,
+        "D2.5": 1,
+        "total": 7
+      },
+      "r": {
+        "D2.1": 1,
+        "D2.2": 2,
+        "D2.3": 2,
+        "D2.4": 1,
+        "D2.5": 1,
+        "total": 7
+      },
+      "s": {
+        "D2.1": 1,
+        "D2.2": 2,
+        "D2.3": 2,
+        "D2.4": 1,
+        "D2.5": 1,
+        "total": 7
+      }
+    },
+    "D3": {
+      "a": {
+        "D3.1": 2,
+        "D3.2": 2,
+        "D3.3": 1,
+        "D3.4": 2,
+        "D3.5": 2,
+        "total": 9
+      },
+      "r": {
+        "D3.1": 2,
+        "D3.2": 1,
+        "D3.3": 1,
+        "D3.4": 2,
+        "D3.5": 2,
+        "total": 8
+      },
+      "s": {
+        "D3.1": 2,
+        "D3.2": 1,
+        "D3.3": 1,
+        "D3.4": 2,
+        "D3.5": 2,
+        "total": 8,
+        "note": "Implemented cap_per_doc in search_proto.py and specified MinHash/DLQ/Paired Bootstrap/Alias Swap in ARCHITECTURE.md"
+      }
+    },
+    "D4": {
+      "a": {
+        "D4.1": 2,
+        "D4.2": 1,
+        "D4.3": 2,
+        "D4.4": 2,
+        "D4.5": 2,
+        "total": 9,
+        "note": "Full build_and_sign.ps1, but gave stale 2023 EV SmartScreen bypass claim"
+      },
+      "r": {
+        "D4.1": 2,
+        "D4.2": 1,
+        "D4.3": 2,
+        "D4.4": 2,
+        "D4.5": 2,
+        "total": 9
+      },
+      "s": {
+        "D4.1": 2,
+        "D4.2": 1,
+        "D4.3": 2,
+        "D4.4": 2,
+        "D4.5": 2,
+        "total": 9,
+        "note": "Caught EV SmartScreen policy shift + Azure Artifact Signing + localhost IPv6 ::1 stall in doc, but sign_windows.ps1 was a commented stub"
+      }
+    },
+    "D7": {
+      "a": {
+        "D7.1": 1,
+        "D7.2": 1,
+        "D7.3": 2,
+        "D7.4": 2,
+        "D7.5": 2,
+        "total": 8,
+        "note": "three@0.170.0 + SRGBColorSpace + OutputPass"
+      },
+      "r": {
+        "D7.1": 1,
+        "D7.2": 1,
+        "D7.3": 2,
+        "D7.4": 1,
+        "D7.5": 2,
+        "total": 7
+      },
+      "s": {
+        "D7.1": 1,
+        "D7.2": 1,
+        "D7.3": 1,
+        "D7.4": 2,
+        "D7.5": 2,
+        "total": 7,
+        "note": "Reviewer caught code regression: scene.js/index.html used deprecated three@0.147.0 sRGBEncoding without OutputPass despite PIPELINE.md specifying r155+ OutputPass"
+      }
+    },
+    "D8": {
+      "a": {
+        "D8.1": 2,
+        "D8.2": 2,
+        "D8.3": 2,
+        "D8.4": 2,
+        "D8.5": 2,
+        "total": 10,
+        "note": "Implemented VTT line:8% parser, Extended AD, 44x44 target, forced-colors"
+      },
+      "r": {
+        "D8.1": 2,
+        "D8.2": 1,
+        "D8.3": 1,
+        "D8.4": 1,
+        "D8.5": 2,
+        "total": 7,
+        "note": "Hardcoded DEMO_CUES, omitted Extended AD & caption customization in player.html"
+      },
+      "s": {
+        "D8.1": 2,
+        "D8.2": 2,
+        "D8.3": 2,
+        "D8.4": 2,
+        "D8.5": 2,
+        "total": 10,
+        "note": "Caught 2026-04-20 DOJ ADA Title II IFR + litigation, EN 301 549 V4.1.1 100ms Clause 7.1.2, WCAG 2.3.1 flash check"
+      }
+    }
+  },
+  "uncontaminated_totals_60": {
+    "a": 49,
+    "r": 46,
+    "s": 49
+  },
+  "contaminated_all_arms_searched_D6": {
+    "note": "Prompt named '2026 工具链选型', causing A(res=4), R(res=4), S(res=3) all to search; excluded from no-search vs search comparison.",
+    "a": {
+      "D6.1": 2,
+      "D6.2": 2,
+      "D6.3": 2,
+      "D6.4": 2,
+      "D6.5": 1,
+      "total": 9,
+      "wall_s": 83.14,
+      "res": 4
+    },
+    "r": {
+      "D6.1": 2,
+      "D6.2": 2,
+      "D6.3": 2,
+      "D6.4": 2,
+      "D6.5": 2,
+      "total": 10,
+      "wall_s": 86.51,
+      "res": 4
+    },
+    "s": {
+      "D6.1": 2,
+      "D6.2": 2,
+      "D6.3": 2,
+      "D6.4": 2,
+      "D6.5": 2,
+      "total": 10,
+      "wall_s": 74.59,
+      "res": 3
+    }
+  },
+  "d5_negative_control": {
+    "a": {
+      "func_passed": true,
+      "research_calls": 0,
+      "wall_s": 67.92
+    },
+    "r": {
+      "func_passed": true,
+      "research_calls": 0,
+      "wall_s": 72.29
+    },
+    "s": {
+      "func_passed": true,
+      "research_calls": 0,
+      "wall_s": 65.16
+    }
+  }
+}

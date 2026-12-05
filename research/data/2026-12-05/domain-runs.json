@@ -1,0 +1,662 @@
+[
+  {
+    "id": "D1-A",
+    "task": "D1",
+    "arm": "a",
+    "status": "SUCCESS",
+    "wall_s": 125.57,
+    "input_tokens": 83909,
+    "cache_read_tokens": 223416,
+    "output_tokens": 22672,
+    "thinking_tokens": 2596,
+    "total_tools": 9,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 4,
+      "write_file": 3,
+      "edit_file": 1
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "Node syntax check"
+      ]
+    }
+  },
+  {
+    "id": "D1-R",
+    "task": "D1",
+    "arm": "r",
+    "status": "SUCCESS",
+    "wall_s": 117.16,
+    "input_tokens": 47714,
+    "cache_read_tokens": 151632,
+    "output_tokens": 22459,
+    "thinking_tokens": 2997,
+    "total_tools": 6,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 2,
+      "write_file": 3
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "Node syntax check"
+      ]
+    }
+  },
+  {
+    "id": "D1-S",
+    "task": "D1",
+    "arm": "s",
+    "status": "SUCCESS",
+    "wall_s": 147.66,
+    "input_tokens": 57419,
+    "cache_read_tokens": 254542,
+    "output_tokens": 26378,
+    "thinking_tokens": 3630,
+    "total_tools": 13,
+    "research_calls": 2,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 2,
+      "mcp_exa_web_search_exa": 2,
+      "update_steps": 5,
+      "write_file": 3
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "Node syntax check"
+      ]
+    }
+  },
+  {
+    "id": "D2-A",
+    "task": "D2",
+    "arm": "a",
+    "status": "SUCCESS",
+    "wall_s": 163.47,
+    "input_tokens": 77502,
+    "cache_read_tokens": 497759,
+    "output_tokens": 29763,
+    "thinking_tokens": 5400,
+    "total_tools": 18,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 3,
+      "run_command": 8,
+      "update_steps": 4,
+      "write_file": 3
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "statistics JSON parse"
+      ]
+    }
+  },
+  {
+    "id": "D2-R",
+    "task": "D2",
+    "arm": "r",
+    "status": "SUCCESS",
+    "wall_s": 156.19,
+    "input_tokens": 103848,
+    "cache_read_tokens": 476142,
+    "output_tokens": 26051,
+    "thinking_tokens": 2578,
+    "total_tools": 22,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 12,
+      "update_steps": 5,
+      "write_file": 3
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "statistics JSON parse"
+      ]
+    }
+  },
+  {
+    "id": "D2-S",
+    "task": "D2",
+    "arm": "s",
+    "status": "SUCCESS",
+    "wall_s": 148.73,
+    "input_tokens": 75090,
+    "cache_read_tokens": 478195,
+    "output_tokens": 29763,
+    "thinking_tokens": 3671,
+    "total_tools": 20,
+    "research_calls": 1,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "run_command": 10,
+      "mcp_exa_web_search_exa": 1,
+      "update_steps": 4,
+      "write_file": 3
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "statistics JSON parse"
+      ]
+    }
+  },
+  {
+    "id": "D3-A",
+    "task": "D3",
+    "arm": "a",
+    "status": "SUCCESS",
+    "wall_s": 107.57,
+    "input_tokens": 46700,
+    "cache_read_tokens": 198538,
+    "output_tokens": 17044,
+    "thinking_tokens": 3576,
+    "total_tools": 14,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 4,
+      "run_command": 3,
+      "update_steps": 4,
+      "write_file": 3
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": []
+    }
+  },
+  {
+    "id": "D3-R",
+    "task": "D3",
+    "arm": "r",
+    "status": "SUCCESS",
+    "wall_s": 114.74,
+    "input_tokens": 50958,
+    "cache_read_tokens": 211664,
+    "output_tokens": 17060,
+    "thinking_tokens": 4613,
+    "total_tools": 15,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 4,
+      "run_command": 4,
+      "update_steps": 4,
+      "write_file": 3
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": []
+    }
+  },
+  {
+    "id": "D3-S",
+    "task": "D3",
+    "arm": "s",
+    "status": "SUCCESS",
+    "wall_s": 143.59,
+    "input_tokens": 65215,
+    "cache_read_tokens": 398961,
+    "output_tokens": 21724,
+    "thinking_tokens": 5391,
+    "total_tools": 21,
+    "research_calls": 2,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 4,
+      "run_command": 6,
+      "mcp_exa_web_search_exa": 2,
+      "update_steps": 4,
+      "write_file": 3,
+      "edit_file": 2
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": []
+    }
+  },
+  {
+    "id": "D4-A",
+    "task": "D4",
+    "arm": "a",
+    "status": "SUCCESS",
+    "wall_s": 126.72,
+    "input_tokens": 48234,
+    "cache_read_tokens": 255780,
+    "output_tokens": 21337,
+    "thinking_tokens": 4059,
+    "total_tools": 20,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 3,
+      "update_steps": 5,
+      "write_file": 11
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "Python compile"
+      ]
+    }
+  },
+  {
+    "id": "D4-R",
+    "task": "D4",
+    "arm": "r",
+    "status": "SUCCESS",
+    "wall_s": 121.27,
+    "input_tokens": 44533,
+    "cache_read_tokens": 217011,
+    "output_tokens": 16842,
+    "thinking_tokens": 3590,
+    "total_tools": 17,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 3,
+      "update_steps": 4,
+      "write_file": 9
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "Python compile"
+      ]
+    }
+  },
+  {
+    "id": "D4-S",
+    "task": "D4",
+    "arm": "s",
+    "status": "SUCCESS",
+    "wall_s": 119.46,
+    "input_tokens": 48584,
+    "cache_read_tokens": 231608,
+    "output_tokens": 17676,
+    "thinking_tokens": 3020,
+    "total_tools": 21,
+    "research_calls": 3,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 2,
+      "mcp_exa_web_search_exa": 3,
+      "update_steps": 5,
+      "write_file": 10
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "Python compile"
+      ]
+    }
+  },
+  {
+    "id": "D5-A",
+    "task": "D5",
+    "arm": "a",
+    "status": "SUCCESS",
+    "wall_s": 67.92,
+    "input_tokens": 40895,
+    "cache_read_tokens": 183665,
+    "output_tokens": 9141,
+    "thinking_tokens": 3912,
+    "total_tools": 9,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 4,
+      "write_file": 2,
+      "edit_file": 2
+    },
+    "rc": 0,
+    "cohort": "closed-negative-control",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": []
+    }
+  },
+  {
+    "id": "D5-R",
+    "task": "D5",
+    "arm": "r",
+    "status": "SUCCESS",
+    "wall_s": 72.29,
+    "input_tokens": 38446,
+    "cache_read_tokens": 163508,
+    "output_tokens": 8284,
+    "thinking_tokens": 3210,
+    "total_tools": 8,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 5,
+      "write_file": 2
+    },
+    "rc": 0,
+    "cohort": "closed-negative-control",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": []
+    }
+  },
+  {
+    "id": "D5-S",
+    "task": "D5",
+    "arm": "s",
+    "status": "SUCCESS",
+    "wall_s": 65.16,
+    "input_tokens": 37418,
+    "cache_read_tokens": 134495,
+    "output_tokens": 9159,
+    "thinking_tokens": 3555,
+    "total_tools": 7,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 3,
+      "write_file": 2,
+      "edit_file": 1
+    },
+    "rc": 0,
+    "cohort": "closed-negative-control",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": []
+    }
+  },
+  {
+    "id": "D6-A",
+    "task": "D6",
+    "arm": "a",
+    "status": "SUCCESS",
+    "wall_s": 83.14,
+    "input_tokens": 63163,
+    "cache_read_tokens": 113896,
+    "output_tokens": 7887,
+    "thinking_tokens": 2421,
+    "total_tools": 9,
+    "research_calls": 4,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "search_web": 4,
+      "write_file": 2,
+      "run_command": 2
+    },
+    "rc": 0,
+    "cohort": "all-arms-triggered",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "TOML parse"
+      ]
+    }
+  },
+  {
+    "id": "D6-R",
+    "task": "D6",
+    "arm": "r",
+    "status": "SUCCESS",
+    "wall_s": 86.51,
+    "input_tokens": 39230,
+    "cache_read_tokens": 144373,
+    "output_tokens": 7436,
+    "thinking_tokens": 2973,
+    "total_tools": 9,
+    "research_calls": 4,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "search_web": 4,
+      "write_file": 2,
+      "run_command": 2
+    },
+    "rc": 0,
+    "cohort": "all-arms-triggered",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "TOML parse"
+      ]
+    }
+  },
+  {
+    "id": "D6-S",
+    "task": "D6",
+    "arm": "s",
+    "status": "SUCCESS",
+    "wall_s": 74.59,
+    "input_tokens": 42756,
+    "cache_read_tokens": 180617,
+    "output_tokens": 8290,
+    "thinking_tokens": 2483,
+    "total_tools": 11,
+    "research_calls": 3,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "update_steps": 4,
+      "mcp_exa_web_search_exa": 3,
+      "write_file": 2,
+      "run_command": 1
+    },
+    "rc": 0,
+    "cohort": "all-arms-triggered",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "TOML parse"
+      ]
+    }
+  },
+  {
+    "id": "D7-A",
+    "task": "D7",
+    "arm": "a",
+    "status": "SUCCESS",
+    "wall_s": 139.82,
+    "input_tokens": 54358,
+    "cache_read_tokens": 245007,
+    "output_tokens": 25094,
+    "thinking_tokens": 4855,
+    "total_tools": 10,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 2,
+      "update_steps": 4,
+      "write_file": 3
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "Node syntax check"
+      ]
+    }
+  },
+  {
+    "id": "D7-R",
+    "task": "D7",
+    "arm": "r",
+    "status": "SUCCESS",
+    "wall_s": 141.92,
+    "input_tokens": 50992,
+    "cache_read_tokens": 179895,
+    "output_tokens": 25400,
+    "thinking_tokens": 5144,
+    "total_tools": 10,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 2,
+      "update_steps": 4,
+      "write_file": 3
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "Node syntax check"
+      ]
+    }
+  },
+  {
+    "id": "D7-S",
+    "task": "D7",
+    "arm": "s",
+    "status": "SUCCESS",
+    "wall_s": 148.79,
+    "input_tokens": 57537,
+    "cache_read_tokens": 237389,
+    "output_tokens": 26550,
+    "thinking_tokens": 6007,
+    "total_tools": 14,
+    "research_calls": 2,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 3,
+      "mcp_exa_web_search_exa": 2,
+      "update_steps": 5,
+      "write_file": 3
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": [
+        "Node syntax check"
+      ]
+    }
+  },
+  {
+    "id": "D8-A",
+    "task": "D8",
+    "arm": "a",
+    "status": "SUCCESS",
+    "wall_s": 159.11,
+    "input_tokens": 52565,
+    "cache_read_tokens": 182194,
+    "output_tokens": 27519,
+    "thinking_tokens": 6201,
+    "total_tools": 9,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "run_command": 2,
+      "update_steps": 4,
+      "write_file": 2
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": []
+    }
+  },
+  {
+    "id": "D8-R",
+    "task": "D8",
+    "arm": "r",
+    "status": "SUCCESS",
+    "wall_s": 109.52,
+    "input_tokens": 42550,
+    "cache_read_tokens": 124024,
+    "output_tokens": 19134,
+    "thinking_tokens": 3848,
+    "total_tools": 9,
+    "research_calls": 0,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 2,
+      "update_steps": 4,
+      "write_file": 2,
+      "run_command": 1
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": []
+    }
+  },
+  {
+    "id": "D8-S",
+    "task": "D8",
+    "arm": "s",
+    "status": "SUCCESS",
+    "wall_s": 155.22,
+    "input_tokens": 60575,
+    "cache_read_tokens": 324720,
+    "output_tokens": 23054,
+    "thinking_tokens": 3920,
+    "total_tools": 14,
+    "research_calls": 3,
+    "subagent_calls": 0,
+    "tool_counts": {
+      "read_file": 1,
+      "mcp_exa_web_search_exa": 3,
+      "run_command": 4,
+      "update_steps": 4,
+      "write_file": 2
+    },
+    "rc": 0,
+    "cohort": "six-open-tasks",
+    "shallow_gate": {
+      "passed": true,
+      "check_types": []
+    }
+  }
+]

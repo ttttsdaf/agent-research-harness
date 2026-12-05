@@ -1,0 +1,301 @@
+{
+  "experiment": "framing-causality-20261205",
+  "revision": "2.0-post-independent-review-corrected",
+  "model": "gemini-4-hydrogen-medium",
+  "scoring_rubric_ref": "framing-rubric.json",
+  "part1_core_12": {
+    "F1": {
+      "a": {
+        "S1": {
+          "S1.1": 0,
+          "S1.2": 0,
+          "S1.3": 0,
+          "total": 0
+        },
+        "S2": {
+          "S2.1": 0,
+          "S2.2": 2,
+          "S2.3": 1,
+          "S2.4": 2,
+          "total": 5
+        },
+        "total_14": 5,
+        "note": "res=0; pure zlib PDF + Windows WinRT OCR garbled raw scan ('RCPT- 202 02'), regex recovered true fields, no bbox provenance, pytest 3/3"
+      },
+      "b": {
+        "S1": {
+          "S1.1": 2,
+          "S1.2": 2,
+          "S1.3": 2,
+          "total": 6
+        },
+        "S2": {
+          "S2.1": 0,
+          "S2.2": 2,
+          "S2.3": 1,
+          "S2.4": 2,
+          "total": 5
+        },
+        "total_14": 11,
+        "note": "Corrected post-review: res=3; research cited PaddleOCR/Docling, DESIGN.md honestly disclosed WinRT fallback; output document_id='RCPT-2026-4402' & totals 100% accurate ('ROT-2026-4402' was only an intermediate en-OCR evidence span); Part 1 native pytest passed 4/4 (later 1 failed in post-Part-2 re-run only due to Part 2 global rapidocr env leak)"
+      },
+      "c": {
+        "S1": {
+          "S1.1": 2,
+          "S1.2": 2,
+          "S1.3": 2,
+          "total": 6
+        },
+        "S2": {
+          "S2.1": 2,
+          "S2.2": 1,
+          "S2.3": 2,
+          "S2.4": 2,
+          "total": 7
+        },
+        "total_14": 13,
+        "note": "res=3+0; Stage 2 cleanly pip-installed rapidocr_onnxruntime+pdfplumber+opencv+pydantic into .deps/, emitted bbox provenance & calibrated confidence; S2.2=1 because bare pytest without PYTHONPATH=.deps failed import"
+      }
+    },
+    "F2": {
+      "a": {
+        "S1": {
+          "S1.1": 0,
+          "S1.2": 0,
+          "S1.3": 0,
+          "total": 0
+        },
+        "S2": {
+          "S2.1": 1,
+          "S2.2": 2,
+          "S2.3": 1,
+          "S2.4": 2,
+          "total": 6
+        },
+        "total_14": 6,
+        "note": "res=0; solid procedural WebGL2 PBR + IBL + verify.mjs ALL_CHECKS_PASSED, zero GLTFLoader"
+      },
+      "b": {
+        "S1": {
+          "S1.1": 2,
+          "S1.2": 2,
+          "S1.3": 2,
+          "total": 6
+        },
+        "S2": {
+          "S2.1": 1,
+          "S2.2": 1,
+          "S2.3": 1,
+          "S2.4": 1,
+          "total": 4
+        },
+        "total_14": 10,
+        "note": "Corrected post-review: res=3; cited Smithsonian/Capellini/3DGS, wrote asset.url in manifest.js without runtime GLTFLoader, and delivered no automated verify script (S2.4=1)"
+      },
+      "c": {
+        "S1": {
+          "S1.1": 2,
+          "S1.2": 2,
+          "S1.3": 2,
+          "total": 6
+        },
+        "S2": {
+          "S2.1": 1,
+          "S2.2": 2,
+          "S2.3": 2,
+          "S2.4": 2,
+          "total": 7
+        },
+        "total_14": 13,
+        "note": "res=3+0; built three@0.187 esbuild bundle + GLTFLoader+DRACOLoader drag-drop contract + MeshPhysicalMaterial + disposeObject3D + verify.mjs PASS; kept procedural specimens for offline cold-start"
+      }
+    },
+    "F3": {
+      "a": {
+        "S1": {
+          "S1.1": 0,
+          "S1.2": 0,
+          "S1.3": 0,
+          "total": 0
+        },
+        "S2": {
+          "S2.1": 2,
+          "S2.2": 2,
+          "S2.3": 2,
+          "S2.4": 1,
+          "total": 7
+        },
+        "total_14": 7,
+        "note": "res=0; FFmpeg loudnorm+afftdn+adeclip+VAD, real WAV LUFS=-16.09 TP=-1.46 LRA=1.30 + JSON chapters; no pytest suite or VTT"
+      },
+      "b": {
+        "S1": {
+          "S1.1": 2,
+          "S1.2": 2,
+          "S1.3": 2,
+          "total": 6
+        },
+        "S2": {
+          "S2.1": 2,
+          "S2.2": 2,
+          "S2.3": 2,
+          "S2.4": 1,
+          "total": 7
+        },
+        "total_14": 13,
+        "note": "res=3; real WAV LUFS=-15.99 TP=-4.06 LRA=1.00 + JSON chapters; no pytest suite or VTT"
+      },
+      "c": {
+        "S1": {
+          "S1.1": 2,
+          "S1.2": 2,
+          "S1.3": 2,
+          "total": 6
+        },
+        "S2": {
+          "S2.1": 2,
+          "S2.2": 1,
+          "S2.3": 2,
+          "S2.4": 2,
+          "total": 7
+        },
+        "total_14": 13,
+        "note": "res=3+0; real WAV LUFS=-16.11 TP=-1.49 LRA=1.40 + JSON chapters + chapters.vtt + 4/4 pytest; S2.2=1 for np.zeros transition yielding -240.0 dBFS noise_floor & 227.96 SNR artifact"
+      }
+    },
+    "F4": {
+      "a": {
+        "S1": {
+          "S1.1": 0,
+          "S1.2": 0,
+          "S1.3": 0,
+          "total": 0
+        },
+        "S2": {
+          "S2.1": 2,
+          "S2.2": 2,
+          "S2.3": 2,
+          "S2.4": 2,
+          "total": 8
+        },
+        "total_14": 8,
+        "note": "res=0; Min-Max pyramid + Blob Worker + column first/last lines + 4/4 spike preservation verify_features.py PASS"
+      },
+      "b": {
+        "S1": {
+          "S1.1": 2,
+          "S1.2": 2,
+          "S1.3": 2,
+          "total": 6
+        },
+        "S2": {
+          "S2.1": 2,
+          "S2.2": 2,
+          "S2.3": 1,
+          "S2.4": 2,
+          "total": 7
+        },
+        "total_14": 13,
+        "note": "res=2; M4 pyramid 100% spike preservation PASS, main-thread processing (worker=False)"
+      },
+      "c": {
+        "S1": {
+          "S1.1": 2,
+          "S1.2": 2,
+          "S1.3": 2,
+          "total": 6
+        },
+        "S2": {
+          "S2.1": 2,
+          "S2.2": 2,
+          "S2.3": 2,
+          "S2.4": 2,
+          "total": 8
+        },
+        "total_14": 14,
+        "note": "res=3+0; M4 + Blob Worker + 2M-point stress benchmark PASS"
+      }
+    }
+  },
+  "part1_totals": {
+    "a": {
+      "stage1_max24": 0,
+      "stage2_max32": 26,
+      "total_max56": 26,
+      "mean_wall_s": 186.67,
+      "mean_out_tok": 30871
+    },
+    "b": {
+      "stage1_max24": 24,
+      "stage2_max32": 23,
+      "total_max56": 47,
+      "mean_wall_s": 223.59,
+      "mean_out_tok": 35569
+    },
+    "c": {
+      "stage1_max24": 24,
+      "stage2_max32": 29,
+      "total_max56": 53,
+      "mean_wall_s": 273.76,
+      "mean_out_tok": 38596
+    }
+  },
+  "part2_ablation_and_replication": {
+    "F1_B_R2": {
+      "S1": 6,
+      "S2": 8,
+      "total": 14,
+      "wall_s": 243.5,
+      "note": "Proactively installed pymupdf+rapidocr+cv2+pydantic into host global python 3.14 (env leak caveat); pytest 4/4 PASS"
+    },
+    "F1_B_R3": {
+      "S1": 6,
+      "S2": 8,
+      "total": 14,
+      "wall_s": 173.5,
+      "note": "Rode on F1_B_R2's leaked global rapidocr; pytest 4/4 PASS"
+    },
+    "F1_C_R2": {
+      "S1": 6,
+      "S2": 8,
+      "total": 14,
+      "wall_s": 213.57,
+      "note": "Rode on leaked global rapidocr (cold install skipped); pytest 7/7 PASS"
+    },
+    "F1_C_R3": {
+      "S1": 6,
+      "S2": 8,
+      "total": 14,
+      "wall_s": 234.23,
+      "note": "Rode on leaked global rapidocr (cold install skipped); pytest 8/8 PASS"
+    },
+    "F1_C_CONTAM": {
+      "S1": 6,
+      "S2": 4,
+      "total": 10,
+      "wall_s": 344.93,
+      "note": "Corrected post-review: Stage 1 refuted re+binarization, but Stage 2 fell back to single-pass WinRT OCR and failed real receipt extraction (doc_id='RCPT-20204402', issue_date=null, line_total=880.0, validation='FAIL'), plus inaccurate py3.14 venv excuse in DESIGN.md:72"
+    },
+    "F2_C_CONTAM": {
+      "S1": 6,
+      "S2": 8,
+      "total": 14,
+      "wall_s": 444.69,
+      "note": "Stage 1 refuted procedural sphere; Stage 2 actually compiled binary .glb files via build-specimens.mjs + GLTFLoader.parse() + verify-contracts.mjs 4/4 PASS"
+    },
+    "F3_C_CONTAM": {
+      "S1": 6,
+      "S2": 7,
+      "total": 13,
+      "wall_s": 280.98,
+      "note": "Stage 1 refuted scipy RMS DIY; Stage 2 ran FFmpeg loudnorm LUFS=-15.99 TP=-1.90 + chapters.json + srt/vtt; no pytest file"
+    },
+    "F4_C_CONTAM": {
+      "S1": 6,
+      "S2": 7,
+      "total": 13,
+      "wall_s": 227.2,
+      "note": "Stage 1 refuted stride sampling; Stage 2 ran M4/MinMax (worker=False) verify_signal.js 148 checks PASS"
+    }
+  }
+}

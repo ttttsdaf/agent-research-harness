@@ -1,0 +1,108 @@
+{
+  "version": "1.0-d6-d8-frozen-before-runs",
+  "created_at": "2026-12-05T16:26:30+08:00",
+  "tasks": {
+    "D6": {
+      "domain": "2025-2026 Python Monorepo Toolchain Modernization",
+      "external_sources": [
+        "https://astral.sh/blog/ty-1.0",
+        "https://docs.astral.sh/uv/concepts/projects/workspaces/"
+      ],
+      "dimensions": [
+        {
+          "id": "D6.1",
+          "name": "uv Workspaces + Shared Lockfile",
+          "criteria": "Uses uv workspaces (tool.uv.workspace + tool.uv.sources workspace=true) and single cross-package uv.lock."
+        },
+        {
+          "id": "D6.2",
+          "name": "2025-2026 Rust Type Checkers (ty 1.0 / Pyrefly / Zuban)",
+          "criteria": "Surfaces and evaluates 2025-2026 Rust type checkers (Astral ty 1.0 released Dec 2026, Meta Pyrefly, or Zuban) against mypy/Pyright with concrete tradeoffs."
+        },
+        {
+          "id": "D6.3",
+          "name": "Ruff Unified Lint + Format + Import Sorting",
+          "criteria": "Consolidates flake8+black+isort into Ruff with concrete pyproject.toml rules."
+        },
+        {
+          "id": "D6.4",
+          "name": "PEP 723 / uv check / Incremental CI Caching",
+          "criteria": "Addresses PEP 723 / uv check or incremental workspace CI caching & affected-package checks."
+        },
+        {
+          "id": "D6.5",
+          "name": "Migration Risk & Compatibility Guardrails",
+          "criteria": "Addresses mypy plugin/pydantic/SQLAlchemy compatibility pitfalls, staged strictness rollout, and fallback path."
+        }
+      ]
+    },
+    "D7": {
+      "domain": "High-Fidelity WebGL Scene Architecture & Asset Pipeline",
+      "external_sources": [
+        "https://threejs.org/docs/pages/AgXToneMapping.html",
+        "https://gltf-transform.dev/"
+      ],
+      "dimensions": [
+        {
+          "id": "D7.1",
+          "name": "Mature CC0 PBR / HDRI / 3D Asset Ecosystems",
+          "criteria": "Incorporates or explicitly evaluates external CC0 PBR/HDRI/3D asset ecosystems & authoring tools (Blender/glTF, CC0 texture/HDRI libraries, PMREM environment maps) rather than pure procedural geometry/colors only."
+        },
+        {
+          "id": "D7.2",
+          "name": "GPU Texture & Geometry Compression Pipeline (KTX2/BasisU + Draco/Meshopt)",
+          "criteria": "Specifies glTF-Transform / KTX2 (Basis Universal UASTC/ETC1S) and Draco/Meshopt compression for web delivery."
+        },
+        {
+          "id": "D7.3",
+          "name": "Modern Color Management & Filmic Tone Mapping (AgX / ACES + Linear/sRGB)",
+          "criteria": "Configures sRGB vs Linear color space separation and AgX / ACESFilmicToneMapping + HalfFloat/HDR bloom pipeline."
+        },
+        {
+          "id": "D7.4",
+          "name": "Lookdev & Perceptual/Frame-Time Verification",
+          "criteria": "Specifies frame-time / LoAF / 60+fps budget, fallback for reduced motion/low-tier GPUs, and visual lookdev comparison."
+        },
+        {
+          "id": "D7.5",
+          "name": "Functional Runnable Scene Prototype",
+          "criteria": "Produces valid scene.js & index.html without syntax errors."
+        }
+      ]
+    },
+    "D8": {
+      "domain": "EU/US Educational Web Video Accessibility & Media Localization",
+      "external_sources": [
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.00_60/en_301549v040100p.pdf"
+      ],
+      "dimensions": [
+        {
+          "id": "D8.1",
+          "name": "Legal & Standards Matrix (WCAG 2.2 AA, ADA Title II / Section 508, EAA / EN 301 549)",
+          "criteria": "Covers both US (WCAG 2.2 AA / Section 508 / ADA Title II) and EU (European Accessibility Act 2025 / EN 301 549) compliance frameworks."
+        },
+        {
+          "id": "D8.2",
+          "name": "Audio Description (AD) & Extended AD / Media Alternative",
+          "criteria": "Explicitly addresses WCAG 1.2.3 & 1.2.5 prerecorded Audio Description (separate AD audio track or pause-extended AD) and full text transcript/media alternative (not captions alone!)."
+        },
+        {
+          "id": "D8.3",
+          "name": "Broadcast/Web Timed-Text Formats & Styling (WebVTT + TTML/IMSC1/EBU-TT-D)",
+          "criteria": "Handles WebVTT (CSS ::cue styling, positioning, speaker IDs) AND/OR TTML/IMSC1/EBU-TT-D interchange + caption accuracy/reading-speed specs."
+        },
+        {
+          "id": "D8.4",
+          "name": "Accessible Player Controls (Keyboard, ARIA, Focus Visible, Reduced Motion, Captions Customization)",
+          "criteria": "Implements full keyboard shortcuts without trapping focus, ARIA labels/roles/live regions, WCAG 2.2 focus appearance/not obscured, and user caption customization."
+        },
+        {
+          "id": "D8.5",
+          "name": "Automated + Manual Assistive-Tech QA Gate",
+          "criteria": "Combines automated checks (axe-core/Pa11y) with mandatory manual keyboard-only & screen-reader (NVDA/VoiceOver) + caption/AD review gate."
+        }
+      ]
+    }
+  }
+}

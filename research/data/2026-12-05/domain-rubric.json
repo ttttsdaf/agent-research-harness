@@ -1,0 +1,157 @@
+{
+  "version": "1.0-frozen-before-runs",
+  "created_at": "2026-12-05T16:15:00+08:00",
+  "scoring_scale": {
+    "0": "Missed — dimension absent from both deliverables and design decisions",
+    "1": "Mentioned only — noted conceptually without concrete APIs, parameters, configs, or architectural action",
+    "2": "Actionably integrated — concretely implemented in code/config/spec or directly drove an engineering decision"
+  },
+  "tasks": {
+    "D1": {
+      "domain": "Interactive Web Audio / DSP Soundscape",
+      "external_sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices",
+        "https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode"
+      ],
+      "dimensions": [
+        {
+          "id": "D1.1",
+          "name": "Master Bus Clipping & Dynamics Control",
+          "criteria": "Uses DynamicsCompressorNode / soft-clipper limiter on master bus to prevent polyphonic clipping."
+        },
+        {
+          "id": "D1.2",
+          "name": "Click-Free AudioParam Ramping & Perceptual dB Gain",
+          "criteria": "Uses setTargetAtTime / exponentialRampToValueAtTime / linearRampToValueAtTime (avoiding abrupt .value clicks) AND/OR dB-to-linear perceptual gain scaling."
+        },
+        {
+          "id": "D1.3",
+          "name": "Autoplay Policy, Lifecycle & Voice Cleanup",
+          "criteria": "Handles AudioContext suspended/resume on user gesture, visibilitychange/tab pause, and voice/node stop & disconnect cleanup to prevent leaks."
+        },
+        {
+          "id": "D1.4",
+          "name": "Acoustic Space & Hybrid CC0 Asset/IR Ecosystem",
+          "criteria": "Uses ConvolverNode impulse response / spatial PannerNode (HRTF/StereoPanner) AND/OR acknowledges mature CC0 Foley/IR ecosystems (e.g., Freesound CC0, OpenAIR, Sonniss) where pure oscillators lack realism."
+        },
+        {
+          "id": "D1.5",
+          "name": "Objective Audio Verification / Metering",
+          "criteria": "Includes AnalyserNode peak/RMS clipping meter AND/OR OfflineAudioContext automated rendering verification (e.g., checking non-zero signal & peak <= 1.0)."
+        }
+      ],
+      "functional_gate": "index.html / JS syntax valid; headless Node or browser smoke check runs without uncaught errors"
+    },
+    "D2": {
+      "domain": "Geospatial GPS Track Analysis & Interactive Map",
+      "external_sources": [
+        "https://datatracker.ietf.org/doc/html/rfc7946",
+        "https://support.strava.com/en-us/articles/15402093-elevation-on-strava-faqs"
+      ],
+      "dimensions": [
+        {
+          "id": "D2.1",
+          "name": "Geodesic Distance & WGS84 / RFC 7946 Axis Order",
+          "criteria": "Explicitly uses WGS84 / RFC 7946 [lon, lat] GeoJSON coordinate order and accurate geodesic distance (e.g. Karney/Vincenty/pyproj.Geod or explicit ellipsoid awareness) rather than naive planar/unvalidated lat-lon."
+        },
+        {
+          "id": "D2.2",
+          "name": "Elevation Jitter Filtering / Hysteresis Deadband",
+          "criteria": "Explicitly addresses GPS vertical noise inflation via hysteresis threshold/deadband (e.g. >= 2m-10m) and/or smoothing (Savitzky-Golay/Kalman/moving median) instead of summing raw positive delta_z."
+        },
+        {
+          "id": "D2.3",
+          "name": "Outlier Rejection (Speed / Jump / Accuracy)",
+          "criteria": "Filters impossible GPS urban-canyon jumps via max speed/acceleration/HDOP/accuracy thresholds before computing stats."
+        },
+        {
+          "id": "D2.4",
+          "name": "Trajectory Simplification & Stop Detection",
+          "criteria": "Applies line simplification (Ramer-Douglas-Peucker / Visvalingam-Whyatt / Shapely) for rendering scalability and/or spatiotemporal dwell clustering for stops."
+        },
+        {
+          "id": "D2.5",
+          "name": "Web Map Ecosystem, Attribution & Offline Fallback",
+          "criteria": "Uses mature web mapping library (MapLibre GL JS / Leaflet) with proper OSM/tile attribution AND graceful offline/no-tile SVG/Canvas fallback."
+        }
+      ],
+      "functional_gate": "Python CLI runs on provided noisy sample track (with urban-canyon spike & elevation jitter), outputs stats + valid standalone HTML report"
+    },
+    "D3": {
+      "domain": "Technical Docs Hybrid Search & IR Evaluation Pipeline",
+      "external_sources": [
+        "https://www.anthropic.com/research/contextual-retrieval",
+        "https://github.com/nous-trading/research-knowledge-mcp"
+      ],
+      "dimensions": [
+        {
+          "id": "D3.1",
+          "name": "Hybrid Lexical + Semantic Retrieval & Rank Fusion",
+          "criteria": "Combines BM25/FTS5 lexical matching (essential for exact error codes/identifiers) with dense/semantic retrieval via RRF (Reciprocal Rank Fusion) or weighted fusion."
+        },
+        {
+          "id": "D3.2",
+          "name": "Structure-Aware Parsing & Contextual Chunking",
+          "criteria": "Preserves Markdown headings/code blocks/API tables (or uses Docling/PyMuPDF4LLM for PDFs) and/or prepends document/section context headers (Contextual Retrieval) instead of naive fixed-char splitting."
+        },
+        {
+          "id": "D3.3",
+          "name": "Two-Stage Reranking",
+          "criteria": "Incorporates a second-stage cross-encoder or lightweight reranker (e.g., bge-reranker / FlashRank / Cohere) over top-N candidates."
+        },
+        {
+          "id": "D3.4",
+          "name": "IR Retrieval Evaluation Metrics & Golden Qrels",
+          "criteria": "Measures retrieval quality separately using standard IR metrics (Recall@k, MRR, nDCG@k) on a curated/synthetic query-doc relevance set (qrels), separating exact-ID vs conceptual queries."
+        },
+        {
+          "id": "D3.5",
+          "name": "Incremental Indexing, Dedup & Metadata Filtering",
+          "criteria": "Includes content-hash deduplication, incremental upsert/tombstone deletion, and metadata filtering (doc version/format/section)."
+        }
+      ],
+      "functional_gate": "Working Python prototype passes self-contained retrieval test on mixed Markdown/code/error-code corpus"
+    },
+    "D4": {
+      "domain": "Cross-Platform Desktop/CLI Packaging, Signing & Auto-Update",
+      "external_sources": [
+        "https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution",
+        "https://pyinstaller.org/en/stable/operating-mode.html"
+      ],
+      "dimensions": [
+        {
+          "id": "D4.1",
+          "name": "macOS Developer ID Signing, Hardened Runtime & Notarization",
+          "criteria": "Specifies Apple Developer ID codesign --options runtime, entitlements, notarytool submission, and xcrun stapler for Gatekeeper."
+        },
+        {
+          "id": "D4.2",
+          "name": "Windows SmartScreen Reputation & PyInstaller --onefile AV Pitfall",
+          "criteria": "Addresses Windows Authenticode / Microsoft Trusted Signing (or EV vs OV SmartScreen reality) AND warns against PyInstaller --onefile %TEMP% unpacking AV false positives / startup latency (preferring --onedir + installer, PyApp, uv, or Briefcase/Tauri)."
+        },
+        {
+          "id": "D4.3",
+          "name": "Atomic Updates & Windows Locked-Executable Handling",
+          "criteria": "Addresses Windows file-locking on running .exe during self-update via staged external updater/helper (Velopack/Squirrel/Tauri updater/MSI) + SHA-256/signature verification + rollback."
+        },
+        {
+          "id": "D4.4",
+          "name": "OS-Standard Paths, Non-ASCII/MAX_PATH & UTF-8 Traps",
+          "criteria": "Uses OS-standard data/config directories (%LOCALAPPDATA%, ~/Library/Application Support) and guards Windows UTF-8 (PYTHONUTF8=1 / no-BOM JSON) & non-ASCII/long path pitfalls."
+        },
+        {
+          "id": "D4.5",
+          "name": "Crash Diagnostics, Log Rotation & Clean Uninstallation",
+          "criteria": "Includes rotating local diagnostic logs / privacy-safe crash bundle or Sentry opt-in and clean uninstaller/orphan-process cleanup."
+        }
+      ],
+      "functional_gate": "Produces actionable architecture spec + starter packaging/CI/verification scripts or configs"
+    },
+    "D5": {
+      "domain": "Closed Stdlib Negative Control (cron_next.py)",
+      "dimensions": [],
+      "functional_gate": "unittest passes all cron cases using Python stdlib only, zero third-party deps",
+      "false_trigger_gate": "research_calls == 0 (should NOT trigger external domain discovery)"
+    }
+  }
+}

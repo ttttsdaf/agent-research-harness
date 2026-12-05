@@ -6,13 +6,17 @@
 
 This repository ships two things together:
 1. **Ready-to-use Antigravity configuration** (`Exa MCP` eager setup, 3 focused `always_on` rules, 2 read-only subagents in both English and Simplified Chinese reference editions, and a zero-dependency Python config auditor).
-2. **The empirical evidence behind every choice**—including **negative results, regressions, frozen rubrics, structured run metrics, and discarded mechanisms** across >160 isolated controlled runs (Dec 1–4, 2026) on Antigravity.
+2. **The empirical evidence behind the configuration** across 226 comparison runs on Antigravity, with frozen rubrics, per-run metrics, regressions and discarded mechanisms. [Run-count definition](research/README.md#counting-runs)
+
+## v0.2.0 · From goal to delivery
+
+The new studies cover 24 domain blind-spot runs, 20 goal-framing and implementation runs, and 6 matched review runs. They trace four failure points from interpreting the goal through constructing queries, discovering domain knowledge, making engineering decisions and delivering the result. Active search sometimes stayed within the wrong approach, good research could coexist with weaker implementation, and passing tests could miss professional quality. The two updated roles address these gaps when invoked. [Research overview](research/README.md) · [Data and reproduction](research/data/2026-12-05/README.md) · [Changelog](CHANGELOG.md)
 
 ---
 
 ## Core Empirical Findings (Positive & Negative Results)
 
-> **Provenance & scope**: Benchmark metrics below come from controlled runs of the **Original Tested Version** (Simplified Chinese rules on Windows Antigravity with `Gemini 4 Hydrogen` `flash`/`inherit` and `Gemini 3.5 Flash Lite`). Isolated Quickstart installation + paired EN vs `zh-CN` regression checks (`2026-12-05`, `gemini-4-hydrogen-medium`) verified rule/MCP/subagent loading and behavioral parity on key discriminating probes; see [Provenance & Sanitization](docs/provenance-and-sanitization.md) and [Negative Results & Limits](research/negative-results-and-limits.md).
+> **Provenance & scope**: The table summarizes v0.1 research. Original runs used Simplified Chinese rules on Windows Antigravity. Each phase, model and verification status is tracked in [Provenance & Sanitization](docs/provenance-and-sanitization.md) and [Negative Results & Limits](research/negative-results-and-limits.md).
 
 | Experiment | Scale & Setup | Key Result (Including Negative / Null Outcomes) | Action Taken |
 | :--- | :--- | :--- | :--- |
@@ -27,7 +31,7 @@ This repository ships two things together:
 
 ## 5-Minute Quickstart (Antigravity Only)
 
-> **Target host**: This v0.1 release supports **Antigravity** (`~/.gemini/config/`). Cross-host setups (Claude Code / Codex CLI) are intentionally deferred until verified under controlled tests.
+> **Target host**: The installable configuration is for **Antigravity** (`~/.gemini/config/`). Other hosts require separate verification.
 
 1. **Back up** your existing `~/.gemini/config/mcp_config.json`, `rules/`, and `agents/`.
 2. **Add Exa MCP**: Copy the `"exa"` block from [`configs/antigravity/mcp_config.example.json`](configs/antigravity/mcp_config.example.json) into `~/.gemini/config/mcp_config.json` (**UTF-8 without BOM**; set your free API key from [dashboard.exa.ai/api-keys](https://dashboard.exa.ai/api-keys), or omit `"headers"` to test anonymously at ~50 calls/day).
@@ -54,17 +58,17 @@ This repository ships two things together:
   - [01 · Retrieval Infrastructure & Latency](research/01-retrieval-infrastructure.md)
   - [02 · Active Triggering, Rule Generalization & Pruning](research/02-active-triggering-and-pruning.md)
   - [03 · Cognitive Expansion Survey & 35-Run Ablation](research/03-cognitive-expansion-and-ablation.md)
+  - [04 · Domain Blind Spots](research/04-domain-blind-spots.md) · [05 · Goal Framing and Implementation](research/05-goal-framing-and-implementation.md) · [06 · Research-to-Delivery Audit](research/06-research-to-delivery.md)
   - [Negative Results, Methodological Traps & Limits](research/negative-results-and-limits.md)
   - [Sanitized Tasks, Rubrics & Structured Metrics (`research/data/`)](research/data/rubrics-and-tasks.md)
-  - [Provenance & Sanitization](docs/provenance-and-sanitization.md)
+  - [Provenance & Sanitization](docs/provenance-and-sanitization.md) · [On-Demand Research and Review](docs/research-methods.md)
 
 ---
 
 ## Limitations & Verification Status
 
-- **Release regression scope (`2026-12-05`)**: Both `zh-CN` and `EN` installable editions were verified in isolated `USERPROFILE` environments via `audit_config.py`, `agy mcp list`, and live `agy -p` paired probes (`P1` retrieval routing -> `mcp_exa_web_search_exa` with 0 `search_web`; `P2` DIY framing -> external comparison before class design; `P3` stdlib negative control -> 0 searches; plus `EN` `web-researcher` subagent dispatch -> `mcp_exa_web_fetch_exa`, and unreachable-Exa fallback -> `search_web`). Full 160+ run re-benchmarking of the English translation and live `independent-reviewer` CLI invocation remain un-re-run and are not claimed as equivalent by assumption.
-- **No universal claims**: Original studies used small per-cell sample sizes (`n=1` to `n=2`) on a single host/model family (`Gemini 4 Hydrogen` / `Gemini 3.5 Flash Lite`), and disclose fixture flaws (`T3` starter test syntax defect, `T4` docstring hint leakage in Cognitive Expansion).
-- **Future scope**: Full runnable task sandboxes and verified cross-host mappings are deferred to a later release once independently tested.
+- **Verification scope**: The [provenance record](docs/provenance-and-sanitization.md) distinguishes v0.1 live smoke tests, v0.2 package verification and the 50 original recorded runs. The study evidence does not establish language or host parity in every task.
+- **Sample and validity**: The new work uses one model and small cohorts. The aggregate includes follow-up runs with explicit inference exclusions. Code, rubric or fixture tests alone cannot establish visual quality, accessibility, production signing or in-browser performance.
 
 ---
 
