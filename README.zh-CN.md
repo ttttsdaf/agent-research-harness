@@ -8,6 +8,11 @@
 
 <br/>
 
+[![Release](https://img.shields.io/github/v/release/ttttsdaf/agent-research-harness?style=flat-square&color=0969da)](https://github.com/ttttsdaf/agent-research-harness/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1a7f37?style=flat-square)](LICENSE)
+[![Studies](https://img.shields.io/badge/Studies-01--08-8250df?style=flat-square)](research/README.zh-CN.md)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-agentskills.io-9a6700?style=flat-square)](skills/engineering-review/SKILL.md)
+
 **[English README](README.md)** · [核心能力](#你的-agent-将获得什么能力) · [痛点与行为对比](#解决的真实工程痛点) · [架构与四断点](#架构与按需协作机制) · [5 分钟安装](#5-分钟快速安装与使用) · [实证边界与裁剪](#实证可信度与主动裁剪机制) · [研究与仓库索引](#完整研究索引与仓库导览)
 
 </div>
@@ -52,6 +57,8 @@
 | **官方 API 核对慢且缺直链** | `search_web` 仅返回跳转链接（`Q3` 耗时 `95.3s`、`12–13` 次）。 | Eager `Exa`（`3k` 防截断）降至 `41.3s`（`flash_lite` `4.0–4.9s`），`100%` 直链。[研究 01](research/01-retrieval-infrastructure.md#32-keyed-exa-vs-built-in-search_web-across-4-task-categories-flash) |
 | **内部局部最优陷阱** | 禁用外部包（`Arm E`）在 `T6` 写出 `1,296` 行 Win64 机器码。 | 发现 `rapidfuzz.cdist`（`T2` >500×）与 `msgspec.Struct`（`T6` `6.9–7.8×`）。[研究 03](research/03-cognitive-expansion-and-ablation.md#3-full-35-run-quantitative-results) |
 | **契约未接线与浅层测试误放** | `F2-B` 清单未接线；`F2-C` 缺解码器；`D4-S` 签名脚本为注释占位。 | `independent-reviewer` 区分 Verification 与 Validation（审查均耗 `-26.2%`）。[研究 04](research/04-domain-blind-spots.md) · [研究 06](research/06-research-to-delivery.md) |
+| **冲动自研冗余工程脚本** | 自研 `anti_slop_gate.py` 与 `run_ledger.py`（约 `892` 行）存在误报与仓内自污染。 | 替换为官方 `ruff`（`38–50ms`）与原生 `Git + pytest`（净删 `892` 行自研代码）。[研究 08 §1.2](research/08-cognitive-calibration-and-evidence-based-pruning.md#12-real-engineering-case-study-pruning-4-custom-reliability-scripts-after-mature-tool-audit) |
+| **错前提与 XY-Problem 盲从改码** | 对已修复问题编造补丁，或未查根因直接顺从引入重型架构。 | 先核验源码/运行事实，“已修复无需改动”合法结案，或先做最小区分诊断（`PF-1`/`PF-2`）。[研究 08 §2–3](research/08-cognitive-calibration-and-evidence-based-pruning.md#2-problem-framing--premise-verification-calibration) |
 | **静默失效与上下文膨胀** | 漏 `trigger:` 静默跳过（`+16s`）；BOM 崩 JSON；旧规则 `6,172` tok。 | `audit_config.py` 提前拦截 BOM/frontmatter；瘦身降 `-20.9%` 常驻 Token（`10/10` 过）。[研究 01](research/01-retrieval-infrastructure.md) · [研究 02 §6](research/02-active-triggering-and-pruning.md#6-prompt-architecture-refactor--pruning-20-paired-runs) |
 
 ---
@@ -82,6 +89,15 @@
 - **场景**：Agent 交付了离线 3D glTF 浏览器（`F2-B`/`F2-C`）、票据提取流水线（`F1-B`）或跨平台签名脚本（`D4-S`），且自带语法或单测全部通过。
 - **实测差异**：独立审查对照发现 `F2-B` 声明了清单加载字段却无任何运行时消费方、`F2-C` 文档引用的解码器目录并不存在、`F1-B` 在零安装尝试下退回宿主 OCR、`D4-S` 签名脚本实为注释占位。加入转化审查原则后，`independent-reviewer` 在 6 场配对审查中更清晰地标出了缺失接口与未接线字段，且平均审查耗时下降 `-26.2%`（`84.3s → 62.2s`）。
 - **数据来源**：[研究 06](research/06-research-to-delivery.md) · [2026-12-05 证据与修正记录](research/data/2026-12-05/evidence.md)
+
+</details>
+
+<details>
+<summary><strong>案例 4：循证重评后主动删除自研脚本，改用成熟官方工具（<code>研究 08</code>，净删 <code>892</code> 行）</strong></summary>
+
+- **场景**：首轮可靠性工程化中自研了 4 个独立 Python 脚本（`anti_slop_gate.py`、`run_ledger.py`、`web_runtime_probe.py`、`security_gate.py`，含测试约 1,300 行）。
+- **实测差异**：按“研究/复用优先、自研后置”重新查证成熟生态后，**主动退场删除 2 项过度自研脚本（净删 892 行）**——`anti_slop_gate.py` 替换为官方 `ruff` 单二进制（`38–50ms` 离线运行），`run_ledger.py` 改由原生 `Git + pytest --ff/--lf/--sw` 承接；其余两项收缩为显式有界薄胶水（[`tools/security_gate.py`](tools/security_gate.py) Layer 1 静态预检 ≠ OS 沙箱；[`tools/web_runtime_probe.py`](tools/web_runtime_probe.py) L2 探针 ≠ 业务目标 Validation）。
+- **数据来源**：[研究 08](research/08-cognitive-calibration-and-evidence-based-pruning.md#12-real-engineering-case-study-pruning-4-custom-reliability-scripts-after-mature-tool-audit)
 
 </details>
 

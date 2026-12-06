@@ -8,6 +8,11 @@
 
 <br/>
 
+[![Release](https://img.shields.io/github/v/release/ttttsdaf/agent-research-harness?style=flat-square&color=0969da)](https://github.com/ttttsdaf/agent-research-harness/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1a7f37?style=flat-square)](LICENSE)
+[![Studies](https://img.shields.io/badge/Studies-01--08-8250df?style=flat-square)](research/README.md)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-agentskills.io-9a6700?style=flat-square)](skills/engineering-review/SKILL.md)
+
 **[中文说明 (README.zh-CN.md)](README.zh-CN.md)** · [Capabilities](#what-your-agent-gains) · [Before & After](#engineering-pain-points-solved) · [Architecture](#architecture--on-demand-collaboration) · [Quickstart](#5-minute-quickstart) · [Evidence & Limits](#empirical-credibility--pruned-mechanisms) · [Research Index](#complete-research-index--repository-map)
 
 </div>
@@ -52,6 +57,8 @@ Every contrast below comes from observed behaviors in the [recorded studies](res
 | **Slow, indirect API verification** | `search_web` returns redirect URLs (`95.3s` mean, `12–13` calls on `Q3`). | Eager `Exa` (`3k` cap) cuts `Q3` to `41.3s` (`4.0–4.9s` `flash_lite`), `100%` direct URLs. [Study 01](research/01-retrieval-infrastructure.md#32-keyed-exa-vs-built-in-search_web-across-4-task-categories-flash) |
 | **Local-optimum & no-ecosystem traps** | Blocking packages (`Arm E`) writes `1,296` lines of Win64 machine code on `T6`. | Discovers `rapidfuzz.cdist` (`>500×` on `T2`) & `msgspec.Struct` (`6.9–7.8×` on `T6`). [Study 03](research/03-cognitive-expansion-and-ablation.md#3-full-35-run-quantitative-results) |
 | **Unwired contracts & shallow tests** | `F2-B` unwired manifest; `F2-C` missing decoders; `D4-S` commented stub. | `independent-reviewer` separates Verification vs. Validation (`-26.2%` review time). [Study 04](research/04-domain-blind-spots.md) · [Study 06](research/06-research-to-delivery.md) |
+| **Over-built custom tooling** | Custom `anti_slop_gate.py` & `run_ledger.py` (`~892` LOC) with false positives & repo self-pollution. | Replaced with official `ruff` (`38–50ms`) & native `Git + pytest` (`-892` LOC net). [Study 08 §1.2](research/08-cognitive-calibration-and-evidence-based-pruning.md#12-real-engineering-case-study-pruning-4-custom-reliability-scripts-after-mature-tool-audit) |
+| **False-premise & XY-problem edits** | Blindly patches already-fixed bugs or adds heavy infra without verifying root cause. | Verifies source/runtime facts first; closes *"already fixed"* cleanly or runs minimal diagnostic (`PF-1`/`PF-2`). [Study 08 §2–3](research/08-cognitive-calibration-and-evidence-based-pruning.md#2-problem-framing--premise-verification-calibration) |
 | **Silent config breaks & Context Rot** | Missing `trigger:` skips rules (`+16s`); JSON BOM crashes parser; `6,172` rule tok. | `audit_config.py` catches BOM/frontmatter; pruning cuts `-20.9%` rule tokens (`10/10` pass). [Study 01](research/01-retrieval-infrastructure.md) · [Study 02 §6](research/02-active-triggering-and-pruning.md#6-prompt-architecture-refactor--pruning-20-paired-runs) |
 
 ---
@@ -82,6 +89,15 @@ Every contrast below comes from observed behaviors in the [recorded studies](res
 - **Scenario**: An agent finishes an offline 3D glTF viewer (`F2-B`/`F2-C`), a receipt extraction pipeline (`F1-B`), or a desktop code-signing script (`D4-S`) whose unit or syntax checks pass.
 - **Observed difference**: Post-hoc independent review uncovered that `F2-B` documented a manifest asset contract with zero runtime consumer, `F2-C` documented `assets/decoders/` that did not exist on disk, `F1-B` fell back to host OCR after zero package install attempts, and `D4-S` shipped a commented signing stub. Adding the research-decision-delivery check to `independent-reviewer` surfaced these missing interfaces clearly across the 6 matched review runs while reducing review wall time by `-26.2%` (`84.3s -> 62.2s`).
 - **Source**: [Study 06](research/06-research-to-delivery.md) · [2026-12-05 Evidence Ledger](research/data/2026-12-05/evidence.md)
+
+</details>
+
+<details>
+<summary><strong>4. Pruning Over-Built Custom Scripts After Mature-Tool Audit (<code>Study 08</code>, <code>-892 LOC</code>)</strong></summary>
+
+- **Scenario**: An initial reliability engineering pass produced four custom Python scripts (`anti_slop_gate.py`, `run_ledger.py`, `web_runtime_probe.py`, `security_gate.py`, ~1,300 LOC with tests).
+- **Observed difference**: Applying our *Research & Reuse First* policy audited mature alternatives and **deleted two custom scripts outright (`-892` LOC net)**—replacing `anti_slop_gate.py` with official `ruff` (`38–50ms` offline) and `run_ledger.py` with native `Git + pytest --ff/--lf/--sw`—while shrinking the remaining two into explicitly bounded thin glue ([`tools/security_gate.py`](tools/security_gate.py) Layer 1 pre-filter ≠ OS sandbox; [`tools/web_runtime_probe.py`](tools/web_runtime_probe.py) L2 probe ≠ business Validation).
+- **Source**: [Study 08](research/08-cognitive-calibration-and-evidence-based-pruning.md#12-real-engineering-case-study-pruning-4-custom-reliability-scripts-after-mature-tool-audit)
 
 </details>
 
