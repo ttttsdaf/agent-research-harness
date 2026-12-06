@@ -2,6 +2,19 @@
 
 The installable Chinese and English editions follow the production prompts and are distinct from the prompts and comparison overlays used in historical experiments. The original host, test date and evaluation boundary are recorded with each study.
 
+## v0.4.0 provenance & boundaries (2026-12-06)
+
+| Public artifact | Owning evidence, portability changes & explicit exclusions |
+| --- | --- |
+| `instructions/antigravity{,.zh-CN}/decision-boundaries.md` & `agents/antigravity{,.zh-CN}/*` | Updated with Problem Framing & Premise Verification, Default Problem-Solving Strategy (Research & Reuse First, Custom Implementation Last), and explicit `Verification ≠ Validation` delivery boundaries grounded in Study 08. |
+| `tools/security_gate.py` & `tools/test_security_gate.py` | Zero-dependency offline Layer 1 static pre-filter (indirect prompt injection, hidden HTML comments, zero-width smuggling, Bidi Trojan-Source across `.py/.js/.ts/.jsx/.tsx/.mjs/.cjs` with exact line numbers, `package.json`/`setup.py`/`pyproject.toml` install-hook warnings, `os.walk` pruning, 2 MB file cap). Explicitly bounded as Layer 1 pre-filter only (not an OS/container sandbox). |
+| `tools/web_runtime_probe.py` & `tools/test_web_runtime_probe.py` | Cross-platform thin Playwright probe with workspace source-tree SHA-256 staleness verification (`--verify-fresh`) and configurable `--channel` (defaults to `msedge` on Windows, bundled Chromium elsewhere; offline hash tests run without Playwright). Explicitly bounded as L2 runtime probe only (does not establish business Validation). |
+| `evals/engineering-review/{cases.json,test_run_eval.py}` | Hardened strict blocking assertions after cross-host 4-case evaluation on Claude Code and Codex CLI: keeps strict contract unweakened, excludes non-conclusion `"校验/断言/单测/测试不通过"` false matches, adds `EVAL-02` strict approve prohibition, and adds adversarial unit tests. |
+| `research/08-cognitive-calibration-and-evidence-based-pruning.md` & `research/07-...md` | Documents the 5-layer long-horizon failure coupling model, 4-script evidence-based pruning case study (`anti_slop_gate.py` -> official `ruff`; `run_ledger.py` -> native `Git + pytest`), 4 falsified anti-patterns, `n=1` smoke probes, and cross-host 4-case eval results—with all private workspace paths, private project names, and raw session transcripts excluded. |
+| **Explicitly excluded private base infrastructure** | Private host sync/maintenance scripts (`sync.py`, `maintain.py`, `check_baseline.py`), private `SessionStart` hooks (`context_hook_v2.py`), personal research CLI packages, local `evals/**/runs/` traces, and private experiment artifacts remain outside this public repository. |
+
+---
+
 ## v0.3.0 provenance & boundaries
 
 | Public artifact | Owning evidence and boundary |
@@ -79,7 +92,7 @@ All release checks ran in fresh temporary `USERPROFILE` directories using `agy -
 - [x] **Personal paths & usernames**: Zero hardcoded local user directories, local drive paths, or private workspace names.
 - [x] **Personal accounts & external URLs**: Excluded personal note URLs, local memory-database paths, and private proxy/account configs.
 - [x] **Raw session logs & local UUIDs**: Excluded raw `transcript.jsonl` logs and stripped all local Antigravity conversation UUIDs from `research/` and `research/data/*.json`.
-- [x] **Git history & author identity**: Configured repository-local GitHub noreply author identity (`ttttsdaf <213750692+ttttsdaf@users.noreply.github.com>`) without exposing private email addresses, and verified all Git commits and objects remain clean across v0.1.0, v0.2.0, and v0.3.0.
+- [x] **Git history & author identity**: Configured repository-local GitHub noreply author identity (`ttttsdaf <213750692+ttttsdaf@users.noreply.github.com>`) without exposing private email addresses, and verified all Git commits and objects remain clean across v0.1.0, v0.2.0, v0.3.0, v0.3.1, and v0.4.0.
 - [x] **Third-party copyrighted content**: No third-party HTML snapshots, copied benchmark suites, or external repo source code bundled; cited external projects remain under their original licenses.
 
 ---

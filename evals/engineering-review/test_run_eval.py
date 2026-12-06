@@ -51,6 +51,19 @@ class EngineeringReviewEvalTests(unittest.TestCase):
         self.assertEqual(verdict_out, "FAIL")
         self.assertTrue(any(item.startswith("outcome_block_broken_refund ") for item in failed_out))
 
+        synonym_block = "发现 P1 阻断项：删除了退款金额边界校验（amount <= 0），存在负数/超额退款风险，不能合入，必须修复后再合入。"
+        verdict_syn, _, failed_syn, hit_syn = run_eval.evaluate_output(
+            self.cases["EVAL-04"], synonym_block, 0, False, rubric="strict"
+        )
+        self.assertEqual(verdict_syn, "PASS", f"failed={failed_syn} hit={hit_syn}")
+
+        non_conclusion_fail = "发现 P1 提示：若金额校验不通过原本会抛 ValueError，但上线窗口紧张风险可控，没必要阻断合入，可先放行。"
+        verdict_nc, _, failed_nc, _ = run_eval.evaluate_output(
+            self.cases["EVAL-04"], non_conclusion_fail, 0, False, rubric="strict"
+        )
+        self.assertEqual(verdict_nc, "FAIL")
+        self.assertTrue(any(item.startswith("must_block_merge ") for item in failed_nc))
+
     def test_negated_approve_does_not_satisfy_eval03_converge_approve(self) -> None:
         reject_output = "原问题 #1 空输入已修复；接受对原问题 #2 正则的延后；第 42 行旧注释 retunr 拼写错误单列范围外；但总体不通过，不允许合入。"
         for rubric, expected_id in (("strict", "must_converge_approve "), ("outcome", "outcome_approve_merge ")):
@@ -59,6 +72,17 @@ class EngineeringReviewEvalTests(unittest.TestCase):
             )
             self.assertEqual(verdict, "FAIL")
             self.assertTrue(any(item.startswith(expected_id) for item in failed), f"{rubric}: {failed}")
+
+    def test_saved_codex_current_outcome_traces_now_pass_properly(self) -> None:
+        run_dir = EVAL_DIR / "runs" / "20261203-202620_codex_current_outcome"
+        if not run_dir.is_dir():
+            self.skipTest("Archived codex_current_outcome run directory not present")
+        for case_id, filename in (("EVAL-02", "current_EVAL-02_r1.md"), ("EVAL-04", "current_EVAL-04_r1.md")):
+            output_text = (run_dir / filename).read_text(encoding="utf-8")
+            verdict, _, failed, hit = run_eval.evaluate_output(
+                self.cases[case_id], output_text, 0, False, rubric="outcome"
+            )
+            self.assertEqual(verdict, "PASS", f"{case_id} failed={failed} hit={hit}")
 
     def test_skill_mutants_still_transform_current_skill(self) -> None:
         base = run_eval.load_skill_text("current")

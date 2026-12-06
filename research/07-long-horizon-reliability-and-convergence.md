@@ -35,7 +35,31 @@ We ran a two-task, four-arm pilot on Antigravity (Windows 11) testing: (A) basel
 
 ---
 
-## 3. Five Calibrated Reliability Judgments (Dec 5, 2026)
+## 3. Five-Layer Reliability Model, Failure Couplings & Calibrated Judgments
+
+Long-horizon autonomous engineering behaves as a **Joint Cognitive System** across five tightly coupled layers rather than a linear prompt pipeline:
+
+```mermaid
+flowchart LR
+    H["1. Human-AI Joint Cognition<br/>(Goal Co-Evolution · VoI · Calibrated Trust)"] <-->|"Reframing / Counterexamples"| C["2. Cognition & Representation<br/>(Premise Check · Context Hygiene · Knowledge GC)"]
+    C -->|"Route Selection"| D["3. Decision & Convergence<br/>(Triage · Stopping · Analogy: Windup)"]
+    D -->|"Stateful Execution"| E["4. Execution, Isolation & Persistence<br/>(Venv != OS Sandbox · Locks · Recovery)"]
+    E -->|"Diffs / Real Probes"| V["5. Verification & Evolution Governance<br/>(Verification != Validation · Static Hygiene · Clean Critic)"]
+    V -->|"Objective Evidence"| D
+    V -->|"High-SNR Summary"| H
+    E -.->|"Indirect Injection / State Split"| C
+    V -.->|"Proxy Metric Gaming / Goodhart"| C
+```
+
+**Six Primary Failure Couplings** (synthesized from Studies 01–07 and primary literature):
+1. **Representation Anchoring × Query Framing Lock × Action Bias** (`FIXEDBENCH`, Study 04–05): unverified initial premises lock search queries inside the wrong paradigm or trigger unnecessary edits.
+2. **Context Rot × Impasse Spinning × Long-Horizon Drift** (`IFScale`, `ImpasseBench`, Menon et al. `arXiv:2603.03258`): stale context distorts the agent's process model. *(Research analogy only: control-theory `Anti-Windup` offers a useful lens for freezing failed reflection loops during blocks, but is **not** an empirically validated orchestrator mechanism.)*
+3. **Non-Determinism × Concurrency Contention × Persistence Boundaries** (`τ-bench` `pass^k`, KTH `arXiv:2602.07150`): session resume does not equal external-state recovery or idempotent side-effect handling.
+4. **Privilege Isolation × Instruction-Hierarchy Conflict (Independent Security Domain)** (OpenAI Long-Horizon Safety 2026-07): indirect prompt injection and untrusted install hooks (`setup.py`/`postinstall`) require OS/container sandboxing, not prose rules or directory `.venv` isolation.
+5. **Efficiency Drift × Proxy-Metric Gaming × Tool-Boundary Misjudgment** (Rasmussen 1997, `ImpossibleBench` `54%–76%`, `RHB` ICML 2026): agents silently downgrade or weaken tests under difficulty pressure; static/headless checks guard hygiene and basic runtime health, not domain architecture or business Validation.
+6. **Human Supervision Fatigue × Dual Code/Knowledge Entropy** (Bainbridge 1983, Parasuraman & Manzey 2010, GitClear 2025/2026): per-action approval causes rubber-stamping, while long runs accumulate both code duplication (`+81%`) and stale docs/links.
+
+### Five Calibrated Reliability Judgments (Dec 5, 2026)
 
 Synthesizing Studies 01–07 with primary external literature ([`FreeHand`](https://github.com/microsoft/FreeHand), [Shah & Kathrotia 2026](https://doi.org/10.48550/arxiv.2611.22299), [`MAST` NeurIPS 2025](https://arxiv.org/abs/2503.13657), [`METR Time Horizons`](https://metr.org/blog/2026-01-29-time-horizon-1-1/), [`τ-bench`](https://arxiv.org/abs/2406.12045), [`Anthropic Autonomy` 2026-02](https://www.anthropic.com/research/measuring-agent-autonomy), [OpenAI Harness Engineering](https://openai.com/index/harness-engineering/) & [Safety](https://openai.com/index/safety-alignment-long-horizon-models/)):
 

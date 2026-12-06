@@ -20,10 +20,11 @@
 External production benchmarks (Factory.ai, 36,611 messages) show that **Artifact Trail** (which files were read/modified) is the weakest dimension across all LLM compaction methods (`2.19–2.45 / 5.0`), and our Study 05 showed that even strong models can degrade when transitioning directly from heavy exploration into coding inside the same polluted context (`Arm B` `23/32` vs. clean-context `Arm C` `29/32`).
 
 - **Use in-session Compaction** when tight conversational back-and-forth matters and recent context is clean.
-- **Prefer Context Reset (fresh session + disk artifacts)** at two high-leverage boundaries:
+- **Prefer Context Reset (fresh session + disk artifacts)** at three high-leverage boundaries:
   1. **After heavy multi-paradigm research, before implementation** (when rework cost is high, balancing the `+22%–47%` extra budget of two-stage handoff);
-  2. **After repeated compactions** when drift, broken links, or forgotten rejected routes begin appearing.
-- **Always pair Reset with deterministic ground truth**: read the 3–5 line project truth block + run `git status`/`git diff` instead of trusting prose summaries of modified files.
+  2. **After 2–3 stalled fix rounds** (preventing *Contextual Drag* where feeding failed attempts back into context drops accuracy `10–20%`, instead of looping on in-context self-reflection);
+  3. **After repeated compactions** when drift, broken links, or forgotten rejected routes begin appearing.
+- **Always pair Reset with deterministic ground truth**: read the 3–5 line project truth block + run `git status`/`git diff` (and native `pytest --ff` / `--lf --lfnf=none`) instead of trusting prose summaries of modified files or building custom ledger scripts. Treat *"premise contradicted / already fixed; no code change needed"* as a valid closeout to avoid forced edits.
 
 ---
 

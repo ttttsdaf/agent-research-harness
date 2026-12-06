@@ -18,8 +18,8 @@
 
 **Agent Research Harness** 不接管 Agent Loop，也不堆砌重型多代理编排，而是将受控实证研究、可移植的通用工程能力与轻薄宿主适配沉淀为一套低维护成本的可靠性工具箱：
 
-- **按证据强度分级呈现**：受控对照实验（研究 01–06 累计 **226 条运行记录**，跨 6 套不同协议且单元样本量 `n=1–2`，并非 226 个同口径独立样本）、中途暂停隔离试点（**研究 07**，`n=1`）、工程实践指南（[持续维护实践](docs/continuous-maintenance.md)、[上下文工程实践](docs/context-engineering.md)）及完整负面结果。
-- **可移植通用核心（`skills/`、`evals/`、`docs/`）**：提供符合 `agentskills.io` 规范、可由 `npx skills` 发现安装的 [`skills/engineering-review/`](skills/engineering-review/SKILL.md)（简体中文权威版，与其自动化 mutant/判据回归套件 [`evals/engineering-review/`](evals/engineering-review/) 一一对应），以及宿主无关的研究、审查、上下文与维护实践。
+- **按证据强度分级呈现**：受控对照实验（研究 01–06 累计 **226 条运行记录**，跨 6 套不同协议且单元样本量 `n=1–2`，并非 226 个同口径独立样本）、中途暂停隔离试点（**研究 07**，`n=1`）、问题认知与默认复用校准及 4 项自研脚本循证裁剪（**研究 08**，`n=1` 探针 + 跨宿主 4 题审查实测）、工程实践指南（[持续维护实践](docs/continuous-maintenance.md)、[上下文工程实践](docs/context-engineering.md)）及完整负面结果。
+- **可移植通用核心（`skills/`、`evals/`、`tools/`、`docs/`）**：提供符合 `agentskills.io` 规范、可由 `npx skills` 发现安装的 [`skills/engineering-review/`](skills/engineering-review/SKILL.md)（简体中文权威版，与其自动化 mutant/判据回归套件 [`evals/engineering-review/`](evals/engineering-review/) 一一对应）、两个有界独立薄胶水工具（[`tools/security_gate.py`](tools/security_gate.py) Layer 1 离线静态安全预检与 [`tools/web_runtime_probe.py`](tools/web_runtime_probe.py) 防过期 L2 无头 Web 探针），以及宿主无关的研究、审查、上下文与维护实践。
 - **轻薄宿主适配层（`instructions/`、`agents/`、`configs/`、`adapters/`、`scripts/`）**：Antigravity 的 `Exa MCP` Eager 接入模板 + 3 份去重 `always_on` 规则 + 2 个只读专职子代理 + 零依赖 Python 配置自检脚本（[`scripts/audit_config.py`](scripts/audit_config.py)）；Codex CLI 多代理 JSONL 回执校验器（[`adapters/codex/review_receipts.py`](adapters/codex/review_receipts.py)）。
 - **由宿主与底层模型承担的能力**：规则加载器、工具输出上限、内置工具、子代理调度及底层推理模型仍归属各自宿主；本仓库仅在静态检查与测试之外提供结构化行为边界，不夸大运行时强制保障。
 
@@ -89,7 +89,7 @@
 
 ## 架构与按需协作机制
 
-> **通用核心与宿主参考实现的边界**：`skills/`、`evals/`、`docs/` 与独立校验脚本 `adapters/codex/review_receipts.py` 不依赖特定宿主；下方架构图展示的是 **Antigravity 参考适配层**（`instructions/`、`agents/`、`configs/`、`scripts/audit_config.py`）如何将这些工程边界落到 Antigravity 特有的规则加载、`~4KB` 截断上限与子代理沙箱之上。
+> **通用核心与宿主参考实现的边界**：`skills/`、`evals/`、`tools/`、`docs/` 与独立校验脚本 `adapters/codex/review_receipts.py` 不依赖特定宿主；下方架构图展示的是 **Antigravity 参考适配层**（`instructions/`、`agents/`、`configs/`、`scripts/audit_config.py`）如何将这些工程边界落到 Antigravity 特有的规则加载、`~4KB` 截断上限与子代理沙箱之上。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-zh-dark.svg">
@@ -189,6 +189,16 @@ python scripts/audit_config.py
 
 即使不使用 Antigravity，也可以直接复用本仓库的宿主无关能力：
 
+- **独立有界薄胶水工具（`tools/`）**：
+  - Layer 1 离线静态安全预检（间接提示注入、源码/脚本 Bidi Trojan-Source、安装钩子预警；**不替代 OS/容器安全沙箱**）：
+    ```bash
+    python tools/security_gate.py path/to/third_party_skill_or_repo
+    ```
+  - Layer 2 防过期无头 Web 运行探针（记录源码树 SHA-256 哈希；**通过不等于业务目标 Validation**）：
+    ```bash
+    python tools/web_runtime_probe.py path/to/web_dir --out /tmp/probe_out
+    python tools/web_runtime_probe.py path/to/web_dir --verify-fresh /tmp/probe_out/probe.json
+    ```
 - **Codex CLI 子代理回执校验**（仅审计 `codex exec --json` 轨迹中最新回合的独立子代理完成回执）：
   ```bash
   python adapters/codex/review_receipts.py path/to/trace.jsonl --required 2
@@ -233,7 +243,8 @@ python scripts/audit_config.py
 | 资产 / 能力 | Antigravity (Win) | Codex CLI (Win) | Claude Code (Win) | Kimi Code (Win) | macOS / Linux |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **规则、Exa 路由与两子代理**（`instructions/`、`agents/`、`configs/`） | **已实测**（zh-CN 226 场；EN P1–P4b 冒烟） | 暂缓（机制不同） | 暂缓（机制不同） | 暂缓 | 理论兼容（未实测） |
-| **通用 Skill + 客观 Eval**（`skills/engineering-review/`、`evals/`） | **部分验证**（12-03 基线） | **部分验证**（12-03 + 离线单测） | **部分验证**（12-03 + 离线单测） | 暂不支持（无 kimi runner） | 理论兼容（`run_eval.py` 含 Win CLI 路径） |
+| **通用 Skill + 客观 Eval**（`skills/engineering-review/`、`evals/`） | **部分验证**（12-03 基线） | **已验证（4 题提示词级）**（12-06 `EVAL-01`–`04` + 离线单测） | **已验证（4 题提示词级）**（12-06 `EVAL-01`–`04` + 离线单测） | 暂不支持（无 kimi runner） | 理论兼容（`run_eval.py` 含 Win CLI 路径） |
+| **有界薄胶水工具**（`tools/security_gate.py`、`tools/web_runtime_probe.py`） | **已实测**（Win Python 单测 + 真实产物） | 宿主无关 CLI | 宿主无关 CLI | 宿主无关 CLI | 理论兼容（纯标准库 / 可配 `--channel`，未在 macOS/Linux 实测） |
 | **子代理回执校验**（`adapters/codex/review_receipts.py`） | 不适用 | **已实测**（Codex CLI `0.172.0` JSONL） | 不适用 | 不适用 | 理论兼容（纯标准库） |
 | **配置健康审计**（`scripts/audit_config.py`） | **已实测**（`7/7` 单测 + 实机冒烟） | 不适用（Antigravity Schema） | 不适用 | 不适用 | 理论兼容（纯标准库） |
 
@@ -242,7 +253,7 @@ python scripts/audit_config.py
 ## 完整研究索引与仓库导览
 
 <details>
-<summary><strong>展开查看全部 7 项专题研究（01–06 累计 226 条运行记录 · 07 暂停试点与校准）</strong></summary>
+<summary><strong>展开查看全部 8 项专题研究（01–06 累计 226 条运行记录 · 07–08 试点、循证裁剪与跨宿主探针）</strong></summary>
 
 | 研究专题 | 实验规模与设计 | 核心结论（含负结果 / 淘汰项） | 最终处置 |
 | :--- | :--- | :--- | :--- |
@@ -252,15 +263,17 @@ python scripts/audit_config.py
 | **[04 · 领域知识盲区](research/04-domain-blind-spots.md)** | 24 场（3 组 × 8 个开放/负对照任务） | 外部结构锚点在 `D4`/`D8` 挖出时效签名与无障碍法规细节，但 6 个开放主任务总体与基线持平（`49/60`）；`S` 组在 `D1`/`D7` 仍困在程序化范式，`D4-S` 签名脚本实为占位。 | **收敛调整** `web-researcher`；不上常驻检查表 |
 | **[05 · 目标表征与落地](research/05-goal-framing-and-implementation.md)** | 12 场核心对照 + 8 场预设注入/复验（共 20 场） | 目标优先两组 Stage 1 均得 `24/24`（基线 `0/24`）；独立新会话实施 `C` Stage 2 得 `29/32`（`B` 为 `23/32`），耗时较 `A` 增 `+46.6%`；注入预设路径增耗 `+18.5%`、输入 `+32.1%` 且工程得分摇摆。 | **仅保留**高返工多范式任务的按需两段式交付 |
 | **[06 · 研究向交付转化审查](research/06-research-to-delivery.md)** | 6 场配对只读审查对照 + 7 组案例复核 | 追踪“研究→决策→交付”并区分 Verification 与 Validation 使审查均耗降 `-26.2%`（`84.3s → 62.2s`），清晰定位缺失接口（`F1-B`）与未接线字段（`F2-B`）。 | **合入** `independent-reviewer` 条件核查项 |
-| **[07 · 长程收敛试点与可靠性校准](research/07-long-horizon-reliability-and-convergence.md)** | 6 开源仓 + 1 篇论文审计 + 中途暂停 `n=1` 四臂试点 + 文献校准 | 证实触发 `route_switch` ≠ 目标收敛（`8/9`）、Critic 成本 `>2×`；校准 5 项可靠性边界（条件性倒 U 形、静态门禁 ≠ 领域判断、安全独立专项化）。 | **如实归档**暂停边界；淘汰重型状态机 |
+| **[07 · 长程收敛试点与可靠性校准](research/07-long-horizon-reliability-and-convergence.md)** | 6 开源仓 + 1 篇论文审计 + 五层失效体系 + 中途暂停 `n=1` 试点 | 证实触发 `route_switch` ≠ 目标收敛（`8/9`）、Critic 成本 `>2×`；梳理五层失效耦合与 5 项可靠性边界（控制论 `Anti-Windup` 明示为研究类比）。 | **如实归档**暂停边界；淘汰重型状态机 |
+| **[08 · 问题认知、默认复用策略与循证裁剪](research/08-cognitive-calibration-and-evidence-based-pruning.md)** | 一手文献校准 + 4 项自研脚本裁剪案例 + `n=1` 探针 + Claude/Codex 4 题实测 | 主动删除 2 项自研脚本（`anti_slop_gate` → `ruff`；`run_ledger` → `Git+pytest`，净删 `892` 行）；收缩保留 2 项有界薄胶水；Claude 4/4、Codex 4/4 实质通过；明示不泛化边界。 | **升级**规则与子代理；开源 `tools/` 并加固评测 |
 
 </details>
 
 ### 仓库文件导览
 
-- **可移植通用核心（`skills/`、`evals/`、`docs/`）**：
+- **可移植通用核心（`skills/`、`evals/`、`tools/`、`docs/`）**：
   - [`skills/engineering-review/`](skills/engineering-review/SKILL.md) — 符合 `agentskills.io` 的只读工程审查 Skill（简体中文权威版，配 Codex `agents/openai.yaml`）
   - [`evals/engineering-review/`](evals/engineering-review/run_eval.py) — 离线判据/mutant 单测（`test_run_eval.py`）与多 CLI 评测脚本（`runs/` 已忽略）
+  - [`tools/security_gate.py`](tools/security_gate.py) · [`tools/web_runtime_probe.py`](tools/web_runtime_probe.py) — 有界独立薄胶水工具（Layer 1 离线静态安全预检 & Layer 2 防过期无头 Web 探针）及配套单测
   - [`docs/research-methods.md`](docs/research-methods.md#中文方法) · [`docs/context-engineering.md`](docs/context-engineering.md) · [`docs/continuous-maintenance.md`](docs/continuous-maintenance.md) · [`docs/upstream-skills.md`](docs/upstream-skills.md) — 工程实践指南与第三方生态索引（不打包第三方代码）
 - **轻薄宿主适配层（`instructions/`、`agents/`、`configs/`、`adapters/`、`scripts/`）**：
   - [`configs/antigravity/mcp_config.example.json`](configs/antigravity/mcp_config.example.json) — Eager Exa MCP 示例配置

@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.4.0 · 2026-12-06
+
+- **Cognitive & Problem-Solving Calibration (`instructions/`, `agents/`)**:
+  - Upgrade bilingual `decision-boundaries.md` (`EN` & `zh-CN`) with **Problem Framing & Premise Verification** (verify premises against source/runtime facts before editing, treat *"already fixed / no change needed"* as a valid outcome, hold 2–3 competing hypotheses with minimal falsifying diagnostics, VoI/reversibility gating) and **Default Problem-Solving Strategy** (*Research & Reuse First, Custom Implementation Last* grounded in NASA SWE-033/027, CMMI DAR, RepoReuse, and Self-RAG/Adaptive-RAG), plus explicit `Verification ≠ Validation` delivery checks.
+  - Update bilingual `web-researcher.md` (surface counterexamples/deprecation and correct contradicted premises) and `independent-reviewer.md` (flag blind execution of flawed premises / XY-problems and unnecessary edits).
+- **Study 08 & Expanded Study 07 (`research/`)**:
+  - Add [`research/08-cognitive-calibration-and-evidence-based-pruning.md`](research/08-cognitive-calibration-and-evidence-based-pruning.md) covering the **4-script evidence-based pruning case study** (deleting custom `anti_slop_gate.py` -> official `ruff` and `run_ledger.py` -> native `Git + pytest`, net `-892` LOC; shrinking two thin glue tools), 4 empirically falsified problem-framing anti-patterns, `n=1` RepoReuse & problem-framing smoke probes, and cross-host 4-case `engineering-review` results (Claude Code 4/4, Codex CLI 4/4 substantive pass)—with explicit non-generalization bounds.
+  - Expand [`research/07-long-horizon-reliability-and-convergence.md`](research/07-long-horizon-reliability-and-convergence.md) with the 5-layer Joint Cognitive Reliability Model and 6 primary failure couplings (explicitly separating verified evidence from control-theory analogies).
+- **Standalone Thin-Glue Tools & Hardened Evals (`tools/`, `evals/`, `docs/`)**:
+  - Publish zero-dependency Layer 1 offline static pre-filter [`tools/security_gate.py`](tools/security_gate.py) (scanning `.md/.txt/.yaml/.sh/.ps1` + `.py/.js/.ts/.jsx/.tsx/.mjs/.cjs` for Bidi Trojan-Source with exact line numbers, indirect prompt injection, `package.json`/`setup.py`/`pyproject.toml` hooks, `os.walk` pruning, 2 MB cap) and cross-platform staleness-guarded L2 probe [`tools/web_runtime_probe.py`](tools/web_runtime_probe.py) (`--verify-fresh` SHA-256 guard, configurable `--channel`), both with unit tests and explicit safety/validation boundaries.
+  - Harden `evals/engineering-review/{cases.json,test_run_eval.py}` after cross-host 4-case evaluation and independent review (preventing non-conclusion `"校验/单测不通过"` false matches, adding `EVAL-02` strict approve prohibition, keeping `strict` contract unweakened).
+  - Update `docs/continuous-maintenance.md`, `docs/context-engineering.md`, `docs/provenance-and-sanitization.md`, bilingual READMEs, and research indices.
+
+本版发布 2026-12-06 完成的认知校准、默认求解策略与长程可靠性工程化公开成果：升级双语核心规则与子代理（问题认知与前提核验、研究/复用优先默认求解策略、`Verification ≠ Validation`）；新增研究 08（含 4 项自研脚本循证裁剪净删 892 行的真实工程案例、4 类已证伪反模式、`n=1` 行为探针及 Claude/Codex 跨宿主 4 题实测，明示不泛化边界）并补齐研究 07 五层失效耦合体系；开源两个经边界收缩的独立薄胶水工具（`tools/security_gate.py` 与 `tools/web_runtime_probe.py` 及其单测）并加固工程审查评测口径。
+
 ## v0.3.1 · 2026-12-06
 
 - **Evaluator & Verifier Hardening**:
