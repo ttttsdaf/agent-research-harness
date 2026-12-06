@@ -1,10 +1,35 @@
-# Quickstart: Antigravity Retrieval Setup (5 Minutes)
+# Antigravity Reference Adapter: Architecture & Setup Guide
 
-This guide installs the lightweight, empirically tested Antigravity retrieval configuration (`Exa MCP` eager setup, 3 focused `always_on` rules, 2 specialized subagents, and a read-only config auditor).
+> **Scope**: This guide covers the **Antigravity-specific reference adapter** (`instructions/`, `agents/`, `configs/`, `scripts/audit_config.py`). For the host-agnostic portable core (`skills/`, `evals/`, `tools/`, `docs/`) and empirical studies, return to the [repository README](../README.md) ([中文 README](../README.zh-CN.md)).
+
+This adapter binds the repository's evidence-graded reliability boundaries to Antigravity's specific rule loader (`trigger: always_on`), `~4KB` tool-output spillover ceiling, eager MCP schema loading, and read-only subagent sandbox.
 
 Two installable editions are provided:
 - **English release edition (default)**: `instructions/antigravity/` and `agents/antigravity/`
-- **Simplified Chinese empirically tested reference edition**: `instructions/antigravity.zh-CN/` and `agents/antigravity.zh-CN/` (exact tested wording from the Dec 1–4 studies, with private local fallback references decoupled)
+- **Simplified Chinese empirically tested reference edition**: `instructions/antigravity.zh-CN/` and `agents/antigravity.zh-CN/` (matching the empirically tested wording from the Dec 1–6 studies, with private local fallback references decoupled)
+
+---
+
+## Reference Adapter Architecture
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/architecture-en-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../assets/architecture-en-light.svg">
+  <img alt="Antigravity reference adapter architecture showing always-on rules, retrieval routing, on-demand subagents, and local auditor" src="../assets/architecture-en-light.svg">
+</picture>
+
+How the four layers work together on Antigravity:
+
+1. **Always-On Core (3 pruned rules in `instructions/`)**:
+   - `decision-boundaries.md` (`P0–P4`): Pairs *premise verification* and *research/reuse-first* triage (compare 2–3 mature tools before custom infrastructure when no constraint forbids dependencies) with strict respect for explicit from-scratch / stdlib-only requests (`0` searches, `0` pushback) and routine closed tasks, plus a 2-failure diagnostic pivot and 3-tier dependency lifecycle (`ephemeral` -> `project` -> `shared`).
+   - `web-retrieval.md`: Complementary retrieval routing that avoids concurrent duplicate search calls—uses eager `Exa` (`numResults: 3`, `maxCharacters: 3000`, below Antigravity's `~4KB` file-spillover threshold) for direct official URLs, built-in `search_web` for quick no-URL overviews, dedicated doc MCPs (e.g., `gemini-api-docs`) for their own ecosystems, lazy `github` MCP strictly for specific Issues/PRs/files, and single-switch fallback on rate limits or timeouts.
+   - `subagent-delegation.md`: Delegation restraint ("do not delegate for its own sake"), `flash`/`inherit` model tiering, Swarm boundary, and parent-agent final verification.
+   - Kept compact (Study 02 historical baseline pruning cut `-20.9%` estimated rule tokens vs. the pre-pruned local rule set; see [Study 02 §6](../research/02-active-triggering-and-pruning.md#6-prompt-architecture-refactor--pruning-20-paired-runs)).
+2. **On-Demand Read-Only Subagents (`agents/`, `0` idle token cost)**:
+   - `web-researcher.md` (`flash` sandbox): Fills Antigravity's built-in `research` agent's no-network gap; queries from goals, I/O shapes, and hard constraints to compare asset reuse, production toolchains/standards, and custom code neutrally.
+   - `independent-reviewer.md` (`inherit` sandbox): Enters with a clean context to check `file:line` primary evidence, flag flawed premises / unwired contracts, and separate **Verification** from **Validation**.
+3. **Read-Only Local Config Auditor (`scripts/audit_config.py`)**:
+   - Catches UTF-8 JSON BOM parser crashes, missing `trigger: always_on` frontmatter, Context Rot (`>6,500` rule tokens), and non-eager Exa tool configs before restarting Antigravity.
 
 ---
 
@@ -100,11 +125,13 @@ Restart Antigravity (so `mcp_config.json` reloads), open a **new conversation**,
 
 Restore your backup from step 2 and re-run `python scripts/audit_config.py`.
 
-## 8. On-demand role changes in v0.2
+## 8. Upgrading from Earlier Releases (`v0.2` -> `v0.4.0`)
 
-Both editions keep the same install paths. Select one edition and update its two files under `agents/` when upgrading from v0.1. The archived experiment overlays and rubrics in `research/data/` are reproduction resources.
+Both editions keep the same install paths (`instructions/antigravity{,.zh-CN}/` and `agents/antigravity{,.zh-CN}/`). When upgrading from `v0.1`/`v0.2` to `v0.4.0`, copy all three rule files and both subagent files from your chosen edition and re-run `python scripts/audit_config.py`.
 
-- For `web-researcher`, pass the outcome, input and output, hard constraints and validation target for an unfamiliar or costly choice. Check that the returned research compares feasible resource reuse, professional toolchains or standards, and custom implementation where each is relevant.
-- For `independent-reviewer`, provide the requirement, evidence brief, design and delivered artifact. Ask for evidence on any downgraded route, unwired contract and unvalidated objective.
+Key behavioral updates through `v0.4.0` (see [`CHANGELOG.md`](../CHANGELOG.md) for full details):
+- **`decision-boundaries.md` (`v0.4.0`)**: Adds problem framing & premise verification before editing (treating *"already fixed / no change needed"* as a valid outcome), VoI/reversibility gating, and the default *Research & Reuse First* strategy.
+- **`web-researcher` (`v0.2` -> `v0.4.0`)**: Pass the outcome, I/O shapes, hard constraints, and validation target for unfamiliar or costly choices; checks mature asset reuse, toolchains/standards, and custom implementation neutrally and surfaces counterexamples or contradicted premises.
+- **`independent-reviewer` (`v0.2` -> `v0.4.0`)**: Provide the requirement, evidence brief, design, and delivered artifact; checks for flawed-premise execution, downgraded routes, unwired contracts, and `Verification ≠ Validation` gaps.
 
 The original live smoke tests describe the v0.1 configuration. Run fresh checks after upgrading when role behavior matters. [On-demand workflow](research-methods.md) · [Source and verification status](provenance-and-sanitization.md)

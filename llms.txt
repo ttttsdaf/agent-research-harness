@@ -1,0 +1,70 @@
+# Agent Research Harness
+
+> An evidence-driven agent engineering research repository and reusable reliability library (MIT). It investigates why capable coding agents still fail between user intent and real delivery, and distills only the interventions that survive empirical testing and pruning into portable skills, bounded verification tools, engineering playbooks, and thin host adapters.
+
+## Positioning & Key Boundaries (Read First)
+
+- **Not just an Antigravity search config pack**: Early studies (01–02) started on Antigravity retrieval, but the repository's core (`skills/`, `evals/`, `tools/`, `docs/`, `research/`) is host-agnostic. The Antigravity adapter is one optional reference layer documented in `docs/quickstart-antigravity.md`.
+- **Not a heavy orchestration framework or agent loop**: Stateful multi-role DAG harnesses, always-on capability maps, and redundant custom scripts were explicitly tested and pruned when ROI was negative.
+- **Evidence-graded, never over-extrapolated**:
+  - `226` runs in Studies 01–06 are a **cumulative protocol log count across 6 protocols** (`n=1–2` per cell on Windows Antigravity with Gemini 4 Hydrogen / 3.5 Flash Lite), **not** 226 independent homogeneous samples.
+  - Study 07 is a paused `n=1` pilot + 6-repo/1-paper audit; control-theory `Anti-Windup` is explicitly a **research analogy**, not a validated runtime module.
+  - Study 08 combines primary-literature calibration, a real `-892` LOC pruning case study, `n=1` behavioral probes, and a 4-case prompt-level cross-host review eval (Claude Code & Codex CLI).
+  - `tools/security_gate.py` is a Layer 1 offline static pre-filter (**not** an OS/container sandbox).
+  - `tools/web_runtime_probe.py` is a Layer 2 staleness-guarded headless probe (**not** business-goal Validation).
+  - `adapters/codex/review_receipts.py` verifies latest-turn structural receipt existence only (**not** review quality).
+
+## Core Entry Points
+
+- [README.md](README.md): English overview, design choices, Problem → Outcome map, Quickstart, and compatibility matrix.
+- [README.zh-CN.md](README.zh-CN.md): Simplified Chinese overview mirroring `README.md`.
+- [research/README.md](research/README.md): Evidence tiers, Problem → Evidence → Reusable Outcome map, chronological Studies 01–08 ledger, counting rules, and reproduction commands.
+- [research/README.zh-CN.md](research/README.zh-CN.md): Simplified Chinese research index.
+- [research/negative-results-and-limits.md](research/negative-results-and-limits.md): Consolidated discarded mechanisms, methodological traps, and non-extrapolation limits.
+
+## Research Studies (01–08)
+
+- [research/01-retrieval-infrastructure.md](research/01-retrieval-infrastructure.md): Controlled comparison (Antigravity) — retrieval routing, eager Exa vs `search_web`, `~4KB` ceiling, lazy `github` MCP regression.
+- [research/02-active-triggering-and-pruning.md](research/02-active-triggering-and-pruning.md): Controlled comparison (Antigravity) — paired DIY/stdlib triggering, rule inheritance confounding, `-20.9%` always-on token pruning, discarded capability map & hook.
+- [research/03-cognitive-expansion-and-ablation.md](research/03-cognitive-expansion-and-ablation.md): Controlled ablation (35 runs, Antigravity) — mandatory pre-search overhead (`+47%/+56%`) vs pure-internal coding cost (`2.5×` time, 1,296 LOC Win64 machine code).
+- [research/04-domain-blind-spots.md](research/04-domain-blind-spots.md): Controlled comparison (24 runs, Antigravity) — discovery blind spots, procedural query framing lock, shallow gates.
+- [research/05-goal-framing-and-implementation.md](research/05-goal-framing-and-implementation.md): Controlled comparison (20 runs, Antigravity) — solution-neutral research, fresh-builder handoff (`29/32` vs `23/32` at `+46.6%` time), preset contamination (`+18.5%` time, `+32.1%` input).
+- [research/06-research-to-delivery.md](research/06-research-to-delivery.md): Controlled review comparison (6 paired runs + 7 qualitative audits) — tracing research → decision → delivery & separating Verification from Validation (`-26.2%` review time).
+- [research/07-long-horizon-reliability-and-convergence.md](research/07-long-horizon-reliability-and-convergence.md): Audit + Paused Pilot — 6-repo + 1-paper audit, 5-layer failure coupling model, paused `n=1` 4-arm pilot, 5 calibrated reliability judgments.
+- [research/08-cognitive-calibration-and-evidence-based-pruning.md](research/08-cognitive-calibration-and-evidence-based-pruning.md): Case Study + Probes + Cross-Host Eval — problem framing & premise verification, reuse-first default, 4-script pruning (`-892` LOC net), `n=1` probes (`R1–R3`, `PF-1–PF-3`), Claude/Codex 4-case review eval.
+
+## Reusable Core Assets (Host-Agnostic)
+
+- [skills/engineering-review/SKILL.md](skills/engineering-review/SKILL.md): Installable `agentskills.io` read-only engineering review skill (Simplified Chinese canonical edition, with `agents/openai.yaml`).
+- [evals/engineering-review/run_eval.py](evals/engineering-review/run_eval.py): Multi-CLI prompt-level eval runner (`agy` / `claude` / `codex`) paired with offline rubric/mutant unit tests (`evals/engineering-review/test_run_eval.py`).
+- [tools/security_gate.py](tools/security_gate.py): Zero-dependency Layer 1 offline static pre-filter (prompt injection, Bidi Trojan-Source, install hooks) + unit tests (`tools/test_security_gate.py`).
+- [tools/web_runtime_probe.py](tools/web_runtime_probe.py): Cross-platform Layer 2 staleness-guarded headless web probe (`--verify-fresh` SHA-256) + unit tests (`tools/test_web_runtime_probe.py`).
+- [docs/research-methods.md](docs/research-methods.md): Goal-first research briefs and independent-review handoff practices (EN + zh-CN).
+- [docs/context-engineering.md](docs/context-engineering.md): Progressive disclosure, compaction vs reset boundaries, and host-agnostic discovery.
+- [docs/continuous-maintenance.md](docs/continuous-maintenance.md): Zero-daemon 4-layer event-driven maintenance model and rejected LLMOps patterns.
+- [docs/upstream-skills.md](docs/upstream-skills.md): Curated external links to upstream skills and tools (zero third-party code bundled).
+
+## Thin Host Adapters
+
+- [docs/quickstart-antigravity.md](docs/quickstart-antigravity.md): Antigravity reference adapter architecture, Exa MCP setup (`maxCharacters: 3000`, UTF-8 no-BOM), 3 pruned `always_on` rules (`instructions/antigravity{,.zh-CN}/`), 2 read-only subagents (`agents/antigravity{,.zh-CN}/`), and rollback guide.
+- [scripts/audit_config.py](scripts/audit_config.py): Read-only Antigravity config/BOM/frontmatter/token auditor + unit tests (`scripts/tests/test_audit_config.py`).
+- [adapters/codex/review_receipts.py](adapters/codex/review_receipts.py): Zero-dependency Codex CLI JSONL latest-turn subagent completion receipt verifier + unit tests (`adapters/codex/test_review_receipts.py`).
+
+## Offline Verification & Reproduction Commands
+
+```bash
+python research/data/2026-12-05/recompute.py
+python -m unittest discover -s tools -v
+python -m unittest discover -s adapters/codex -v
+python -m unittest discover -s evals/engineering-review -v
+python -m unittest discover -s scripts/tests -v
+```
+
+## Governance & Provenance
+
+- [docs/provenance-and-sanitization.md](docs/provenance-and-sanitization.md): Release lineage, sanitization checklist, and deferred cross-host rationale.
+- [research/data/2026-12-05/README.md](research/data/2026-12-05/README.md): v0.2 data schema, fixture generator, SHA-256 checksums, and host-dependent rerun rules.
+- [research/data/2026-12-05/evidence.md](research/data/2026-12-05/evidence.md): Dated closeout and post-review score/finding corrections.
+- [CONTRIBUTING.md](CONTRIBUTING.md): Evidence corrections, replications, and contribution boundaries.
+- [CITATION.cff](CITATION.cff): Machine-readable citation metadata.
+- [CHANGELOG.md](CHANGELOG.md): Release history.

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Agent Research Harness"
+message: "If you reference the empirical studies, negative results, or reusable reliability assets in this repository, please cite it using these metadata and note the specific study number, evidence tier, and release version."
+type: software
+authors:
+  - alias: "ttttsdaf"
+repository-code: "https://github.com/ttttsdaf/agent-research-harness"
+url: "https://github.com/ttttsdaf/agent-research-harness"
+license: MIT
+version: "0.4.0"
+date-released: "2026-12-06"
+keywords:
+  - ai-agents
+  - agent-engineering
+  - empirical-software-engineering
+  - agent-skills
+  - evaluation
+  - reliability
