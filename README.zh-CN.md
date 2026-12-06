@@ -8,7 +8,7 @@
 
 <br/>
 
-**[English README](README.md)** · [核心能力](#你的-agent-将获得什么能力) · [痛点与行为对比](#解决的真实工程痛点) · [架构与四断点](#架构与按需协作机制) · [5 分钟安装](#5-分钟快速安装与使用) · [226 场实证背书](#实证可信度与主动裁剪机制) · [研究与仓库索引](#完整研究索引与仓库导览)
+**[English README](README.md)** · [核心能力](#你的-agent-将获得什么能力) · [痛点与行为对比](#解决的真实工程痛点) · [架构与四断点](#架构与按需协作机制) · [5 分钟安装](#5-分钟快速安装与使用) · [实证边界与裁剪](#实证可信度与主动裁剪机制) · [研究与仓库索引](#完整研究索引与仓库导览)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 **Agent Research Harness** 不接管 Agent Loop，也不堆砌重型多代理编排，而是将受控实证研究、可移植的通用工程能力与轻薄宿主适配沉淀为一套低维护成本的可靠性工具箱：
 
-- **按证据强度分级呈现**：受控对照实验（**226 场**，研究 01–06）、中途暂停隔离试点（**研究 07**，`n=1`）、工程实践指南（[持续维护实践](docs/continuous-maintenance.md)、[上下文工程实践](docs/context-engineering.md)）及完整负面结果。
+- **按证据强度分级呈现**：受控对照实验（研究 01–06 累计 **226 条运行记录**，跨 6 套不同协议且单元样本量 `n=1–2`，并非 226 个同口径独立样本）、中途暂停隔离试点（**研究 07**，`n=1`）、工程实践指南（[持续维护实践](docs/continuous-maintenance.md)、[上下文工程实践](docs/context-engineering.md)）及完整负面结果。
 - **可移植通用核心（`skills/`、`evals/`、`docs/`）**：提供符合 `agentskills.io` 规范、可由 `npx skills` 发现安装的 [`skills/engineering-review/`](skills/engineering-review/SKILL.md)（简体中文权威版，与其自动化 mutant/判据回归套件 [`evals/engineering-review/`](evals/engineering-review/) 一一对应），以及宿主无关的研究、审查、上下文与维护实践。
 - **轻薄宿主适配层（`instructions/`、`agents/`、`configs/`、`adapters/`、`scripts/`）**：Antigravity 的 `Exa MCP` Eager 接入模板 + 3 份去重 `always_on` 规则 + 2 个只读专职子代理 + 零依赖 Python 配置自检脚本（[`scripts/audit_config.py`](scripts/audit_config.py)）；Codex CLI 多代理 JSONL 回执校验器（[`adapters/codex/review_receipts.py`](adapters/codex/review_receipts.py)）。
 - **由宿主与底层模型承担的能力**：规则加载器、工具输出上限、内置工具、子代理调度及底层推理模型仍归属各自宿主；本仓库仅在静态检查与测试之外提供结构化行为边界，不夸大运行时强制保障。
@@ -27,10 +27,16 @@
 
 ## 你的 Agent 将获得什么能力
 
-- **主动专业检索与互补路由**（`web-retrieval.md` + Eager `Exa MCP`）— 按证据需求分流而不重复并发检索：需要官方一手直链与条款时走 `Exa`（`maxCharacters: 3000` 避开宿主约 4KB 截断溢盘），简单概览走内置 `search_web`，懒加载 `github` MCP 严格限定于特定 Issue/PR/源码，遇到限流或超时单次即切备选通道。
+**可移植通用核心与独立工具（宿主无关）**
+- **通用只读工程审查 Skill 与自动化评测**（`skills/engineering-review/`、`evals/engineering-review/`）— 符合 `agentskills.io` 规范的只读工程审查 Skill（简体中文权威版），配套确定性判据/mutant 单元测试与多 CLI 提示词级对照运行器（`agy` / `claude` / `codex`）。
+- **研究、上下文与持续维护工程实践**（`docs/`）— 按证据分级的实操指南：目标优先研究与独立审查模板（[`research-methods.md`](docs/research-methods.md#中文方法)）、渐进式披露上下文卫生（[`context-engineering.md`](docs/context-engineering.md)）与零常驻事件驱动维护模型（[`continuous-maintenance.md`](docs/continuous-maintenance.md)）。
+- **Codex CLI 子代理回执校验器**（`adapters/codex/review_receipts.py`）— 零依赖 JSONL 校验脚本，按最新单回合审计 Codex CLI 轨迹中独立子代理完成回执的存在性（防跨回合混用）。
+
+**Antigravity 参考适配层（`instructions/`、`agents/`、`configs/`、`scripts/`）**
+- **主动专业检索与互补路由**（`web-retrieval.md` + Eager `Exa MCP`）— 按证据需求分流而不重复并发检索：需要官方一手直链与条款时走 `Exa`（`maxCharacters: 3000` 避开 Antigravity 约 4KB 截断溢盘），简单概览走内置 `search_web`，懒加载 `github` MCP 严格限定于特定 Issue/PR/源码，遇到限流或超时单次即切备选通道。
 - **成熟方案发现与去锚定**（`decision-boundaries.md`，`P0–P4`）— 将“先查证再自研与去锚定”（遇到常见工程子问题且未禁止外部依赖时，动笔前先比对 2–3 个成熟方案；高返工选型从业务目标与硬约束重新发问）与“严格尊重纯手写/禁用第三方依赖约束及封闭常规小改（0 检索、0 劝退）”成对绑定。
-- **目标驱动的跨范式调研**（`web-researcher.md`，`flash` 沙箱）— 弥补内置 `research` 子代理无联网能力的缺口。仅围绕目标、输入输出与硬约束展开缺口驱动检索，并列对比“成熟资产复用、专业工具链与行业标准、自研实现”，两波无新增决策证据即收敛停止，并单列残余线索（`Leads`）与信源冲突。
-- **成果转化与目标兑现审查**（`independent-reviewer.md`，`inherit` 沙箱）— 以干净上下文介入做实地 `file:line` 核验与“需求符合性 + 实现质量”双裁决；设反形式化挑错边界；追踪高价值研究是否进入决策、设计契约是否真正接线、路线降级与环境受限声称是否有实测依据，并区分 **Verification**（契约符合性）与 **Validation**（真实目标有效性）。
+- **目标驱动的跨范式调研**（`web-researcher.md`，`flash` 沙箱）— 弥补 Antigravity 内置 `research` 子代理无联网能力的缺口。仅围绕目标、输入输出与硬约束展开缺口驱动检索，并列对比“成熟资产复用、专业工具链与行业标准、自研实现”，两波无新增决策证据即收敛停止，并单列残余线索（`Leads`）与信源冲突。
+- **成果转化与目标兑现审查**（`independent-reviewer.md`，`inherit` 沙箱）— 以干净上下文介入做实地 `file:line` 核验与“需求符合性 + 实现质量”双裁决，区分 **Verification**（契约符合性）与 **Validation**（真实目标有效性）。
 - **轻量化与成本门禁**（`subagent-delegation.md` + `scripts/audit_config.py`）— 约束“不为协作而协作”、`flash`/`inherit` 模型分层、连错 2 次换轨与三层依赖生命周期（临时使用 → 项目封装 → 底座沉淀，区分依赖隔离与安全沙箱）。`audit_config.py` 静态拦截 JSON UTF-8 BOM 崩溃、缺失 `trigger: always_on`、规则膨胀（`<6,500` tok 警戒）与非 Eager 配置。
 
 ---
@@ -83,13 +89,15 @@
 
 ## 架构与按需协作机制
 
+> **通用核心与宿主参考实现的边界**：`skills/`、`evals/`、`docs/` 与独立校验脚本 `adapters/codex/review_receipts.py` 不依赖特定宿主；下方架构图展示的是 **Antigravity 参考适配层**（`instructions/`、`agents/`、`configs/`、`scripts/audit_config.py`）如何将这些工程边界落到 Antigravity 特有的规则加载、`~4KB` 截断上限与子代理沙箱之上。
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/architecture-zh-light.svg">
-  <img alt="Agent Research Harness 架构图：常驻规则、互补检索路由、按需子代理与本地门禁" src="assets/architecture-zh-light.svg">
+  <img alt="Antigravity 参考适配层架构图：常驻规则、互补检索路由、按需子代理与本地门禁" src="assets/architecture-zh-light.svg">
 </picture>
 
-### 分层协作说明
+### Antigravity 参考适配分层说明
 
 1. **常驻核心层（3 份规则）**：经去重裁剪后，全部基线常驻规则估算 Token 降低 `-20.9%`，确保每个新会话在不挤占上下文预算的前提下具备 `P0–P4` 优先级、成对自研/纯手写边界、防重复检索路由与克制委派意识。
 2. **互补检索路由层**：同一问题不重复并发调用多个搜索引擎。已知概念本地直接答（`0` 调用）；不需要直链的快查走内置 `search_web`；官方一手资料与开源生态发现走 Eager `Exa`；专属文档 MCP（如 `gemini-api-docs`）直连查询；懒加载 `github` MCP 严禁用于仓库概览，仅限查特定 Issue、PR 或源码文件。
@@ -108,17 +116,21 @@
 
 ## 5 分钟快速安装与使用
 
+按你的宿主环境与使用目标选择对应入口：
+
 ### 方式 A：安装可移植通用 Skill（`agentskills.io` / `npx skills`）
+
+适用于支持 `agentskills.io` 规范的宿主（已实测 `npx skills` 发现与安装；实际行为验证范围见[跨宿主兼容性矩阵](#跨宿主与跨平台兼容性矩阵)）：
 
 ```bash
 npx skills add ttttsdaf/agent-research-harness --skill engineering-review
 ```
 
-### 方式 B：安装 Antigravity 规则、Exa MCP 与子代理配置
+### 方式 B：安装 Antigravity 参考适配（规则、Exa MCP 与子代理）
 
 > **适用宿主**：以下规则、子代理与 MCP 配置面向 **Antigravity**（`~/.gemini/config/`）。Claude Code、Codex CLI 等其他宿主的规则加载与输出截断机制不同，跨宿主配置适配在完成独立对照验证前暂不提供（[说明](docs/provenance-and-sanitization.md#5-why-cross-host-configs-are-deferred)）。
 
-### 1. 备份现有配置
+#### 1. 备份现有配置
 
 ```powershell
 # Windows PowerShell
@@ -137,14 +149,14 @@ cp ~/.gemini/config/rules/* ~/.gemini/config/.backup-before-harness/ 2>/dev/null
 cp ~/.gemini/config/agents/* ~/.gemini/config/.backup-before-harness/ 2>/dev/null || true
 ```
 
-### 2. 接入 Eager Exa MCP（无 BOM 的 UTF-8）
+#### 2. 接入 Eager Exa MCP（无 BOM 的 UTF-8）
 
 将 [`configs/antigravity/mcp_config.example.json`](configs/antigravity/mcp_config.example.json) 中的 `"exa"` 配置合并进 `~/.gemini/config/mcp_config.json`：
 - 保留 `?dynamicHighlights=true` 与两个工具的 `"eager": true`。
 - 填入在 [dashboard.exa.ai/api-keys](https://dashboard.exa.ai/api-keys) 免费申请的 Key（或先移除 `"headers"` 匿名试用约 50 次/天限额）。
 - **Windows 注意**：务必保存为 **无 BOM 的 UTF-8**（PowerShell 5.1 的 `Set-Content -Encoding UTF8` 会写入 BOM 导致 Antigravity JSON 解析失败）。
 
-### 3. 安装规则与子代理（二选一）
+#### 3. 安装规则与子代理（二选一）
 
 ```powershell
 # Windows PowerShell — 中文实证参考版（或改为 instructions\antigravity\ 与 agents\antigravity\ 安装英文版）
@@ -160,7 +172,7 @@ cp instructions/antigravity.zh-CN/*.md ~/.gemini/config/rules/
 cp agents/antigravity.zh-CN/*.md ~/.gemini/config/agents/
 ```
 
-### 4. 运行只读配置自检并冒烟测试
+#### 4. 运行只读配置自检并冒烟测试
 
 ```bash
 python scripts/audit_config.py
@@ -168,10 +180,25 @@ python scripts/audit_config.py
 
 确认输出末尾为 `Summary: 0 errors, 0 warnings`，然后重启 Antigravity 并在新会话中运行 [docs/quickstart-antigravity.md](docs/quickstart-antigravity.md) 内的两条冒烟提示词。
 
-### 5. 日常使用两个专职子代理的建议输入
+#### 5. 日常使用两个专职子代理的建议输入
 
 - **派发 `web-researcher`**：提供**业务目标、输入输出形态、硬约束、可接受失败模式与验收目标**，不要传入未经核实的实现草稿，让它从目标出发并列对比资产复用、专业工具链与自研方案。
 - **派发 `independent-reviewer`**：提供**原始需求、关键研究/设计简报及交付代码或 diff**，明确要求核查降级理由、未接线契约，以及超越单测通过的真实目标 **Validation**。
+
+### 方式 C：在其他宿主复用研究、工程实践与独立校验工具（Claude Code、Codex CLI 等）
+
+即使不使用 Antigravity，也可以直接复用本仓库的宿主无关能力：
+
+- **Codex CLI 子代理回执校验**（仅审计 `codex exec --json` 轨迹中最新回合的独立子代理完成回执）：
+  ```bash
+  python adapters/codex/review_receipts.py path/to/trace.jsonl --required 2
+  ```
+- **离线判据/mutant 单测与提示词级行为评估**（`evals/engineering-review/`）：
+  ```bash
+  python -m unittest discover -s evals/engineering-review -v
+  python evals/engineering-review/run_eval.py --runner codex --target current --repeat 1
+  ```
+- **工程实践与实证研究复用**：在各自宿主配置中参考按需研究与审查模板（[`docs/research-methods.md`](docs/research-methods.md#中文方法)）、上下文工程边界（[`docs/context-engineering.md`](docs/context-engineering.md)）、零常驻持续维护模型（[`docs/continuous-maintenance.md`](docs/continuous-maintenance.md)）及负结果教训（[`research/README.zh-CN.md`](research/README.zh-CN.md)）。
 
 ---
 
@@ -180,10 +207,10 @@ python scripts/audit_config.py
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/evidence-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/evidence-zh-light.svg">
-  <img alt="226 场对照实验实证取舍账本：保留收益项与主动裁剪淘汰项" src="assets/evidence-zh-light.svg">
+  <img alt="226 条累计运行记录实证取舍账本：保留收益项与主动裁剪淘汰项" src="assets/evidence-zh-light.svg">
 </picture>
 
-本仓库收录的 **226 场公开运行记录**（研究 01–03 的 **176 场**基础对照 + 研究 04–06 的 **50 场**目标到交付对照，[累计口径说明](research/README.md#counting-runs)）核心目的不是证明某个提示词“永远更好”，而是**证伪低收益设计**。因为保留了负结果，我们主动淘汰了：
+本仓库收录的 **226 条公开运行记录**（研究 01–03 的 **176 场**基础对照 + 研究 04–06 的 **50 场**目标到交付对照，[累计口径说明](research/README.md#counting-runs)）是跨 6 套不同协议的累计记账数，**而非 226 个同口径独立有效样本**（单元样本量 `n=1–2`，含 4 次已标注剔除的污染重复与 6 场复用产物的审查对照）。它们的核心目的是**证伪低收益设计**，因此主动淘汰了：
 - 常驻能力地图（耗时 `+43.2%`，Skill 主动读取仍为 `0`），
 - 强制前置检索规则（耗时 `+47%/+56%`，在标准库负对照上误触发联网），
 - 词法 `PreInvocation` Hook（`T1` 决策翻转仅 `1/2`，且受限于宿主 fail-open 与上下文跨轮残留），
@@ -196,6 +223,8 @@ python scripts/audit_config.py
 - **小样本与已披露实验混淆**：多数实验单元样本量为 `n=1–2`。研究 05 中 `F1` 的 4 次重复运行因全局依赖泄漏被剔除出隔离耗时对比（原始数据仍保留并明确标注）；研究 02 中曾发现 `<user_rules>` 继承混淆 `Arm E`，经物理替换规则后完成复验。
 - **双语对等边界**：原始实验均使用简体中文指令（`antigravity.zh-CN`）。英文版（`antigravity/`）已通过隔离配置自检、v0.1 阶段 5 项 `agy -p` 实机探针以及 v0.2 发布包校验，但未在全部 226 场任务上重跑英文全量基准，也未自动化复测英文版 `independent-reviewer` 的在线派发路径。
 - **离线脚本核验边界**：`recompute.py` 与测试样例仅核验数字加总、格式契约与有限输入行为，无法独立证明浏览器视觉保真度、无障碍体验、真实硬件性能或生产签名可用性。
+- **评估隔离边界（`evals/engineering-review/run_eval.py`）**：该运行器在空临时目录（`tmpdir`）中执行**提示词级对照**（隔离工作区 `AGENTS.md`/`CLAUDE.md`），但**仍继承当前用户的宿主全局配置**（如 `~/.gemini/config/rules/`、`~/.codex/config.toml`、`~/.claude` 设置与 MCP）。因此 `no-skill` 测得的是叠加用户全局配置后的基线，不同于**宿主环境级隔离**（全新 `HOME`/`USERPROFILE`）或**实际生产环境评估**（真实工作区）。
+- **子代理回执验证契约（`adapters/codex/review_receipts.py`）**：面向单回合 `codex exec --json` 轨迹；面对多回合轨迹时**仅审计最新回合**，防止跨回合混用回执或掩盖未完成的末回合。该脚本仅验证**结构化完成回执的存在性**，不证明子代理为只读审查者或审查内容实质有效。
 
 ### 跨宿主与跨平台兼容性矩阵
 
@@ -213,7 +242,7 @@ python scripts/audit_config.py
 ## 完整研究索引与仓库导览
 
 <details>
-<summary><strong>展开查看全部 7 项专题研究（01–06 共 226 场受控运行 · 07 暂停试点与校准）</strong></summary>
+<summary><strong>展开查看全部 7 项专题研究（01–06 累计 226 条运行记录 · 07 暂停试点与校准）</strong></summary>
 
 | 研究专题 | 实验规模与设计 | 核心结论（含负结果 / 淘汰项） | 最终处置 |
 | :--- | :--- | :--- | :--- |

@@ -8,7 +8,7 @@
 
 <br/>
 
-**[中文说明 (README.zh-CN.md)](README.zh-CN.md)** · [Capabilities](#what-your-agent-gains) · [Before & After](#engineering-pain-points-solved) · [Architecture](#architecture--on-demand-collaboration) · [Quickstart](#5-minute-quickstart) · [226-Run Evidence](#empirical-credibility--pruned-mechanisms) · [Research Index](#complete-research-index--repository-map)
+**[中文说明 (README.zh-CN.md)](README.zh-CN.md)** · [Capabilities](#what-your-agent-gains) · [Before & After](#engineering-pain-points-solved) · [Architecture](#architecture--on-demand-collaboration) · [Quickstart](#5-minute-quickstart) · [Evidence & Limits](#empirical-credibility--pruned-mechanisms) · [Research Index](#complete-research-index--repository-map)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 **Agent Research Harness** distills empirical studies, portable agent engineering assets, and thin host adapters into a lightweight reliability toolkit—without taking over the agent loop or adding heavy orchestration frameworks.
 
-- **Evidence-graded scope**: Controlled comparisons (**226 runs**, Studies 01–06), a paused isolated convergence pilot (**Study 07**, `n=1`), operational engineering practices ([Continuous Maintenance](docs/continuous-maintenance.md), [Context Engineering](docs/context-engineering.md)), and explicit negative results.
+- **Evidence-graded scope**: Controlled comparisons (**226 cumulative recorded runs** across 6 distinct protocols in Studies 01–06; heterogeneous units & small `n=1–2` cells—not 226 independent homogeneous samples), a paused isolated convergence pilot (**Study 07**, `n=1`), operational engineering practices ([Continuous Maintenance](docs/continuous-maintenance.md), [Context Engineering](docs/context-engineering.md)), and explicit negative results.
 - **Portable core (`skills/`, `evals/`, `docs/`)**: Installable `agentskills.io`-compliant [`skills/engineering-review/`](skills/engineering-review/SKILL.md) (Simplified Chinese canonical edition matching its automated mutant/rubric suite in [`evals/engineering-review/`](evals/engineering-review/)), plus host-agnostic research, review, context, and maintenance practices.
 - **Thin host adapters (`instructions/`, `agents/`, `configs/`, `adapters/`, `scripts/`)**: Antigravity eager `Exa MCP` + 3 pruned `always_on` rules + 2 read-only subagents + zero-dependency [`scripts/audit_config.py`](scripts/audit_config.py); Codex CLI multi-agent JSONL receipt verifier ([`adapters/codex/review_receipts.py`](adapters/codex/review_receipts.py)).
 - **What stays in the host/model layer**: Host platforms supply rule loaders, tool-output ceilings, built-in tools, subagent dispatch, and underlying models. This repository guides *when* and *how* those primitives are used rather than claiming deterministic runtime enforcement outside its static checkers and tests.
@@ -27,10 +27,16 @@
 
 ## What Your Agent Gains
 
-- **Active Primary-Source Retrieval** (`web-retrieval.md` + Eager `Exa MCP`) — Routes lookups by evidence need without duplicate search calls: uses `Exa` (`maxCharacters: 3000`, below the host `~4KB` spillover ceiling) for direct official URLs, built-in `search_web` for quick no-URL overviews, lazy `github` MCP strictly for specific Issues/PRs/files, and single-switch fallback on rate limits or timeouts.
+**Portable Core & Standalone Tools (Host-Agnostic)**
+- **Portable Engineering Review Skill & Automated Eval** (`skills/engineering-review/`, `evals/engineering-review/`) — `agentskills.io`-compliant read-only review skill (Simplified Chinese canonical edition) paired with deterministic rubric/mutant unit tests and a multi-CLI prompt-level eval runner (`agy` / `claude` / `codex`).
+- **Research, Context & Maintenance Practices** (`docs/`) — Evidence-graded playbooks for goal-first research & independent review ([`research-methods.md`](docs/research-methods.md)), progressive-disclosure context hygiene ([`context-engineering.md`](docs/context-engineering.md)), and zero-daemon event-driven maintenance ([`continuous-maintenance.md`](docs/continuous-maintenance.md)).
+- **Codex CLI Subagent Receipt Verifier** (`adapters/codex/review_receipts.py`) — Standalone zero-dependency JSONL verifier auditing the latest turn of Codex CLI traces for distinct child completion receipts (structural existence check, preventing cross-turn receipt mixing).
+
+**Antigravity Reference Adapter (`instructions/`, `agents/`, `configs/`, `scripts/`)**
+- **Active Primary-Source Retrieval** (`web-retrieval.md` + Eager `Exa MCP`) — Routes lookups by evidence need without duplicate search calls: uses `Exa` (`maxCharacters: 3000`, below Antigravity's `~4KB` spillover ceiling) for direct official URLs, built-in `search_web` for quick no-URL overviews, lazy `github` MCP strictly for specific Issues/PRs/files, and single-switch fallback on rate limits or timeouts.
 - **Mature-Solution Discovery & De-Anchoring** (`decision-boundaries.md`, `P0–P4`) — Pairs *verify-before-DIY* (compare 2–3 mature tools before custom infrastructure when no hard constraint forbids dependencies) with strict respect for explicit from-scratch requests (`0` searches, `0` pushback) and routine closed tasks.
-- **Goal-First Cross-Paradigm Research** (`web-researcher.md`, `flash` sandbox) — Fills the built-in `research` agent's no-network gap. Queries from user goals, I/O shapes, and hard constraints—comparing asset reuse, production toolchains/standards, and custom code side by side, stopping after two non-decision-changing waves, and separating residual `Leads` & conflicts.
-- **Research-to-Delivery & Validation Audit** (`independent-reviewer.md`, `inherit` sandbox) — Enters with a clean context to check `file:line` primary evidence and issue a dual verdict (Spec Compliance + Implementation Quality). Traces whether research entered decisions, flags unwired contracts/placeholders, verifies downgrade evidence, and separates **Verification** (contract conformance) from **Validation** (fitness for the real goal).
+- **Goal-First Cross-Paradigm Research** (`web-researcher.md`, `flash` sandbox) — Fills Antigravity's built-in `research` agent's no-network gap. Queries from user goals, I/O shapes, and hard constraints—comparing asset reuse, production toolchains/standards, and custom code side by side, stopping after two non-decision-changing waves, and separating residual `Leads` & conflicts.
+- **Research-to-Delivery & Validation Audit** (`independent-reviewer.md`, `inherit` sandbox) — Enters with a clean context to check `file:line` primary evidence and issue a dual verdict (Spec Compliance + Implementation Quality), separating **Verification** (contract conformance) from **Validation** (fitness for the real goal).
 - **Lightweight Cost & Config Hygiene** (`subagent-delegation.md` + `scripts/audit_config.py`) — Enforces delegation restraint, `flash`/`inherit` model tiering, a 2-failure diagnostic pivot, and a 3-tier dependency lifecycle (`ephemeral` -> `project` -> `shared`). `audit_config.py` catches UTF-8 JSON BOM crashes, missing `trigger: always_on` frontmatter, Context Rot (`>6,500` tokens), and non-eager Exa tools.
 
 ---
@@ -83,13 +89,15 @@ Every contrast below comes from observed behaviors in the [recorded studies](res
 
 ## Architecture & On-Demand Collaboration
 
+> **Scope distinction**: The portable core (`skills/`, `evals/`, `docs/`) and standalone Codex verifier (`adapters/codex/review_receipts.py`) are host-independent. The diagram below illustrates the **Antigravity Reference Adapter** (`instructions/`, `agents/`, `configs/`, `scripts/audit_config.py`), which binds those engineering principles to Antigravity's specific rule loader, `~4KB` tool-output ceiling, and subagent sandbox.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-en-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/architecture-en-light.svg">
-  <img alt="Harness architecture showing always-on rules, retrieval routing, on-demand subagents, and local auditor" src="assets/architecture-en-light.svg">
+  <img alt="Antigravity reference adapter architecture showing always-on rules, retrieval routing, on-demand subagents, and local auditor" src="assets/architecture-en-light.svg">
 </picture>
 
-### How the Layers Work Together
+### How the Antigravity Reference Layers Work Together
 
 1. **Always-On Core (3 rules)**: Kept intentionally compact (`-20.9%` tokens vs. the pre-pruned rule set) so every session starts with clear `P0–P4` priorities, paired DIY/stdlib boundaries, non-overlapping retrieval routing, and delegation restraint.
 2. **Complementary Retrieval Router**: Prevents concurrent multi-engine waste. Simple conceptual checks stay local (`0` calls); quick non-URL facts use built-in `search_web`; primary docs and OSS discovery use eager `Exa`; dedicated doc MCPs (e.g., `gemini-api-docs`) handle their own ecosystems; lazy `github` MCP is restricted to specific Issues/PRs/files so schema discovery does not explode turns.
@@ -108,17 +116,21 @@ Every contrast below comes from observed behaviors in the [recorded studies](res
 
 ## 5-Minute Quickstart
 
+Choose the entry point matching your host and goal:
+
 ### Option A: Install the Portable Skill (`agentskills.io` / `npx skills`)
+
+Works across `agentskills.io`-compatible hosts (discovery and installation verified via `npx skills`; behavioral verification remains bounded by the [Compatibility Matrix](#cross-host--cross-platform-compatibility-matrix)):
 
 ```bash
 npx skills add ttttsdaf/agent-research-harness --skill engineering-review
 ```
 
-### Option B: Install Antigravity Rules, Exa MCP & Subagents
+### Option B: Install the Antigravity Reference Adapter (Rules, Exa MCP & Subagents)
 
 > **Target host**: The rule/agent/MCP files below target **Antigravity** (`~/.gemini/config/`). Cross-host config adapters for Claude Code and Codex CLI are deferred until controlled verification runs are performed there ([details](docs/provenance-and-sanitization.md#5-why-cross-host-configs-are-deferred)).
 
-### 1. Back up your current config
+#### 1. Back up your current config
 
 ```powershell
 # Windows PowerShell
@@ -137,14 +149,14 @@ cp ~/.gemini/config/rules/* ~/.gemini/config/.backup-before-harness/ 2>/dev/null
 cp ~/.gemini/config/agents/* ~/.gemini/config/.backup-before-harness/ 2>/dev/null || true
 ```
 
-### 2. Enable Eager Exa MCP (UTF-8 without BOM)
+#### 2. Enable Eager Exa MCP (UTF-8 without BOM)
 
 Merge the `"exa"` block from [`configs/antigravity/mcp_config.example.json`](configs/antigravity/mcp_config.example.json) into `~/.gemini/config/mcp_config.json`:
 - Keep `?dynamicHighlights=true` and `"eager": true` on `web_search_exa` and `web_fetch_exa`.
 - Insert a free API key from [dashboard.exa.ai/api-keys](https://dashboard.exa.ai/api-keys) (or omit `"headers"` to test anonymously at ~50 calls/day).
 - **Windows warning**: Save as **UTF-8 without BOM** (PowerShell 5.1 `Set-Content -Encoding UTF8` writes a BOM that breaks Antigravity's JSON parser).
 
-### 3. Install rules & subagents (choose one edition)
+#### 3. Install rules & subagents (choose one edition)
 
 ```powershell
 # Windows PowerShell — English edition (swap to antigravity.zh-CN for Chinese tested reference)
@@ -160,7 +172,7 @@ cp instructions/antigravity/*.md ~/.gemini/config/rules/
 cp agents/antigravity/*.md ~/.gemini/config/agents/
 ```
 
-### 4. Verify health & smoke-test
+#### 4. Verify health & smoke-test
 
 ```bash
 python scripts/audit_config.py
@@ -168,10 +180,25 @@ python scripts/audit_config.py
 
 Confirm `Summary: 0 errors, 0 warnings`, then restart Antigravity and run the 2 smoke prompts in [docs/quickstart-antigravity.md](docs/quickstart-antigravity.md).
 
-### 5. Using the two on-demand roles effectively
+#### 5. Using the two on-demand roles effectively
 
 - **Calling `web-researcher`**: Pass the **desired outcome, I/O shapes, hard constraints, acceptable failure modes, and validation target**—and **withhold unverified implementation drafts** so search compares asset reuse, toolchains/standards, and custom code neutrally.
 - **Calling `independent-reviewer`**: Provide the **original requirement, key research/design brief, and delivered diff/artifacts**. Ask explicitly for evidence on any downgraded route, unwired contract, and **Validation** of the real goal beyond unit tests.
+
+### Option C: Reuse Research, Practices & Standalone Verifiers on Other Hosts (Claude Code, Codex CLI, etc.)
+
+Even without Antigravity, you can reuse the host-agnostic assets directly:
+
+- **Codex CLI subagent receipt check** (audits the latest turn of a `codex exec --json` trace for distinct child completion receipts):
+  ```bash
+  python adapters/codex/review_receipts.py path/to/trace.jsonl --required 2
+  ```
+- **Offline rubric/mutant tests & prompt-level behavioral eval** (`evals/engineering-review/`):
+  ```bash
+  python -m unittest discover -s evals/engineering-review -v
+  python evals/engineering-review/run_eval.py --runner codex --target current --repeat 1
+  ```
+- **Engineering practices & empirical studies**: Adopt the research/review handoff templates ([`docs/research-methods.md`](docs/research-methods.md)), context hygiene boundaries ([`docs/context-engineering.md`](docs/context-engineering.md)), zero-daemon maintenance model ([`docs/continuous-maintenance.md`](docs/continuous-maintenance.md)), and negative-result lessons ([`research/README.md`](research/README.md)) in your own host configuration.
 
 ---
 
@@ -180,10 +207,10 @@ Confirm `Summary: 0 errors, 0 warnings`, then restart Antigravity and run the 2 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/evidence-en-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/evidence-en-light.svg">
-  <img alt="Empirical pruning ledger across 226 controlled runs showing shipped gains vs. discarded negative results" src="assets/evidence-en-light.svg">
+  <img alt="Empirical pruning ledger across 226 cumulative recorded runs showing shipped gains vs. discarded negative results" src="assets/evidence-en-light.svg">
 </picture>
 
-The **226 public runs** (**176** foundational runs across Studies 01–03 + **50** goal-to-delivery runs across Studies 04–06; [counting rules](research/README.md#counting-runs)) exist to falsify assumptions—not to inflate success claims. Recording negative results prevented shipping:
+The **226 cumulative recorded runs** (**176** foundational runs across Studies 01–03 + **50** goal-to-delivery runs across Studies 04–06; [counting rules](research/README.md#counting-runs)) are a cumulative ledger across 6 distinct protocols—**not 226 independent homogeneous samples** (per-cell sizes are `n=1–2`, 4 contaminated `F1` repeats and 6 reused-artifact review runs remain visible with explicit exclusions). Their purpose is to falsify low-ROI assumptions, which prevented shipping:
 - An always-on capability map (`+43.2%` latency, `0` skill reads),
 - Mandatory pre-coding search (`+47%/+56%` latency, wasted searches on stdlib tasks),
 - A lexical `PreInvocation` hook (`1/2` decision flip, fail-open host contract),
@@ -196,6 +223,8 @@ The **226 public runs** (**176** foundational runs across Studies 01–03 + **50
 - **Sample sizes & disclosed contamination**: Per-cell sample sizes are small (`n=1–2`). In Study 05, four `F1` repeats suffered host dependency leakage and are preserved in the data with explicit timing exclusions; in Study 02, `<user_rules>` subagent inheritance initially confounded `Arm E` until physically swapped out.
 - **Language parity & release verification**: Original benchmarks ran on Simplified Chinese prompts (`antigravity.zh-CN`). English translations (`antigravity/`) passed isolated config audits, `5/5` live `agy -p` smoke probes in v0.1, and package verification in v0.2, while full 226-run English re-benchmarking and automated live `independent-reviewer` dispatch parity were not re-run.
 - **Offline check bounds**: Code, rubrics, and synthetic fixtures (including `recompute.py`) verify arithmetic, schema, and bounded behavior—they do not independently establish browser visual fidelity, accessibility, hardware performance, or production code signing.
+- **Evaluation isolation boundary (`evals/engineering-review/run_eval.py`)**: The runner performs **prompt-level controlled comparison** inside an empty `tmpdir` (avoiding workspace `AGENTS.md`/`CLAUDE.md`) while **still inheriting user-level host configs** (e.g., `~/.gemini/config/rules/`, `~/.codex/config.toml`, `~/.claude` settings/MCPs). Thus `no-skill` measures the baseline *on top of the active host user profile*—distinct from **clean-room host-environment isolation** (fresh `HOME`/`USERPROFILE`) and **production-environment evaluation** (live workspace).
+- **Receipt verification contract (`adapters/codex/review_receipts.py`)**: Designed for single-turn `codex exec --json` traces; on multi-turn traces it audits **only the latest turn** so earlier receipts cannot mix into or mask an incomplete final turn. It verifies **structural completion-receipt existence only**, not whether a spawned child was read-only or whether its review findings were substantively valid.
 
 ### Cross-Host & Cross-Platform Compatibility Matrix
 
@@ -213,7 +242,7 @@ Architecture principles are host-agnostic, but **implementation verification is 
 ## Complete Research Index & Repository Map
 
 <details>
-<summary><strong>All 7 Studies (01–06: 226 Controlled Runs · 07: Paused Pilot & Calibration)</strong></summary>
+<summary><strong>All 7 Studies (01–06: 226 Cumulative Recorded Runs · 07: Paused Pilot & Calibration)</strong></summary>
 
 | Study | Scale & Focus | Key Outcome (Including Negative / Null Results) | Disposition |
 | :--- | :--- | :--- | :--- |

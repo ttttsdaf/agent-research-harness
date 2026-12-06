@@ -12,10 +12,10 @@
   <path d="M54 35 L54 43 M54 65 L54 73 M35 54 L43 54 M65 54 L73 54" stroke="#0969da" stroke-width="2" stroke-linecap="round"/>
   <circle cx="54" cy="54" r="5" fill="#1a7f37"/>
   <text x="96" y="52" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1f2328" letter-spacing="-0.4">Agent Research Harness</text>
-  <text x="96" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12.5" font-weight="600" fill="#0969da">github.com/ttttsdaf/agent-research-harness  ·  v0.3.0  ·  MIT</text>
+  <text x="96" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12.5" font-weight="600" fill="#0969da">github.com/ttttsdaf/agent-research-harness  ·  v0.3.1  ·  MIT</text>
   <text x="28" y="114" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1f2328">Evidence-driven, harness-agnostic agent engineering:</text>
   <text x="28" y="137" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1f2328">portable skills, thin host adapters, and reliability studies.</text>
-  <text x="28" y="167" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e">Every shipped mechanism survived 226 controlled runs — low-ROI complexity was pruned.</text>
+  <text x="28" y="167" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e">Evidence-graded assets: 226 cumulative logged runs (6 studies) + operational audits.</text>
   <rect x="28" y="206" width="136" height="30" rx="15.0" fill="#ddf4ff" stroke="#54aeff" stroke-width="1"/>
   <text x="96.0" y="225.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0969da">3 always_on Rules</text>
   <rect x="172" y="206" width="132" height="30" rx="15.0" fill="#dafbe1" stroke="#4ac26b" stroke-width="1"/>
@@ -23,7 +23,7 @@
   <rect x="312" y="206" width="164" height="30" rx="15.0" fill="#fbefff" stroke="#c297ff" stroke-width="1"/>
   <text x="394.0" y="225.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#8250df">2 Read-Only Subagents</text>
   <rect x="484" y="206" width="146" height="30" rx="15.0" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
-  <text x="557.0" y="225.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#9a6700">226 Empirical Runs</text>
+  <text x="557.0" y="225.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#9a6700">226 Logged Runs</text>
   <rect x="656" y="26" width="276" height="224" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
   <text x="672" y="50" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="700" fill="#6e7781" letter-spacing="0.8">ARCHITECTURE SPLIT</text>
   <rect x="670" y="64" width="248" height="52" rx="7" fill="#ddf4ff" stroke="#54aeff" stroke-width="1"/>
@@ -33,7 +33,7 @@
   <text x="680" y="145" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2328">Thin Host Adapters</text>
   <text x="680" y="164" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636e">Antigravity Rules/Exa · Codex Verifier</text>
   <rect x="670" y="184" width="248" height="52" rx="7" fill="#dafbe1" stroke="#4ac26b" stroke-width="1"/>
-  <text x="680" y="205" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1a7f37">Empirical Ledger (v0.3.0)</text>
-  <text x="680" y="224" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636e">226 runs + Study 07 pilot &amp; bounds</text>
+  <text x="680" y="205" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1a7f37">Empirical Ledger (v0.3.1)</text>
+  <text x="680" y="224" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636e">226 logged runs + Study 07 pilot</text>
 
 </svg>

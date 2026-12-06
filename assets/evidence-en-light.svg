@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="100%" role="img" aria-label="Empirical Pruning Ledger: 226 Controlled Runs">
-  <title>Empirical Pruning Ledger: 226 Controlled Runs</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="100%" role="img" aria-label="Empirical Pruning Ledger: 226 Cumulative Recorded Runs">
+  <title>Empirical Pruning Ledger: 226 Cumulative Recorded Runs</title>
   <rect x="1" y="1" width="958" height="442" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
-  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.8" font-weight="700" fill="#59636e">EMPIRICAL PRUNING LEDGER  ·  176 Foundational + 50 Goal-to-Delivery = 226 Public Runs (Antigravity)</text>
+  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.8" font-weight="700" fill="#59636e">EMPIRICAL PRUNING LEDGER  ·  176 Foundational + 50 Goal-to-Delivery = 226 Cumulative Runs (6 Studies)</text>
   <rect x="28" y="50" width="442" height="346" rx="10" fill="#f6f8fa" stroke="#4ac26b" stroke-width="1.2"/>
   <text x="44" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1a7f37">SHIPPED  (Verified Net Payoff)</text>
   <rect x="490" y="50" width="442" height="346" rx="10" fill="#f6f8fa" stroke="#ff8182" stroke-width="1.2"/>
@@ -50,6 +50,6 @@
   <circle cx="520" cy="358" r="3.5" fill="#cf222e"/>
   <text x="532" y="362" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f2328">Pure Internal Baseline (Arm E)</text>
   <text x="532" y="378" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.2" fill="#59636e">2.5x wall time · 7.4x LOC (1,296 lines Win64 machine code on T6)</text>
-  <text x="28" y="422" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#6e7781">Boundary: Single host (Windows Antigravity) &amp; model family (Gemini 4 Hydrogen / 3.5 Flash Lite); small per-cell samples (n=1–2).</text>
+  <text x="28" y="422" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#6e7781">Boundary: Single host (Windows Antigravity) &amp; model family (Gemini 4 Hydrogen / 3.5 Flash Lite); small per-cell samples (n=1–2), not 226 independent homogeneous samples.</text>
 
 </svg>

@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.1 · 2026-12-06
+
+- **Evaluator & Verifier Hardening**:
+  - Reject `--repeat < 1`, `--workers < 1`, `--timeout < 1`, unknown `--cases` IDs, and zero-job/zero-result runs in `evals/engineering-review/run_eval.py` (never returning exit `0` on empty runs); add negative and mocked normal-run CLI regression tests.
+  - Explicitly document prompt-level vs. host-environment vs. production evaluation isolation boundaries in `run_eval.py` and READMEs (disclosing user-profile global rule/MCP inheritance for `no-skill`).
+  - Fix cross-turn receipt mixing in `adapters/codex/review_receipts.py` by auditing only the latest turn and clearly bounding verification to structural completion-receipt existence rather than substantive review validity; add multi-turn regression tests.
+- **Maintenance Policy & Study 07 Provenance**:
+  - Replace the blanket 3-month check deletion rule in `docs/continuous-maintenance.md` with risk-aware quarterly review (forbidding removal of security-critical or fail-closed checks solely due to zero triggers).
+  - Restore pinned commit SHAs, file paths, and GitHub permalinks for all 6 audited repositories in `research/07-long-horizon-reliability-and-convergence.md`, plus explicit disclosure where the anonymous companion repo URL for `arXiv:2605.23574` was not retained.
+- **Public Usability, Research Index & Counting Clarity**:
+  - Restructure English and Simplified Chinese READMEs with three parallel Quickstart paths (Portable Skill, Antigravity Reference Adapter, and Other Hosts), clearly separate Antigravity reference architecture from the portable core, add the complete Studies 01–07 table to `research/README.zh-CN.md`, and clarify that `226` is a cumulative recorded run count across 6 protocols rather than 226 independent homogeneous samples.
+  - Refresh Hero, Architecture, and Evidence SVGs to align with `v0.3.1` positioning and evidence bounds.
+
+本版落实对 `v0.3.0` 独立静态审查的七项核实与修复：拦截 `run_eval.py` 零任务空跑误报并明示提示词级评估隔离边界；修复 `review_receipts.py` 跨回合回执混用并界定存在性校验契约；修正持续维护安全检查裁剪规则；补齐研究 07 全部 6 个上游仓的固定提交与源码永久链接；调整双语 README 三路并列入口、架构图边界与 226 累计运行口径。
+
 ## v0.3.0 · 2026-12-06
 
 - **Positioning & Decoupling**: Evolve repository framing to *Evidence-driven, harness-agnostic agent engineering*, explicitly separating the portable core (`skills/`, `evals/`, `docs/`), thin host adapters (`instructions/`, `agents/`, `configs/`, `adapters/`, `scripts/`), and evidence-graded research archive.

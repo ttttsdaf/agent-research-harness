@@ -130,6 +130,69 @@ class ReviewReceiptsTests(unittest.TestCase):
             self.assertEqual(code_ok, 0)
             self.assertTrue(json.loads(buf_ok.getvalue())["review_receipts_verified"])
 
+    def test_does_not_mix_receipts_across_turns_or_accept_incomplete_latest_turn(self) -> None:
+        parent = "parent-thread"
+        cross_turn_mix = [
+            {"type": "thread.started", "thread_id": parent},
+            {"type": "turn.started"},
+            collab_event("spawn_agent", parent, ["child-a"]),
+            collab_event("wait", parent, ["child-a"], {"child-a": {"status": "completed", "message": "t1"}}),
+            {"type": "turn.completed"},
+            {"type": "turn.started"},
+            collab_event("spawn_agent", parent, ["child-b"]),
+            collab_event("wait", parent, ["child-b"], {"child-b": {"status": "completed", "message": "t2"}}),
+            {"type": "turn.completed"},
+        ]
+        res_mix = review_receipts.audit_events(cross_turn_mix, required=2)
+        self.assertEqual(res_mix["turn_count"], 2)
+        self.assertEqual(res_mix["logged_receipt_count"], 1)
+        self.assertFalse(res_mix["review_receipts_verified"])
+
+        incomplete_latest = [
+            {"type": "thread.started", "thread_id": parent},
+            {"type": "turn.started"},
+            collab_event("spawn_agent", parent, ["child-a", "child-b"]),
+            collab_event(
+                "wait",
+                parent,
+                ["child-a", "child-b"],
+                {
+                    "child-a": {"status": "completed", "message": "ok1"},
+                    "child-b": {"status": "completed", "message": "ok2"},
+                },
+            ),
+            {"type": "turn.completed"},
+            {"type": "turn.started"},
+            collab_event("spawn_agent", parent, ["child-c"]),
+        ]
+        res_inc = review_receipts.audit_events(incomplete_latest, required=2)
+        self.assertEqual(res_inc["turn_count"], 2)
+        self.assertFalse(res_inc["turn_completed"])
+        self.assertFalse(res_inc["review_receipts_verified"])
+
+        valid_latest_turn = [
+            {"type": "thread.started", "thread_id": parent},
+            {"type": "turn.started"},
+            collab_event("spawn_agent", parent, ["old-child"]),
+            {"type": "turn.completed"},
+            {"type": "turn.started"},
+            collab_event("spawn_agent", parent, ["c1", "c2"]),
+            collab_event(
+                "wait",
+                parent,
+                ["c1", "c2"],
+                {
+                    "c1": {"status": "completed", "message": "r1"},
+                    "c2": {"status": "completed", "message": "r2"},
+                },
+            ),
+            {"type": "turn.completed"},
+            {"type": "thread.completed"},
+        ]
+        res_valid = review_receipts.audit_events(valid_latest_turn, required=2)
+        self.assertEqual(res_valid["turn_count"], 2)
+        self.assertTrue(res_valid["review_receipts_verified"])
+
 
 if __name__ == "__main__":
     unittest.main()

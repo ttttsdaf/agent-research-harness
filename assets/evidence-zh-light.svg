@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="100%" role="img" aria-label="226 场实证取舍账本：保留机制与淘汰机制">
   <title>226 场实证取舍账本：保留机制与淘汰机制</title>
   <rect x="1" y="1" width="958" height="442" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
-  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.8" font-weight="700" fill="#59636e">226 场实证取舍账本  ·  176 场基础实验 + 50 场目标到交付实验（Antigravity 公开记录）</text>
+  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.8" font-weight="700" fill="#59636e">实证取舍账本  ·  176 场基础 + 50 场交付 = 226 条累计运行记录（6 项研究）</text>
   <rect x="28" y="50" width="442" height="346" rx="10" fill="#f6f8fa" stroke="#4ac26b" stroke-width="1.2"/>
   <text x="44" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1a7f37">保留上线  （实证净收益机制）</text>
   <rect x="490" y="50" width="442" height="346" rx="10" fill="#f6f8fa" stroke="#ff8182" stroke-width="1.2"/>
@@ -50,6 +50,6 @@
   <circle cx="520" cy="358" r="3.5" fill="#cf222e"/>
   <text x="532" y="362" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f2328">禁用外部生态纯手写（Arm E）</text>
   <text x="532" y="378" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="11.2" fill="#59636e">耗时 2.5× · 代码量 7.4×（T6 写出 1,296 行 Win64 机器码）</text>
-  <text x="28" y="422" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#6e7781">适用边界：原始测试基于单宿主（Windows Antigravity）与单模型族（Gemini 4 Hydrogen / 3.5 Flash Lite），单元样本量较小（n=1–2）。</text>
+  <text x="28" y="422" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12" fill="#6e7781">适用边界：原始测试基于单宿主（Windows Antigravity）与单模型族（Gemini 4 Hydrogen / 3.5 Flash Lite），单元样本量较小（n=1–2），非 226 个同口径独立样本。</text>
 
 </svg>

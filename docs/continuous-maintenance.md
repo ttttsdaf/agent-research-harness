@@ -17,7 +17,7 @@ Do not build a second, heavier system to watch your agent. For individual develo
 | **1. Pre-Change / Pre-Commit** | Sub-second, 100% offline, `<0.1%` false positives | `gitleaks git --staged --redact --no-banner` (secret leak guard); `audit_config.py` / L0 `SKILL.md` lint on config or skill edits | **Hard block** |
 | **2. Incident Ratchet** | Only after a real, high-cost or recurring failure | Convert the root cause into **one minimal deterministic check** or **one isolated regression test** (never speculatively stockpile synthetic evals) | Promote into Layer 1 or Layer 3 |
 | **3. Milestone / Project Closeout** | Phase completion, pause, or handoff | Run read-only workspace check (with `--scan-dir` for active multi-doc projects), verify 3–5 line verified-assets/rejected-routes block, clean temp/backup clutter and dirty Git trees, invoke independent review on critical changes | Block handoff or log residual risk |
-| **4. Explicit Low-Frequency Audit** | Monthly or before major host/model upgrades | Run full test suite + native host doctors (`codex doctor`, `claude doctor`); apply **3-month pruning rule** (delete checks that caught nothing for 3 months) | Advisory list; never an unattended cron |
+| **4. Explicit Low-Frequency Audit** | Monthly or before major host/model upgrades | Run full test suite + native host doctors (`codex doctor`, `claude doctor`); perform a quarterly **risk-aware check review** (keep, downgrade, or prune low-signal checks based on **risk severity, runtime/noise cost, coverage overlap, and alternative safeguards**—never remove security-critical, data-loss, or fail-closed checks solely because they had zero recent triggers) | Advisory list; never an unattended cron |
 
 ---
 

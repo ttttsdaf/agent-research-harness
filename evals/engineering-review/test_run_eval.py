@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 EVAL_DIR = Path(__file__).resolve().parent
 if str(EVAL_DIR) not in sys.path:
@@ -61,6 +65,62 @@ class EngineeringReviewEvalTests(unittest.TestCase):
         for mutant in ("mutant:drop-cannot-verify", "mutant:allow-p1-defer", "mutant:unbounded-rereview"):
             mutated = run_eval.load_skill_text(mutant)
             self.assertNotEqual(mutated, base)
+
+    def test_cli_rejects_nonpositive_repeat_workers_timeout_and_unknown_cases(self) -> None:
+        for bad_args in (
+            ["--repeat", "0"],
+            ["--repeat", "-2"],
+            ["--workers", "0"],
+            ["--timeout", "0"],
+        ):
+            with self.subTest(bad_args=bad_args):
+                err_buf = io.StringIO()
+                with contextlib.redirect_stderr(err_buf):
+                    with self.assertRaises(SystemExit) as ctx:
+                        run_eval.main(bad_args)
+                self.assertEqual(ctx.exception.code, 2)
+
+        err_buf = io.StringIO()
+        with mock.patch.object(run_eval, "resolve_runner_exe", return_value="fake-codex"):
+            with contextlib.redirect_stderr(err_buf):
+                code = run_eval.main(["--runner", "codex", "--cases", "EVAL-01,NONEXISTENT"])
+        self.assertEqual(code, 2)
+        self.assertIn("NONEXISTENT", err_buf.getvalue())
+
+    def test_cli_normal_run_verdict_exit_codes_and_summary_schema(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_runs = Path(tmpdir) / "runs"
+            for verdict, expected_code in (("PASS", 0), ("FAIL", 1), ("INDETERMINATE", 2)):
+                with self.subTest(verdict=verdict):
+                    fake_result = run_eval.RunResult(
+                        case_id="EVAL-01",
+                        case_name="fake",
+                        target="current",
+                        rubric="strict",
+                        run_index=1,
+                        verdict=verdict,
+                        elapsed_sec=0.1,
+                        prompt_chars=100,
+                        output_chars=50,
+                        exit_code=0,
+                        reason=f"mock-{verdict}",
+                        failed_required=[] if verdict != "FAIL" else ["mock_req"],
+                        triggered_prohibited=[],
+                        output_file=str(tmp_runs / "out.md"),
+                    )
+                    out_buf = io.StringIO()
+                    with (
+                        mock.patch.object(run_eval, "RUNS_DIR", tmp_runs),
+                        mock.patch.object(run_eval, "resolve_runner_exe", return_value="fake-codex"),
+                        mock.patch.object(run_eval, "run_single", return_value=fake_result),
+                        contextlib.redirect_stdout(out_buf),
+                    ):
+                        code = run_eval.main(["--runner", "codex", "--cases", "EVAL-01", "--repeat", "1"])
+                    self.assertEqual(code, expected_code)
+            summaries = list(tmp_runs.glob("*/summary.json"))
+            self.assertTrue(summaries)
+            payload = json.loads(summaries[0].read_text(encoding="utf-8"))
+            self.assertIn("prompt-level", payload["isolation_level"])
 
 
 if __name__ == "__main__":

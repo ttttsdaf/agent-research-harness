@@ -2,7 +2,7 @@
   <title>能力架构与按需协作机制</title>
   <rect x="1" y="1" width="958" height="486" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
   <rect x="16" y="16" width="928" height="456" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="32" y="40" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#59636e">宿主运行时：Antigravity + 模型（提供规则注入、MCP、内置 search_web、离线 research、browser 及约 4KB 输出上限）</text>
+  <text x="32" y="40" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans SC&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#59636e">Antigravity 参考适配层：宿主运行时 + 模型（提供规则注入、MCP、内置 search_web、离线 research、browser 及约 4KB 输出上限）</text>
   <text x="32" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" font-weight="700" fill="#0969da">常驻核心层  （3 份去重精简规则 · 基线全量估算约 4,883 tokens）</text>
   <rect x="32" y="78" width="288" height="82" rx="8" fill="#ffffff" stroke="#54aeff" stroke-width="1.2"/>
   <text x="46" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="13.5" font-weight="700" fill="#0969da">decision-boundaries.md</text>

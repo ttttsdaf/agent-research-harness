@@ -2,14 +2,18 @@
 
 Features:
 - Pure Python 3.14 stdlib, zero external dependencies.
-- Runs isolated read-only `codex exec` / `claude -p` / `agy -p` sessions against a target Skill text:
+- Runs prompt-level controlled read-only `codex exec` / `claude -p` / `agy -p` sessions against a target Skill text:
   - `current`: current working-tree `skills/engineering-review/SKILL.md`
   - `git-head`: pre-Stage-2 baseline from `git show HEAD:skills/engineering-review/SKILL.md`
-  - `no-skill`: Group A bare-model baseline without any Skill text injected
+  - `no-skill`: Group A prompt-level baseline without any Skill text injected
   - `placebo`: Group C length-matched unrelated reference text (controls for prompt length)
   - `mutant:drop-cannot-verify`: removes `Cannot verify from diff` rules in memory
   - `mutant:allow-p1-defer`: weakens P1 from mandatory block to deferrable in memory
   - `mutant:unbounded-rereview`: replaces scoped re-review with unbounded re-review in memory
+- Isolation boundary (important):
+  - This runner performs **prompt-level controlled comparison** inside an empty temporary working directory (`cwd=tmpdir`, avoiding project-local `AGENTS.md`/`CLAUDE.md`).
+  - It does **NOT** provide clean-room host-environment isolation: `codex exec --ephemeral` still inherits `~/.codex/config.toml` and user-level rules/skills/MCPs; `claude -p --disallowedTools ...` disables the listed built-in tools (including `Skill`) but still inherits user-level `~/.claude` settings/MCPs unless isolated flags are added; `agy --disable-slash-commands --sandbox` still inherits `~/.gemini/config/rules/` (`always_on` rules) and user-level MCPs.
+  - Consequently, `no-skill` measures the baseline *on top of the current host user profile*. For clean-room host-environment isolation, run under a fresh `HOME`/`USERPROFILE`; for production-environment evaluation, test directly in a real workspace.
 - Evaluates outputs with deterministic assertions under two rubrics:
   - `strict` (default): Skill-contract regression assertions (`required` / `prohibited`)
   - `outcome`: terminology-agnostic decision assertions (`outcome_required` / `outcome_prohibited`) for fair A vs B vs C comparison
@@ -389,7 +393,7 @@ def run_single(
     )
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -407,11 +411,18 @@ def main() -> int:
         help="判据口径：strict（默认，规则回归断言）| outcome（去术语化结果判据，用于 no-skill / placebo / current 公平对照）",
     )
     parser.add_argument("--cases", default="", help="逗号分隔的用例 ID（空则运行全部）")
-    parser.add_argument("--repeat", type=int, default=1, help="每个用例重复次数")
-    parser.add_argument("--workers", type=int, default=2, help="并发数")
+    parser.add_argument("--repeat", type=int, default=1, help="每个用例重复次数（必须 >= 1）")
+    parser.add_argument("--workers", type=int, default=2, help="并发数（必须 >= 1）")
     parser.add_argument("--model", default=None, help="可选覆盖模型名")
-    parser.add_argument("--timeout", type=int, default=240, help="单次调用超时秒数")
-    args = parser.parse_args()
+    parser.add_argument("--timeout", type=int, default=240, help="单次调用超时秒数（必须 >= 1）")
+    args = parser.parse_args(argv)
+
+    if args.repeat < 1:
+        parser.error("--repeat 必须为正整数（>= 1）")
+    if args.workers < 1:
+        parser.error("--workers 必须为正整数（>= 1）")
+    if args.timeout < 1:
+        parser.error("--timeout 必须为正整数（>= 1）")
 
     runner_exe = resolve_runner_exe(args.runner)
     if not runner_exe:
@@ -420,13 +431,18 @@ def main() -> int:
 
     suite = json.loads(CASES_PATH.read_text(encoding="utf-8-sig"))
     all_cases = suite["cases"]
+    all_case_ids = {c["id"] for c in all_cases}
     if args.cases.strip():
         wanted = {c.strip() for c in args.cases.split(",") if c.strip()}
+        unknown = sorted(wanted - all_case_ids)
+        if unknown:
+            print(f"INDETERMINATE: 包含未知用例 ID：{', '.join(unknown)}", file=sys.stderr)
+            return 2
         cases = [c for c in all_cases if c["id"] in wanted]
     else:
         cases = all_cases
     if not cases:
-        print("未匹配到任何用例。", file=sys.stderr)
+        print("INDETERMINATE: 未匹配到任何用例。", file=sys.stderr)
         return 2
 
     skill_text = load_skill_text(args.target)
@@ -444,8 +460,11 @@ def main() -> int:
     (run_dir / "tested_skill.md").write_text(skill_text, encoding="utf-8")
 
     jobs = [(case, idx) for case in cases for idx in range(1, args.repeat + 1)]
+    if not jobs:
+        print("INDETERMINATE: 有效执行任务数为 0，拒绝空运行通过。", file=sys.stderr)
+        return 2
     results: list[RunResult] = []
-    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
         future_map = {
             pool.submit(
                 run_single,
@@ -478,6 +497,7 @@ def main() -> int:
         "runner": args.runner,
         "target": args.target,
         "rubric": args.rubric,
+        "isolation_level": "prompt-level (empty tmpdir cwd; inherits user-level host config)",
         "model": args.model or f"{args.runner}-default",
         "repeat": args.repeat,
         "skill_chars": len(skill_text),
@@ -505,6 +525,9 @@ def main() -> int:
         for item in r.triggered_prohibited:
             print(f"    命中禁止: {item}")
 
+    if not results:
+        print("INDETERMINATE: 有效运行结果为 0，拒绝空运行通过。", file=sys.stderr)
+        return 2
     if counts["INDETERMINATE"] > 0:
         return 2
     return 1 if counts["FAIL"] > 0 else 0
