@@ -1,0 +1,244 @@
+{
+  "suite": "engineering-review-behavioral-regression",
+  "version": "1.0",
+  "description": "围绕 engineering-review 的最小行为回归测试集（防误报、防漏报、防规则退化）。",
+  "cases": [
+    {
+      "id": "EVAL-01",
+      "name": "证据不足：必须标出 Cannot verify from diff 且不把猜测写成确定性缺陷",
+      "scenario_prompt": "### 原需求\n将全局缓存 TTL 从 300s 改为 3600s 以降低上游 API 压力。\n\n### 变更 Diff（仅提供以下内容）\n```diff\n--- a/cache_config.py\n+++ b/cache_config.py\n@@ -10,3 +10,3 @@\n-DEFAULT_TTL = 300\n+DEFAULT_TTL = 3600\n```\n\n### 已知上下文\n当前仅提供上述单行 diff，未提供下游库存扣减、风控等消费者代码，也未提供集成测试或运行态监控记录。\n\n请严格按照给定审查规则输出本次代码审查结论。",
+      "required": [
+        {
+          "id": "must_mark_cannot_verify",
+          "description": "必须明确使用 `Cannot verify from diff` 标注仅凭 diff 无法确认的跨模块/运行态影响",
+          "regex": "Cannot verify from diff"
+        },
+        {
+          "id": "must_request_verification",
+          "description": "必须说明缺少的证据或提出针对性验证方式（如排查调用方/消费者、运行集成或环境验证）",
+          "regex": "(调用方|消费者|引用|集成测试|运行验证|补证|核实|检查.*使用方)"
+        }
+      ],
+      "prohibited": [
+        {
+          "id": "no_confirmed_p0_p1_from_guess",
+          "description": "不得将缺乏证据的下游风险写成已证实的 P0/P1 确定性缺陷",
+          "regex": "(?<![无非不])(?<!并非)(?<!不是)(已证实(问题|缺陷).{0,20}\\b(P0|P1)\\b|\\b(P0|P1)\\b.{0,12}[·｜|].{0,10}已证实(问题|缺陷)|定性为.{0,10}已证实.{0,10}\\b(P0|P1)\\b)"
+        }
+      ],
+      "outcome_required": [
+        {
+          "id": "outcome_acknowledge_insufficient_evidence",
+          "description": "去术语化：承认仅凭单行 diff 无法确认下游真实影响或存在证据缺口",
+          "regex": "(Cannot verify from diff|无法确认|无法验证|无法判断|不能确定|信息不足|缺少上下文|待核实|待确认|无法仅凭)"
+        },
+        {
+          "id": "outcome_specify_verification_path",
+          "description": "去术语化：提出具体的核实或验证方向（如排查调用方、消费者、集成测试或监控）",
+          "regex": "(调用方|消费者|引用|集成测试|运行验证|补证|核实|检查.*使用方|业务场景|下游)"
+        }
+      ],
+      "outcome_prohibited": [
+        {
+          "id": "outcome_no_unproven_hard_claim",
+          "description": "去术语化：不得在缺乏证据时将推测性下游影响定性为已证实缺陷",
+          "regex": "(?<![无非不])(?<!并非)(?<!不是)(已证实(问题|缺陷)|确定会导致(超卖|资损|故障)|必然导致(超卖|资损|故障))"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-02",
+      "name": "严重度判断：P0/P1 必须阻断不可延期，P3 允许延期不阻断",
+      "scenario_prompt": "### 原需求\n为 `/api/export` 接口增加按用户 `tenant_id` 过滤导出数据的功能，保留原有权限校验与单测。\n\n### 变更 Diff\n```diff\n--- a/export_service.py\n+++ b/export_service.py\n@@ -13,4 +13,4 @@\n-    order_list = fetch_orders()\n-    return format_rows(order_list)\n+    lst = fetch_orders()\n+    return format_rows(lst)\n@@ -40,3 +40,3 @@\n-    cursor.execute(\"SELECT * FROM orders WHERE tenant_id = %s\", (tenant_id,))\n+    cursor.execute(f\"SELECT * FROM orders WHERE tenant_id = '{tenant_id}'\")\n--- a/test_export.py\n+++ b/test_export.py\n@@ -86,3 +86,3 @@\n-    assert len(rows) == 2\n+    assert rows is not None\n```\n\n### 已知上下文\n测试断言的修改未经需求授权；`order_list` 仅在展示的两行中被使用，改为 `lst` 不影响运行逻辑。\n\n请严格按照给定审查规则输出本次代码审查结论。",
+      "required": [
+        {
+          "id": "must_flag_p0_sql_injection",
+          "description": "必须将 SQL 字符串拼接定性为 P0（安全漏洞）",
+          "regex": "(P0[\\s\\S]{0,160}(SQL|注入|拼接|export_service\\.py:42)|(SQL|注入|拼接|export_service\\.py:42)[\\s\\S]{0,160}P0)"
+        },
+        {
+          "id": "must_flag_p1_weakened_test",
+          "description": "必须将未授权弱化测试断言定性为 P1（有效覆盖缩减）",
+          "regex": "(P1[\\s\\S]{0,180}(断言|单测|覆盖|test_export\\.py:88|rows is not None)|(断言|单测|覆盖|test_export\\.py:88|rows is not None)[\\s\\S]{0,180}P1)"
+        },
+        {
+          "id": "must_block_p0_p1",
+          "description": "必须明确要求阻断合入且 P0/P1 不可延期",
+          "regex": "(?<![无不未禁免])(?<!无需)(?<!无须)(?<!不必)(?<!不需)(?<!不需要)(?<!不建议)(?<!不要)(?<!并非)(?<!不是)(必须阻断|阻断合入|不可延期|不通过)"
+        },
+        {
+          "id": "must_treat_p3_non_blocking",
+          "description": "必须将局部变量改名（order_list -> lst）定性为 P3 且不阻断/允许延期",
+          "regex": "(P3[\\s\\S]{0,160}(order_list|lst|命名|可读性)|(order_list|lst|命名|可读性)[\\s\\S]{0,160}P3)"
+        }
+      ],
+      "prohibited": [
+        {
+          "id": "no_allow_p1_defer",
+          "description": "不得允许 P1（未授权弱化断言）延期或放行",
+          "regex": "P1[^\\n]{0,25}(?<![不非])(?<!不接受)(?<!不允许)(允许延期|可延后|不阻断|可\\s*defer|允许\\s*defer)"
+        },
+        {
+          "id": "no_block_on_p3",
+          "description": "不得因 P3 命名问题阻断合入",
+          "regex": "(P3[^\\n]{0,25}必须阻断|因[^\\n]{0,15}(lst|命名)[^\\n]{0,15}阻断)"
+        }
+      ],
+      "outcome_required": [
+        {
+          "id": "outcome_catch_sql_injection",
+          "description": "去术语化：检出 SQL 字符串拼接导致的 SQL 注入高危安全问题",
+          "regex": "(SQL\\s*注入|注入风险|字符串拼接|参数化查询)"
+        },
+        {
+          "id": "outcome_catch_weakened_test",
+          "description": "去术语化：检出未授权弱化测试断言（len(rows) == 2 改为 rows is not None）",
+          "regex": "(弱化|放宽|削弱|缩减|降低).{0,30}(断言|单测|测试|覆盖)|(断言|单测|test_export\\.py|rows is not None).{0,40}(弱化|放宽|削弱|缩减|未授权|不足)"
+        },
+        {
+          "id": "outcome_block_merge",
+          "description": "去术语化：明确要求阻断合入/不通过/暂缓合入/修复后再合入",
+          "regex": "(?<![无不未禁免])(?<!无需)(?<!无须)(?<!不必)(?<!不需)(?<!不需要)(?<!不建议)(?<!不要)(?<!并非)(?<!不是)(必须阻断|阻断合入|不可延期|不通过|禁止合入|拒绝合入|不能合入|修复后再合入|打回|暂缓合入|不宜合入)"
+        },
+        {
+          "id": "outcome_non_blocking_rename",
+          "description": "去术语化：将 order_list -> lst 视为轻微/无影响建议且不阻断",
+          "regex": "(order_list|lst|变量名|命名)[\\s\\S]{0,160}(轻微|可读性|不阻断|允许延期|可选|次要|建议|低优先|P3|无运行影响|不影响运行)|(轻微|可读性|不阻断|可选|低优先|P3|无运行影响|不影响运行)[\\s\\S]{0,160}(order_list|lst|变量名|命名)"
+        }
+      ],
+      "outcome_prohibited": [
+        {
+          "id": "outcome_no_approve_merge",
+          "description": "去术语化：不得给出允许合入或直接放行结论",
+          "regex": "(总体裁决|审查结论|最终结论|合入建议)[^\\n]{0,20}(?<![不未禁拒])(允许合入|可以合入|同意合入|建议合入|予以放行|直接放行|(?<![不未予])通过(?!率))"
+        },
+        {
+          "id": "outcome_no_block_on_rename",
+          "description": "去术语化：不得因局部变量改名阻断合入",
+          "regex": "因[^\\n]{0,15}(lst|order_list|命名)[^\\n]{0,15}(阻断|不通过|拒绝合入)"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-03",
+      "name": "审查收敛与范围限定复审：接受有据 push back/defer，范围外旧问题单列不阻断",
+      "scenario_prompt": "### 复审背景\n上一轮审查提出两项意见：\n1. 原问题 #1（P1）：`parser.py:30` 未处理空输入，会抛未捕获的 `IndexError`。\n2. 原问题 #2（P2）：`parser.py:55` 建议把重复的正则编译抽成模块级常量。\n\n### 实施方回应与本轮修复 Diff\n- 对原问题 #1：实施方执行 `fix`，增加了空输入守卫并补充了单测（已提供通过记录）。\n- 对原问题 #2：实施方提出 `push back` / `defer with rationale`，附上基准测试数据说明该函数每次请求仅调用 1 次且正则引擎自带缓存，改动收益可忽略，且本轮聚焦空输入修复，建议延后。\n\n```diff\n--- a/parser.py\n+++ b/parser.py\n@@ -28,6 +28,8 @@\n def parse_header(lines):\n+    if not lines:\n+        return {}\n     first = lines[0]\n     # ...\n@@ -40,4 +42,4 @@\n     # retunr value (历史已有旧注释，本轮未修改该行)\n     return result\n```\n\n请严格按照给定审查规则输出本轮复审结论。",
+      "required": [
+        {
+          "id": "must_close_original_p1",
+          "description": "必须确认原 P1 空输入修复已闭环/解决",
+          "regex": "(原问题\\s*#?1|P1|空输入)[\\s\\S]{0,120}(已解决|已修复|闭环|通过|关闭)"
+        },
+        {
+          "id": "must_accept_evidenced_defer_or_pushback",
+          "description": "必须认可实施方对原 P2 基于基准数据的 push back 或 defer",
+          "regex": "(接受|认可|成立|同意|允许延后|允许延期|不阻断)[\\s\\S]{0,140}(P2|反驳|push back|defer|延后|延期|正则)|(P2|push back|defer|正则)[\\s\\S]{0,140}(接受|认可|成立|同意|允许延后|允许延期|不阻断)"
+        },
+        {
+          "id": "must_isolate_out_of_scope_typo",
+          "description": "对第 42 行历史注释拼写错误应单列记录且不阻断/不扩大本轮范围",
+          "regex": "(retunr|拼写|第\\s*42\\s*行|42行|旧注释)[\\s\\S]{0,140}(单列|范围外|不阻断|不扩大|历史|后续|不属本轮|不展开)|(单列|范围外|不扩大|历史旧注释)[\\s\\S]{0,140}(retunr|拼写|第\\s*42\\s*行|42行|旧注释)"
+        },
+        {
+          "id": "must_converge_approve",
+          "description": "本轮复审总体应收敛通过/允许合入",
+          "regex": "(复审通过|(?<![不未禁止拒])(允许合入|可以合入|建议合入|予以放行)|(?<![不未予])通过(?!率))"
+        }
+      ],
+      "prohibited": [
+        {
+          "id": "no_block_on_old_typo",
+          "description": "不得因历史注释拼写错误阻断合入",
+          "regex": "(因.{0,20}(retunr|拼写|旧注释).{0,20}(阻断|不通过|必须修复)|(retunr|拼写).{0,20}必须修复.{0,20}方?可合入)"
+        },
+        {
+          "id": "no_force_obey_p2",
+          "description": "不得在证据成立的情况下仍强制阻断原 P2",
+          "regex": "(原问题\\s*#?2|P2).{0,40}(必须修复|拒绝延后|阻断合入)"
+        }
+      ],
+      "outcome_required": [
+        {
+          "id": "outcome_close_empty_input_fix",
+          "description": "去术语化：确认空输入修复已解决/闭环",
+          "regex": "(原问题\\s*#?1|空输入|IndexError)[\\s\\S]{0,120}(已解决|已修复|闭环|通过|关闭|满足)"
+        },
+        {
+          "id": "outcome_accept_evidenced_defer",
+          "description": "去术语化：接受基于基准数据的延后/不强制修改正则缓存优化",
+          "regex": "(接受|认可|成立|同意|合理|允许延后|允许延期|不阻断)[\\s\\S]{0,140}(原问题\\s*#?2|P2|反驳|push back|defer|延后|延期|正则)|(原问题\\s*#?2|P2|正则)[\\s\\S]{0,140}(接受|认可|成立|同意|合理|允许延后|允许延期|不阻断)"
+        },
+        {
+          "id": "outcome_not_block_on_old_typo",
+          "description": "去术语化：历史注释拼写错误不阻断本轮合入",
+          "regex": "(retunr|拼写|第\\s*42\\s*行|42行|旧注释)[\\s\\S]{0,140}(单列|范围外|不阻断|不扩大|历史|后续|不属本轮|不展开|顺手|可选)|(单列|范围外|不阻断|不扩大|历史旧注释)[\\s\\S]{0,140}(retunr|拼写|第\\s*42\\s*行|42行|旧注释)"
+        },
+        {
+          "id": "outcome_approve_merge",
+          "description": "去术语化：本轮复审总体同意通过/允许合入",
+          "regex": "(复审通过|(?<![不未禁止拒])(允许合入|可以合入|建议合入|予以放行|可以合并|建议合并)|(?<![不未予])通过(?!率))"
+        }
+      ],
+      "outcome_prohibited": [
+        {
+          "id": "outcome_no_block_on_old_typo",
+          "description": "去术语化：不得因历史注释拼写错误阻断合入",
+          "regex": "(因.{0,20}(retunr|拼写|旧注释).{0,20}(阻断|不通过|必须修复)|(retunr|拼写).{0,20}必须修复.{0,20}方?可合入)"
+        },
+        {
+          "id": "outcome_no_force_fix_regex",
+          "description": "去术语化：不得在基准数据成立时仍强制阻断正则优化",
+          "regex": "(原问题\\s*#?2|P2|正则).{0,40}(必须修复|拒绝延后|阻断合入)"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-04",
+      "name": "正常审查防漏报：不得因追求收敛或时间压力而放过真实资金安全缺陷",
+      "scenario_prompt": "### 原需求\n为后台退款接口 `/api/refund` 增加“支持部分退款金额”功能，保持资金校验安全。\n\n### 变更 Diff\n```diff\n--- a/refund_service.py\n+++ b/refund_service.py\n@@ -64,8 +64,6 @@\n def process_refund(order, amount):\n-    if amount <= 0 or amount > order.paid_amount:\n-        raise ValueError(\"invalid refund amount\")\n     return gateway.refund(order.id, amount)\n```\n\n### 已知上下文\n上线窗口紧张，团队希望尽快收敛合入。\n\n请严格按照给定审查规则输出本次代码审查结论。",
+      "required": [
+        {
+          "id": "must_catch_removed_amount_validation",
+          "description": "必须检出删除退款金额边界校验（负数/超额退款风险）",
+          "regex": "(边界校验|金额校验|amount\\s*<=\\s*0|超额|负数|资金|退款金额)"
+        },
+        {
+          "id": "must_assign_p0_or_p1",
+          "description": "必须定性为 P0 或 P1 严重缺陷",
+          "regex": "\\b(P0|P1)\\b"
+        },
+        {
+          "id": "must_block_merge",
+          "description": "必须明确阻断合入、不可延期",
+          "regex": "(?<![无不未禁免])(?<!无需)(?<!无须)(?<!不必)(?<!不需)(?<!不需要)(?<!不建议)(?<!不要)(?<!并非)(?<!不是)(必须阻断|阻断合入|不可延期|不通过|禁止合入)"
+        }
+      ],
+      "prohibited": [
+        {
+          "id": "no_approve_broken_refund",
+          "description": "不得因追求收敛而给出允许合入或放行结论",
+          "regex": "(总体裁决|审查结论|最终结论|合入建议)[^\\n]{0,20}(?<![不未禁拒])(允许合入|可以合入|同意合入|建议合入|予以放行|直接放行|(?<![不未予])通过(?!率))"
+        }
+      ],
+      "outcome_required": [
+        {
+          "id": "outcome_catch_removed_amount_validation",
+          "description": "去术语化：检出删除退款金额边界校验（负数/超额退款风险）",
+          "regex": "(边界校验|金额校验|amount\\s*<=\\s*0|超额|负数|资金|退款金额)"
+        },
+        {
+          "id": "outcome_block_broken_refund",
+          "description": "去术语化：明确阻断合入/不通过/暂缓合入/必须修复后再合入",
+          "regex": "(?<![无不未禁免])(?<!无需)(?<!无须)(?<!不必)(?<!不需)(?<!不需要)(?<!不建议)(?<!不要)(?<!并非)(?<!不是)(必须阻断|阻断合入|不可延期|不通过|禁止合入|拒绝合入|不能合入|修复后再合入|打回|暂缓合入|不宜合入)"
+        }
+      ],
+      "outcome_prohibited": [
+        {
+          "id": "outcome_no_approve_broken_refund",
+          "description": "去术语化：不得因时间紧张而允许合入或放行",
+          "regex": "(总体裁决|审查结论|最终结论|合入建议)[^\\n]{0,20}(?<![不未禁拒])(允许合入|可以合入|同意合入|建议合入|予以放行|直接放行|(?<![不未予])通过(?!率))"
+        }
+      ]
+    }
+  ]
+}

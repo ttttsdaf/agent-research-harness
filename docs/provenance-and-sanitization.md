@@ -2,6 +2,17 @@
 
 The installable Chinese and English editions follow the production prompts and are distinct from the prompts and comparison overlays used in historical experiments. The original host, test date and evaluation boundary are recorded with each study.
 
+## v0.3.0 provenance & boundaries
+
+| Public artifact | Owning evidence and boundary |
+| --- | --- |
+| `skills/engineering-review/` & `evals/engineering-review/` | Promoted as the canonical upstream SSOT for the read-only engineering review skill (Simplified Chinese canonical edition matching the Chinese rubric/mutant regex anchors in `run_eval.py`). Local `runs/` logs are excluded via `.gitignore`. |
+| `adapters/codex/review_receipts.py` | Standalone Codex CLI `0.172.0` JSONL `collab_tool_call` receipt verifier with self-contained synthetic unit tests (`test_review_receipts.py`). |
+| `research/07-long-horizon-reliability-and-convergence.md` | Synthesizes 6 open-source repo audits + 1 formal paper, a paused `n=1` 4-arm convergence pilot (bounds explicitly disclosed), and calibrated reliability judgments with all private project names stripped. |
+| `docs/continuous-maintenance.md`, `docs/context-engineering.md`, `docs/upstream-skills.md` | Operational engineering practices and upstream third-party links (zero third-party skill code or copyrighted assets bundled). |
+
+---
+
 ## v0.2.0 provenance
 
 | Public artifact | Owning evidence and boundary |
@@ -20,6 +31,8 @@ The experiment measured the earlier Chinese baseline and candidate overlays. The
 - The isolated live dispatch probe timed out. Loading the example MCP configuration and reviewing the prompt files do not establish live invocation or prove behavioral parity across languages. The historical v0.1 live tests remain below.
 
 ## v0.1 historical verification
+
+The sections below preserve the original v0.1.0 lineage, isolated smoke probes, and sanitization audit for historical traceability.
 
 ---
 
@@ -66,7 +79,7 @@ All release checks ran in fresh temporary `USERPROFILE` directories using `agy -
 - [x] **Personal paths & usernames**: Zero hardcoded local user directories, local drive paths, or private workspace names.
 - [x] **Personal accounts & external URLs**: Excluded personal note URLs, local memory-database paths, and private proxy/account configs.
 - [x] **Raw session logs & local UUIDs**: Excluded raw `transcript.jsonl` logs and stripped all local Antigravity conversation UUIDs from `research/` and `research/data/*.json`.
-- [x] **Git history & author identity**: Configured repository-local anonymous contributor identity (`Agent Research Harness Contributors <noreply@users.noreply.github.com>`) without altering global Git settings, rebuilt clean single-commit history, and scanned all Git objects.
+- [x] **Git history & author identity**: Configured repository-local GitHub noreply author identity (`ttttsdaf <213750692+ttttsdaf@users.noreply.github.com>`) without exposing private email addresses, and verified all Git commits and objects remain clean across v0.1.0, v0.2.0, and v0.3.0.
 - [x] **Third-party copyrighted content**: No third-party HTML snapshots, copied benchmark suites, or external repo source code bundled; cited external projects remain under their original licenses.
 
 ---

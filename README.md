@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-en-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-en-light.svg">
-  <img alt="Agent Research Harness — Evidence-backed retrieval routing, decision boundaries, and read-only subagents for Antigravity" src="assets/hero-en-light.svg">
+  <img alt="Agent Research Harness — Evidence-driven, harness-agnostic agent engineering" src="assets/hero-en-light.svg">
 </picture>
 
 <br/>
@@ -14,12 +14,14 @@
 
 ---
 
-**Agent Research Harness** is a lightweight, evidence-backed configuration suite for **Antigravity** (`~/.gemini/config/`), paired with **226 controlled comparison runs** documenting why each mechanism was kept or discarded.
+**Evidence-driven, harness-agnostic agent engineering.**
 
-Instead of stacking heavy always-on skill catalogs, mandatory pre-search gates, or multi-agent orchestration loops, this repository isolates what demonstrably improves engineering decisions—and prunes everything else:
+**Agent Research Harness** distills empirical studies, portable agent engineering assets, and thin host adapters into a lightweight reliability toolkit—without taking over the agent loop or adding heavy orchestration frameworks.
 
-- **What this repository ships**: `Exa MCP` eager configuration (`?dynamicHighlights=true`), **3 pruned `always_on` rules**, **2 read-only specialized subagents** (in English and Simplified Chinese tested reference editions), and a **zero-dependency Python config auditor** (`scripts/audit_config.py`).
-- **What stays in the host/model layer**: Antigravity supplies the `always_on` rule loader, `~4KB` tool-output ceiling, built-in `search_web`, offline `research`, `browser`, subagent dispatch, and the underlying model (`Gemini 4 Hydrogen` / `Gemini 3.5 Flash Lite` in recorded studies). The harness guides *when* and *how* those primitives are used rather than claiming deterministic runtime enforcement outside `audit_config.py`.
+- **Evidence-graded scope**: Controlled comparisons (**226 runs**, Studies 01–06), a paused isolated convergence pilot (**Study 07**, `n=1`), operational engineering practices ([Continuous Maintenance](docs/continuous-maintenance.md), [Context Engineering](docs/context-engineering.md)), and explicit negative results.
+- **Portable core (`skills/`, `evals/`, `docs/`)**: Installable `agentskills.io`-compliant [`skills/engineering-review/`](skills/engineering-review/SKILL.md) (Simplified Chinese canonical edition matching its automated mutant/rubric suite in [`evals/engineering-review/`](evals/engineering-review/)), plus host-agnostic research, review, context, and maintenance practices.
+- **Thin host adapters (`instructions/`, `agents/`, `configs/`, `adapters/`, `scripts/`)**: Antigravity eager `Exa MCP` + 3 pruned `always_on` rules + 2 read-only subagents + zero-dependency [`scripts/audit_config.py`](scripts/audit_config.py); Codex CLI multi-agent JSONL receipt verifier ([`adapters/codex/review_receipts.py`](adapters/codex/review_receipts.py)).
+- **What stays in the host/model layer**: Host platforms supply rule loaders, tool-output ceilings, built-in tools, subagent dispatch, and underlying models. This repository guides *when* and *how* those primitives are used rather than claiming deterministic runtime enforcement outside its static checkers and tests.
 
 ---
 
@@ -187,12 +189,23 @@ The **226 public runs** (**176** foundational runs across Studies 01–03 + **50
 - **Language parity & release verification**: Original benchmarks ran on Simplified Chinese prompts (`antigravity.zh-CN`). English translations (`antigravity/`) passed isolated config audits, `5/5` live `agy -p` smoke probes in v0.1, and package verification in v0.2, while full 226-run English re-benchmarking and automated live `independent-reviewer` dispatch parity were not re-run.
 - **Offline check bounds**: Code, rubrics, and synthetic fixtures (including `recompute.py`) verify arithmetic, schema, and bounded behavior—they do not independently establish browser visual fidelity, accessibility, hardware performance, or production code signing.
 
+### Cross-Host & Cross-Platform Compatibility Matrix
+
+Architecture principles are host-agnostic, but **implementation verification is explicitly bounded**—never assume untested hosts behave identically:
+
+| Component | Antigravity (Win) | Codex CLI (Win) | Claude Code (Win) | Kimi Code (Win) | macOS / Linux |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Rules, Eager Exa & 2 Subagents** (`instructions/`, `agents/`, `configs/`) | **Tested** (226 `zh-CN` runs; `EN` P1–P4b smoke) | Deferred (different mechanics) | Deferred (different mechanics) | Deferred | Theoretical (untested) |
+| **Portable Skill + Eval** (`skills/engineering-review/`, `evals/`) | **Partially verified** (Dec 3 baseline) | **Partially verified** (Dec 3 + offline unit tests) | **Partially verified** (Dec 3 + offline unit tests) | Unsupported (no kimi runner) | Theoretical (`run_eval.py` uses Windows CLI paths) |
+| **Subagent Receipt Verifier** (`adapters/codex/review_receipts.py`) | N/A | **Tested** (Codex CLI `0.172.0` JSONL) | N/A | N/A | Theoretical (pure stdlib) |
+| **Config Auditor** (`scripts/audit_config.py`) | **Tested** (`7/7` unit tests + live smoke) | N/A (Antigravity schema) | N/A | N/A | Theoretical (pure stdlib) |
+
 ---
 
 ## Complete Research Index & Repository Map
 
 <details>
-<summary><strong>All 6 Empirical Studies (226 Runs) — Outcomes, Negative Results & Decisions</strong></summary>
+<summary><strong>All 7 Studies (01–06: 226 Controlled Runs · 07: Paused Pilot & Calibration)</strong></summary>
 
 | Study | Scale & Focus | Key Outcome (Including Negative / Null Results) | Disposition |
 | :--- | :--- | :--- | :--- |
@@ -202,20 +215,23 @@ The **226 public runs** (**176** foundational runs across Studies 01–03 + **50
 | **[04 · Domain Blind Spots](research/04-domain-blind-spots.md)** | 24 runs (3 arms × 8 open/control tasks) | Structure-first external checks surfaced dated signing & DOJ accessibility facts (`D4`/`D8`) but matched baseline (`49/60`) on main open tasks (`S` stayed inside procedural paradigms on `D1`/`D7`; `D4-S` had a stub script). | **Refined** `web-researcher`; rejected always-on checklist |
 | **[05 · Goal Framing & Implementation](research/05-goal-framing-and-implementation.md)** | 12 core runs + 8 preset/repeat follow-ups (20 runs) | Goal-first arms hit `24/24` Stage 1 (vs. baseline `0/24`). Fresh builder `C` scored `29/32` Stage 2 vs. `B`'s `23/32` at `+46.6%` time vs. `A`; injected presets raised time `+18.5%` & input `+32.1%` with mixed Stage 2 scores. | **Kept** optional two-stage brief for high-rework tasks only |
 | **[06 · Conversion Audit](research/06-research-to-delivery.md)** | 6 matched read-only review runs + 7 qualitative case audits | Tracing research -> decision -> delivery & Verification vs. Validation cut review wall time `-26.2%` (`84.3s -> 62.2s`) and clearly surfaced missing interfaces (`F1-B`) and unwired fields (`F2-B`). | **Added** conditional checklist item to `independent-reviewer` |
+| **[07 · Long-Horizon Convergence & Reliability](research/07-long-horizon-reliability-and-convergence.md)** | 6-repo + 1-paper audit + paused `n=1` 4-arm pilot + literature calibration | Triggering `route_switch` did not guarantee code convergence (`8/9`); Critic cost `>2×`; codified 5 calibrated reliability boundaries (conditional inverted-U, static gates ≠ domain taste, security as separate track). | **Documented** pilot bounds; rejected heavy state machines |
 
 </details>
 
 ### Repository Map
 
-- **Installable Antigravity Configs**:
+- **Portable Core (`skills/`, `evals/`, `docs/`)**:
+  - [`skills/engineering-review/`](skills/engineering-review/SKILL.md) — Installable read-only engineering review skill (`agentskills.io` + Codex `agents/openai.yaml`; Simplified Chinese canonical edition paired with its eval suite)
+  - [`evals/engineering-review/`](evals/engineering-review/run_eval.py) — Offline rubric/mutant unit tests (`test_run_eval.py`) and multi-CLI eval runner (`runs/` gitignored)
+  - [`docs/research-methods.md`](docs/research-methods.md) · [`docs/context-engineering.md`](docs/context-engineering.md) · [`docs/continuous-maintenance.md`](docs/continuous-maintenance.md) · [`docs/upstream-skills.md`](docs/upstream-skills.md) — Engineering practices & third-party upstream index (no third-party code bundled)
+- **Host Adapters (`instructions/`, `agents/`, `configs/`, `adapters/`, `scripts/`)**:
   - [`configs/antigravity/mcp_config.example.json`](configs/antigravity/mcp_config.example.json) — Eager Exa MCP template
   - [`instructions/antigravity/`](instructions/antigravity/) · [`agents/antigravity/`](agents/antigravity/) — English release edition
   - [`instructions/antigravity.zh-CN/`](instructions/antigravity.zh-CN/) · [`agents/antigravity.zh-CN/`](agents/antigravity.zh-CN/) — Simplified Chinese empirically tested reference edition
-- **Tooling & Guides**:
+  - [`adapters/codex/review_receipts.py`](adapters/codex/review_receipts.py) · [`adapters/codex/test_review_receipts.py`](adapters/codex/test_review_receipts.py) — Codex CLI JSONL subagent receipt verifier & tests
   - [`scripts/audit_config.py`](scripts/audit_config.py) · [`scripts/tests/test_audit_config.py`](scripts/tests/test_audit_config.py) — Read-only health/BOM/token auditor & unit tests
-  - [`docs/quickstart-antigravity.md`](docs/quickstart-antigravity.md) — Full step-by-step setup, smoke prompts & rollback
-  - [`docs/research-methods.md`](docs/research-methods.md) — On-demand research & review practices
-  - [`docs/provenance-and-sanitization.md`](docs/provenance-and-sanitization.md) — Version lineage, sanitization checklist & verification matrix
+  - [`docs/quickstart-antigravity.md`](docs/quickstart-antigravity.md) · [`docs/provenance-and-sanitization.md`](docs/provenance-and-sanitization.md) — Setup, rollback, provenance & sanitization matrix
 - **Research Archive & Reproducible Data**:
   - [`research/README.md`](research/README.md) · [`research/README.zh-CN.md`](research/README.zh-CN.md) — Research overview & run-counting rules
   - [`research/negative-results-and-limits.md`](research/negative-results-and-limits.md) — Consolidated negative results, methodological traps & limits

@@ -1,0 +1,39 @@
+# Continuous Maintenance for Local Agent Environments
+
+> **Evidence Tier**: **Engineering Practice & Local Operational Audit (Dec 6, 2026)** informed by SRE principles, external tooling verification, and real local failure postmortems. This document describes operational engineering patterns rather than a controlled multi-arm LLM experiment.
+
+---
+
+## Core Principle
+
+Do not build a second, heavier system to watch your agent. For individual developers and small teams running local coding agents, **zero-daemon deterministic tools + event-driven triggers + real-incident ratcheting** eliminate the majority of silent drift without adding always-on prompt overhead or background maintenance tax.
+
+---
+
+## 1. Four-Layer Event-Driven Trigger Model (Zero Background Cron)
+
+| Trigger Layer | Entry Condition | Recommended Checks | Failure Policy |
+| :--- | :--- | :--- | :--- |
+| **1. Pre-Change / Pre-Commit** | Sub-second, 100% offline, `<0.1%` false positives | `gitleaks git --staged --redact --no-banner` (secret leak guard); `audit_config.py` / L0 `SKILL.md` lint on config or skill edits | **Hard block** |
+| **2. Incident Ratchet** | Only after a real, high-cost or recurring failure | Convert the root cause into **one minimal deterministic check** or **one isolated regression test** (never speculatively stockpile synthetic evals) | Promote into Layer 1 or Layer 3 |
+| **3. Milestone / Project Closeout** | Phase completion, pause, or handoff | Run read-only workspace check (with `--scan-dir` for active multi-doc projects), verify 3–5 line verified-assets/rejected-routes block, clean temp/backup clutter and dirty Git trees, invoke independent review on critical changes | Block handoff or log residual risk |
+| **4. Explicit Low-Frequency Audit** | Monthly or before major host/model upgrades | Run full test suite + native host doctors (`codex doctor`, `claude doctor`); apply **3-month pruning rule** (delete checks that caught nothing for 3 months) | Advisory list; never an unattended cron |
+
+---
+
+## 2. Deterministic Checks vs. Behavioral Evals (Hard Boundary)
+
+- **Use deterministic tools for deterministic failures**: JSON UTF-8 BOM crashes, missing `trigger: always_on`, broken local Markdown links, dangling host symlinks/junctions, oversized `SKILL.md` (>20 KB compaction risk), staged secret leaks (`gitleaks`), and fake empty-`wait` subagent receipts (`adapters/codex/review_receipts.py`).
+- **Keep a small, fault-driven behavioral regression set**: Static green lights do not prove behavioral reliability (`Verification ≠ Validation`). Keep minimal offline/paired behavioral suites (e.g., `evals/engineering-review/` with negative-lookahead assertions and rule mutants) to guard against prompt or model-generation regressions.
+
+---
+
+## 3. Explicitly Rejected / Deferred Maintenance Mechanisms
+
+| Mechanism | Why Rejected or Deferred for Local Environments |
+| :--- | :--- |
+| **Heavy LLMOps Platforms** (Langfuse v3, Arize Phoenix, Braintrust) | Designed for high-concurrency production SaaS (multi-container ClickHouse/Postgres/Redis stacks or cloud lock-in); ops tax vastly exceeds local benefit. |
+| **Unattended Desktop Cron Monitors** | Silently break or accumulate unactionable alert fatigue; explicit event/manual triggers with visible denominators (`checked N items, 0 failed`) are more reliable. |
+| **Automated Skill Self-Iteration Pipelines** | Local Windows testing showed permission/symlink friction and saturated benchmarks (`0` net gain). |
+| **Generic LLM-as-Judge Dashboards** | Expensive, prone to judge drift, and non-actionable (`4.2/5 helpfulness`); prefer deterministic assertions first, then binary Pass/Fail independent review on real diffs. |
+| **Cloud-Uploading or Unmaintained Scanners** | `Evalite` (archived); `snyk/agent-scan` (requires token and uploads local configs/skills to cloud); `trufflehog` (AGPL-3.0, online verification by default); `log4brains`/`adr-tools` (stalled). |

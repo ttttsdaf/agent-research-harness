@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-zh-light.svg">
-  <img alt="Agent Research Harness — 面向 Antigravity 的实证检索路由、决策边界规则与只读专职子代理套件" src="assets/hero-zh-light.svg">
+  <img alt="Agent Research Harness — 基于实证、独立于具体 Harness 的通用 Agent 工程体系" src="assets/hero-zh-light.svg">
 </picture>
 
 <br/>
@@ -14,12 +14,14 @@
 
 ---
 
-**Agent Research Harness** 是一套面向 **Antigravity**（`~/.gemini/config/`）的轻量级实战配置套件，同时公开了支撑每一项配置取舍的 **226 场对照实验记录**。
+**基于实证、独立于具体 Harness 的通用 Agent 工程体系（Evidence-driven, harness-agnostic agent engineering）。**
 
-它不堆砌常驻能力地图、强制前置检索门禁或复杂多代理编排，而是从真实工程失败出发，通过受控对比与独立审查筛选真正产生净收益的机制，并主动裁剪其余复杂度：
+**Agent Research Harness** 不接管 Agent Loop，也不堆砌重型多代理编排，而是将受控实证研究、可移植的通用工程能力与轻薄宿主适配沉淀为一套低维护成本的可靠性工具箱：
 
-- **本仓库实际提供的内容**：`Exa MCP` Eager 接入模板（`?dynamicHighlights=true`）、**3 份去重精简的 `always_on` 规则**、**2 个只读专职子代理**（同时提供英文发布版与简体中文实证参考版），以及零依赖 Python 配置自检工具（`scripts/audit_config.py`）。
-- **由宿主与底层模型承担的能力**：Antigravity 提供 `always_on` 规则加载器、约 `4KB` 工具输出上限、内置 `search_web`、离线 `research`、`browser`、子代理调度及底层推理模型（实测基于 `Gemini 4 Hydrogen` / `Gemini 3.5 Flash Lite`）。本套件通过结构化边界与工具路由引导上述原语，不将提示词约定包装成宿主级强制自动化保障（配置健康门禁由 `audit_config.py` 静态执行）。
+- **按证据强度分级呈现**：受控对照实验（**226 场**，研究 01–06）、中途暂停隔离试点（**研究 07**，`n=1`）、工程实践指南（[持续维护实践](docs/continuous-maintenance.md)、[上下文工程实践](docs/context-engineering.md)）及完整负面结果。
+- **可移植通用核心（`skills/`、`evals/`、`docs/`）**：提供符合 `agentskills.io` 规范、可由 `npx skills` 发现安装的 [`skills/engineering-review/`](skills/engineering-review/SKILL.md)（简体中文权威版，与其自动化 mutant/判据回归套件 [`evals/engineering-review/`](evals/engineering-review/) 一一对应），以及宿主无关的研究、审查、上下文与维护实践。
+- **轻薄宿主适配层（`instructions/`、`agents/`、`configs/`、`adapters/`、`scripts/`）**：Antigravity 的 `Exa MCP` Eager 接入模板 + 3 份去重 `always_on` 规则 + 2 个只读专职子代理 + 零依赖 Python 配置自检脚本（[`scripts/audit_config.py`](scripts/audit_config.py)）；Codex CLI 多代理 JSONL 回执校验器（[`adapters/codex/review_receipts.py`](adapters/codex/review_receipts.py)）。
+- **由宿主与底层模型承担的能力**：规则加载器、工具输出上限、内置工具、子代理调度及底层推理模型仍归属各自宿主；本仓库仅在静态检查与测试之外提供结构化行为边界，不夸大运行时强制保障。
 
 ---
 
@@ -187,12 +189,23 @@ python scripts/audit_config.py
 - **双语对等边界**：原始实验均使用简体中文指令（`antigravity.zh-CN`）。英文版（`antigravity/`）已通过隔离配置自检、v0.1 阶段 5 项 `agy -p` 实机探针以及 v0.2 发布包校验，但未在全部 226 场任务上重跑英文全量基准，也未自动化复测英文版 `independent-reviewer` 的在线派发路径。
 - **离线脚本核验边界**：`recompute.py` 与测试样例仅核验数字加总、格式契约与有限输入行为，无法独立证明浏览器视觉保真度、无障碍体验、真实硬件性能或生产签名可用性。
 
+### 跨宿主与跨平台兼容性矩阵
+
+架构思想具有通用性，但**实际实现验证严格按实测边界分级**，绝不将单宿主结论外推为全平台通用保证：
+
+| 资产 / 能力 | Antigravity (Win) | Codex CLI (Win) | Claude Code (Win) | Kimi Code (Win) | macOS / Linux |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **规则、Exa 路由与两子代理**（`instructions/`、`agents/`、`configs/`） | **已实测**（zh-CN 226 场；EN P1–P4b 冒烟） | 暂缓（机制不同） | 暂缓（机制不同） | 暂缓 | 理论兼容（未实测） |
+| **通用 Skill + 客观 Eval**（`skills/engineering-review/`、`evals/`） | **部分验证**（12-03 基线） | **部分验证**（12-03 + 离线单测） | **部分验证**（12-03 + 离线单测） | 暂不支持（无 kimi runner） | 理论兼容（`run_eval.py` 含 Win CLI 路径） |
+| **子代理回执校验**（`adapters/codex/review_receipts.py`） | 不适用 | **已实测**（Codex CLI `0.172.0` JSONL） | 不适用 | 不适用 | 理论兼容（纯标准库） |
+| **配置健康审计**（`scripts/audit_config.py`） | **已实测**（`7/7` 单测 + 实机冒烟） | 不适用（Antigravity Schema） | 不适用 | 不适用 | 理论兼容（纯标准库） |
+
 ---
 
 ## 完整研究索引与仓库导览
 
 <details>
-<summary><strong>展开查看全部 6 项专题研究（共 226 场运行记录）摘要与取舍决策</strong></summary>
+<summary><strong>展开查看全部 7 项专题研究（01–06 共 226 场受控运行 · 07 暂停试点与校准）</strong></summary>
 
 | 研究专题 | 实验规模与设计 | 核心结论（含负结果 / 淘汰项） | 最终处置 |
 | :--- | :--- | :--- | :--- |
@@ -202,20 +215,23 @@ python scripts/audit_config.py
 | **[04 · 领域知识盲区](research/04-domain-blind-spots.md)** | 24 场（3 组 × 8 个开放/负对照任务） | 外部结构锚点在 `D4`/`D8` 挖出时效签名与无障碍法规细节，但 6 个开放主任务总体与基线持平（`49/60`）；`S` 组在 `D1`/`D7` 仍困在程序化范式，`D4-S` 签名脚本实为占位。 | **收敛调整** `web-researcher`；不上常驻检查表 |
 | **[05 · 目标表征与落地](research/05-goal-framing-and-implementation.md)** | 12 场核心对照 + 8 场预设注入/复验（共 20 场） | 目标优先两组 Stage 1 均得 `24/24`（基线 `0/24`）；独立新会话实施 `C` Stage 2 得 `29/32`（`B` 为 `23/32`），耗时较 `A` 增 `+46.6%`；注入预设路径增耗 `+18.5%`、输入 `+32.1%` 且工程得分摇摆。 | **仅保留**高返工多范式任务的按需两段式交付 |
 | **[06 · 研究向交付转化审查](research/06-research-to-delivery.md)** | 6 场配对只读审查对照 + 7 组案例复核 | 追踪“研究→决策→交付”并区分 Verification 与 Validation 使审查均耗降 `-26.2%`（`84.3s → 62.2s`），清晰定位缺失接口（`F1-B`）与未接线字段（`F2-B`）。 | **合入** `independent-reviewer` 条件核查项 |
+| **[07 · 长程收敛试点与可靠性校准](research/07-long-horizon-reliability-and-convergence.md)** | 6 开源仓 + 1 篇论文审计 + 中途暂停 `n=1` 四臂试点 + 文献校准 | 证实触发 `route_switch` ≠ 目标收敛（`8/9`）、Critic 成本 `>2×`；校准 5 项可靠性边界（条件性倒 U 形、静态门禁 ≠ 领域判断、安全独立专项化）。 | **如实归档**暂停边界；淘汰重型状态机 |
 
 </details>
 
 ### 仓库文件导览
 
-- **可安装 Antigravity 配置**：
+- **可移植通用核心（`skills/`、`evals/`、`docs/`）**：
+  - [`skills/engineering-review/`](skills/engineering-review/SKILL.md) — 符合 `agentskills.io` 的只读工程审查 Skill（简体中文权威版，配 Codex `agents/openai.yaml`）
+  - [`evals/engineering-review/`](evals/engineering-review/run_eval.py) — 离线判据/mutant 单测（`test_run_eval.py`）与多 CLI 评测脚本（`runs/` 已忽略）
+  - [`docs/research-methods.md`](docs/research-methods.md#中文方法) · [`docs/context-engineering.md`](docs/context-engineering.md) · [`docs/continuous-maintenance.md`](docs/continuous-maintenance.md) · [`docs/upstream-skills.md`](docs/upstream-skills.md) — 工程实践指南与第三方生态索引（不打包第三方代码）
+- **轻薄宿主适配层（`instructions/`、`agents/`、`configs/`、`adapters/`、`scripts/`）**：
   - [`configs/antigravity/mcp_config.example.json`](configs/antigravity/mcp_config.example.json) — Eager Exa MCP 示例配置
   - [`instructions/antigravity/`](instructions/antigravity/) · [`agents/antigravity/`](agents/antigravity/) — 英文主发布版
   - [`instructions/antigravity.zh-CN/`](instructions/antigravity.zh-CN/) · [`agents/antigravity.zh-CN/`](agents/antigravity.zh-CN/) — 简体中文实证参考版
-- **检查工具与使用指南**：
+  - [`adapters/codex/review_receipts.py`](adapters/codex/review_receipts.py) · [`adapters/codex/test_review_receipts.py`](adapters/codex/test_review_receipts.py) — Codex CLI JSONL 子代理回执校验器与单测
   - [`scripts/audit_config.py`](scripts/audit_config.py) · [`scripts/tests/test_audit_config.py`](scripts/tests/test_audit_config.py) — 只读配置/BOM/Token 自检脚本与单元测试
-  - [`docs/quickstart-antigravity.md`](docs/quickstart-antigravity.md) — 完整安装、冒烟测试与回退指南（英文）
-  - [`docs/research-methods.md`](docs/research-methods.md#中文方法) — 按需研究与交付审查方法
-  - [`docs/provenance-and-sanitization.md`](docs/provenance-and-sanitization.md) — 版本溯源、脱敏清单与验证矩阵
+  - [`docs/quickstart-antigravity.md`](docs/quickstart-antigravity.md) · [`docs/provenance-and-sanitization.md`](docs/provenance-and-sanitization.md) — 安装、回退、版本溯源与脱敏矩阵
 - **研究报告与可复现数据**：
   - [`research/README.zh-CN.md`](research/README.zh-CN.md) · [`research/README.md`](research/README.md) — 研究概览与 226 场运行累计口径
   - [`research/negative-results-and-limits.md`](research/negative-results-and-limits.md) — 负结果汇总、方法学陷阱与适用边界

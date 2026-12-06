@@ -13,6 +13,9 @@ venv/
 mcp_config.json
 *.bak*
 
+# Local eval run logs
+evals/**/runs/
+
 # OS / Editor
 .DS_Store
 Thumbs.db
