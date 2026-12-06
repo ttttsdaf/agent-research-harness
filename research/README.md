@@ -21,6 +21,7 @@ These studies follow a decision from the user's goal to the delivered artifact. 
 | [04 · Domain blind spots](04-domain-blind-spots.md) | 24 runs on discovery, query framing, and shallow functional gates |
 | [05 · Goal framing, research and implementation](05-goal-framing-and-implementation.md) | 20 runs on solution-neutral search, handoff, presets and contamination |
 | [06 · Conversion audit](06-research-to-delivery.md) | 6 read-only review runs on 3 existing outputs, plus qualitative case checks |
+| [07 · Long-horizon convergence & reliability](07-long-horizon-reliability-and-convergence.md) | 6-repo + 1-paper audit, paused `n=1` 4-arm pilot (explicit bounds), and 5 calibrated reliability judgments |
 
 ## Counting runs
 

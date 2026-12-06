@@ -8,7 +8,7 @@
 
 <br/>
 
-**[English README](README.md)** · [核心能力](#你的-agent-将获得什么能力) · [痛点与行为对比](#解决的真实工程痛点) · [架构与四断点](#架构与按需协作机制) · [5 分钟安装](#5-分钟快速安装与使用仅限-antigravity) · [226 场实证背书](#实证可信度与主动裁剪机制) · [研究与仓库索引](#完整研究索引与仓库导览)
+**[English README](README.md)** · [核心能力](#你的-agent-将获得什么能力) · [痛点与行为对比](#解决的真实工程痛点) · [架构与四断点](#架构与按需协作机制) · [5 分钟安装](#5-分钟快速安装与使用) · [226 场实证背书](#实证可信度与主动裁剪机制) · [研究与仓库索引](#完整研究索引与仓库导览)
 
 </div>
 
@@ -106,9 +106,17 @@
 
 ---
 
-## 5 分钟快速安装与使用（仅限 Antigravity）
+## 5 分钟快速安装与使用
 
-> **适用宿主**：可安装配置面向 **Antigravity**（`~/.gemini/config/`）。Claude Code、Codex CLI 等其他宿主的规则加载与输出截断机制不同，跨宿主适配在完成独立对照验证前暂不提供（[说明](docs/provenance-and-sanitization.md#5-why-cross-host-configs-are-deferred)）。
+### 方式 A：安装可移植通用 Skill（`agentskills.io` / `npx skills`）
+
+```bash
+npx skills add ttttsdaf/agent-research-harness --skill engineering-review
+```
+
+### 方式 B：安装 Antigravity 规则、Exa MCP 与子代理配置
+
+> **适用宿主**：以下规则、子代理与 MCP 配置面向 **Antigravity**（`~/.gemini/config/`）。Claude Code、Codex CLI 等其他宿主的规则加载与输出截断机制不同，跨宿主配置适配在完成独立对照验证前暂不提供（[说明](docs/provenance-and-sanitization.md#5-why-cross-host-configs-are-deferred)）。
 
 ### 1. 备份现有配置
 

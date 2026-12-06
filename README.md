@@ -8,7 +8,7 @@
 
 <br/>
 
-**[中文说明 (README.zh-CN.md)](README.zh-CN.md)** · [Capabilities](#what-your-agent-gains) · [Before & After](#engineering-pain-points-solved) · [Architecture](#architecture--on-demand-collaboration) · [Quickstart](#5-minute-quickstart-antigravity) · [226-Run Evidence](#empirical-credibility--pruned-mechanisms) · [Research Index](#complete-research-index--repository-map)
+**[中文说明 (README.zh-CN.md)](README.zh-CN.md)** · [Capabilities](#what-your-agent-gains) · [Before & After](#engineering-pain-points-solved) · [Architecture](#architecture--on-demand-collaboration) · [Quickstart](#5-minute-quickstart) · [226-Run Evidence](#empirical-credibility--pruned-mechanisms) · [Research Index](#complete-research-index--repository-map)
 
 </div>
 
@@ -106,9 +106,17 @@ Every contrast below comes from observed behaviors in the [recorded studies](res
 
 ---
 
-## 5-Minute Quickstart (Antigravity)
+## 5-Minute Quickstart
 
-> **Target host**: Installable configurations target **Antigravity** (`~/.gemini/config/`). Cross-host support (Claude Code, Codex CLI) is deferred until controlled verification runs are performed there ([details](docs/provenance-and-sanitization.md#5-why-cross-host-configs-are-deferred)).
+### Option A: Install the Portable Skill (`agentskills.io` / `npx skills`)
+
+```bash
+npx skills add ttttsdaf/agent-research-harness --skill engineering-review
+```
+
+### Option B: Install Antigravity Rules, Exa MCP & Subagents
+
+> **Target host**: The rule/agent/MCP files below target **Antigravity** (`~/.gemini/config/`). Cross-host config adapters for Claude Code and Codex CLI are deferred until controlled verification runs are performed there ([details](docs/provenance-and-sanitization.md#5-why-cross-host-configs-are-deferred)).
 
 ### 1. Back up your current config
 
